@@ -1,0 +1,1539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="user_datebase">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sqlText" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pServer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pDataBase" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pUID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pPWD" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="user_datebaseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user_datebaseResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_datebase">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sqlText" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pServer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pDataBase" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pUID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pPWD" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_datebaseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Query_datebaseResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_querycount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_querycountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sorting_querycountResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xout_type">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubStrate_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lotNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xout_typeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sorting_query_xout_typeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xout_strip">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubStrate_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lotNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="xout" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xout_stripResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sorting_query_xout_stripResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xout">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TWOD_Code_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lotnum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_query_xoutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sorting_query_xoutResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_insert">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubStrate_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lotNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Serial_Number" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="TWOD_Code_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Xout_Count" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Bundle_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Bin_Number" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Handler_name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DataTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="update_time" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Sorting_insertResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sorting_insertResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_ABF">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_ABFResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Query_ABFResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckIN_Time" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Location" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckInResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Produeced_Quantity" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Rejected_Reason" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Rejected_Quantity" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckOut_Time" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="Strip_Rejected" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Unit_Rejected" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Next_Location" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Location" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOutResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_Read">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_ReadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckIn_ReadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_Read">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Produeced_Quantity" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_ReadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_ReadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckIN_Time" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Location" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckIn_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Produeced_Quantity" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Rejected_Reason" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Rejected_Quantity" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckOut_Time" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="Strip_Rejected" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Unit_Rejected" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Next_Location" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Location" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_Read_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Process_Note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_Read_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckIn_Read_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_Read_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Produeced_Quantity" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_Read_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_Read_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_Get_SystemTime">
+        <s:complexType />
+      </s:element>
+      <s:element name="ARMS_Get_SystemTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_Get_SystemTimeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_TestSessionTimeOut">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TimeOut_Sec" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_TestSessionTimeOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_TestSessionTimeOutResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_Reject">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Rejected_Code" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Rejected_Quantity" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_RejectResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_RejectResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_WIPinfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_WIPinfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_WIPinfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_HoldLot">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_HoldLotResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_HoldLotResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_ReleaseHoldLot">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HoldNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_ReleaseHoldLotResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_ReleaseHoldLotResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_Get_ProcessTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="procname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_Get_ProcessTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_Get_ProcessTimeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TRA_SplitLot">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="part_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_Number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TRA_SplitLotResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TRA_SplitLotResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Lot_OP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Get_Process" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Lot_OPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_Lot_OPResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Part_OP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PartNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Get_Process" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Lineid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="OP_Process" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Part_OPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_Part_OPResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Check_func_Version">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="func_name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prog_ver" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Check_func_VersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Check_func_VersionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MachinePrivilege">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MachinePrivilegeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_MachinePrivilegeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_NCN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NCNNO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_NCNResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Query_NCNResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="user_datebaseSoapIn">
+    <wsdl:part name="parameters" element="tns:user_datebase" />
+  </wsdl:message>
+  <wsdl:message name="user_datebaseSoapOut">
+    <wsdl:part name="parameters" element="tns:user_datebaseResponse" />
+  </wsdl:message>
+  <wsdl:message name="Query_datebaseSoapIn">
+    <wsdl:part name="parameters" element="tns:Query_datebase" />
+  </wsdl:message>
+  <wsdl:message name="Query_datebaseSoapOut">
+    <wsdl:part name="parameters" element="tns:Query_datebaseResponse" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_querycountSoapIn">
+    <wsdl:part name="parameters" element="tns:Sorting_querycount" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_querycountSoapOut">
+    <wsdl:part name="parameters" element="tns:Sorting_querycountResponse" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xout_typeSoapIn">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xout_type" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xout_typeSoapOut">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xout_typeResponse" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xout_stripSoapIn">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xout_strip" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xout_stripSoapOut">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xout_stripResponse" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xoutSoapIn">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xout" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_query_xoutSoapOut">
+    <wsdl:part name="parameters" element="tns:Sorting_query_xoutResponse" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_insertSoapIn">
+    <wsdl:part name="parameters" element="tns:Sorting_insert" />
+  </wsdl:message>
+  <wsdl:message name="Sorting_insertSoapOut">
+    <wsdl:part name="parameters" element="tns:Sorting_insertResponse" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABFSoapIn">
+    <wsdl:part name="parameters" element="tns:Query_ABF" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABFSoapOut">
+    <wsdl:part name="parameters" element="tns:Query_ABFResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckInResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_Read" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_ReadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_Read" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_ReadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_TEST" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_TEST" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_Read_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_Read_TEST" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_Read_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_Read_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_Read_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_Read_TEST" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_Read_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_Read_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Get_SystemTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_Get_SystemTime" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Get_SystemTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_Get_SystemTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_TestSessionTimeOutSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_TestSessionTimeOut" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_TestSessionTimeOutSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_TestSessionTimeOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_RejectSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_Reject" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_RejectSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_RejectResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_WIPinfoSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_WIPinfo" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_WIPinfoSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_WIPinfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_HoldLotSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_HoldLot" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_HoldLotSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_HoldLotResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_ReleaseHoldLotSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_ReleaseHoldLot" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_ReleaseHoldLotSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_ReleaseHoldLotResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Get_ProcessTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_Get_ProcessTime" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Get_ProcessTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_Get_ProcessTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="TRA_SplitLotSoapIn">
+    <wsdl:part name="parameters" element="tns:TRA_SplitLot" />
+  </wsdl:message>
+  <wsdl:message name="TRA_SplitLotSoapOut">
+    <wsdl:part name="parameters" element="tns:TRA_SplitLotResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_Lot_OPSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_Lot_OP" />
+  </wsdl:message>
+  <wsdl:message name="Get_Lot_OPSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_Lot_OPResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_Part_OPSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_Part_OP" />
+  </wsdl:message>
+  <wsdl:message name="Get_Part_OPSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_Part_OPResponse" />
+  </wsdl:message>
+  <wsdl:message name="Check_func_VersionSoapIn">
+    <wsdl:part name="parameters" element="tns:Check_func_Version" />
+  </wsdl:message>
+  <wsdl:message name="Check_func_VersionSoapOut">
+    <wsdl:part name="parameters" element="tns:Check_func_VersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MachinePrivilegeSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_MachinePrivilege" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MachinePrivilegeSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_MachinePrivilegeResponse" />
+  </wsdl:message>
+  <wsdl:message name="Query_NCNSoapIn">
+    <wsdl:part name="parameters" element="tns:Query_NCN" />
+  </wsdl:message>
+  <wsdl:message name="Query_NCNSoapOut">
+    <wsdl:part name="parameters" element="tns:Query_NCNResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Service1Soap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="user_datebase">
+      <wsdl:input message="tns:user_datebaseSoapIn" />
+      <wsdl:output message="tns:user_datebaseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_datebase">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Query Result</wsdl:documentation>
+      <wsdl:input message="tns:Query_datebaseSoapIn" />
+      <wsdl:output message="tns:Query_datebaseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_querycount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sorting_querycount</wsdl:documentation>
+      <wsdl:input message="tns:Sorting_querycountSoapIn" />
+      <wsdl:output message="tns:Sorting_querycountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_type">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sorting_query_xout_type</wsdl:documentation>
+      <wsdl:input message="tns:Sorting_query_xout_typeSoapIn" />
+      <wsdl:output message="tns:Sorting_query_xout_typeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_strip">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sorting_query_xout_strip</wsdl:documentation>
+      <wsdl:input message="tns:Sorting_query_xout_stripSoapIn" />
+      <wsdl:output message="tns:Sorting_query_xout_stripSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sorting_query_xout</wsdl:documentation>
+      <wsdl:input message="tns:Sorting_query_xoutSoapIn" />
+      <wsdl:output message="tns:Sorting_query_xoutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_insert">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sorting_insert</wsdl:documentation>
+      <wsdl:input message="tns:Sorting_insertSoapIn" />
+      <wsdl:output message="tns:Sorting_insertSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Query ABF Type</wsdl:documentation>
+      <wsdl:input message="tns:Query_ABFSoapIn" />
+      <wsdl:output message="tns:Query_ABFSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for CheckIn</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckInSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for CheckOut</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckOutSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS READ DATA for CheckIn</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckIn_ReadSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_ReadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS READ DATA for CheckOut</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckOut_ReadSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_ReadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for CheckIn In Test Area</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckIn_TESTSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for CheckOut in Test Area</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckOut_TESTSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS READ DATA for CheckIn In Test Area</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckIn_Read_TESTSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_Read_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS READ DATA for CheckOut In Test Area</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckOut_Read_TESTSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_Read_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_SystemTime">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get System Time</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_Get_SystemTimeSoapIn" />
+      <wsdl:output message="tns:ARMS_Get_SystemTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_TestSessionTimeOut">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">測試Session TimeOut,TimeOut_Sec 資料回傳秒數</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_TestSessionTimeOutSoapIn" />
+      <wsdl:output message="tns:ARMS_TestSessionTimeOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Reject">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for CheckOut Reject Qnty</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckOut_RejectSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_RejectSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_WIPinfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Get WIP Infomation</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_WIPinfoSoapIn" />
+      <wsdl:output message="tns:ARMS_WIPinfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_HoldLot">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS HoldLot</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_HoldLotSoapIn" />
+      <wsdl:output message="tns:ARMS_HoldLotSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ReleaseHoldLot">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS ReleaseHoldLot</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_ReleaseHoldLotSoapIn" />
+      <wsdl:output message="tns:ARMS_ReleaseHoldLotSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_ProcessTime">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">抓取指定站點過帳時間</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_Get_ProcessTimeSoapIn" />
+      <wsdl:output message="tns:ARMS_Get_ProcessTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TRA_SplitLot">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get FVITRA CheckIn Infomation </wsdl:documentation>
+      <wsdl:input message="tns:TRA_SplitLotSoapIn" />
+      <wsdl:output message="tns:TRA_SplitLotSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_Lot_OP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Lot Deptment OP</wsdl:documentation>
+      <wsdl:input message="tns:Get_Lot_OPSoapIn" />
+      <wsdl:output message="tns:Get_Lot_OPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_Part_OP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Part Deptment OP</wsdl:documentation>
+      <wsdl:input message="tns:Get_Part_OPSoapIn" />
+      <wsdl:output message="tns:Get_Part_OPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Check_func_Version">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check_func_Version</wsdl:documentation>
+      <wsdl:input message="tns:Check_func_VersionSoapIn" />
+      <wsdl:output message="tns:Check_func_VersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MachinePrivilege">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Check Machine Privilege</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_MachinePrivilegeSoapIn" />
+      <wsdl:output message="tns:ARMS_MachinePrivilegeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_NCN">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check NCN Data; Y=have ncn no,N= NO ncn no</wsdl:documentation>
+      <wsdl:input message="tns:Query_NCNSoapIn" />
+      <wsdl:output message="tns:Query_NCNSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Service1Soap" type="tns:Service1Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="user_datebase">
+      <soap:operation soapAction="http://tempuri.org/user_datebase" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_datebase">
+      <soap:operation soapAction="http://tempuri.org/Query_datebase" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_querycount">
+      <soap:operation soapAction="http://tempuri.org/Sorting_querycount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_type">
+      <soap:operation soapAction="http://tempuri.org/Sorting_query_xout_type" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_strip">
+      <soap:operation soapAction="http://tempuri.org/Sorting_query_xout_strip" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout">
+      <soap:operation soapAction="http://tempuri.org/Sorting_query_xout" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_insert">
+      <soap:operation soapAction="http://tempuri.org/Sorting_insert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF">
+      <soap:operation soapAction="http://tempuri.org/Query_ABF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_TEST">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_TEST">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read_TEST">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read_TEST">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_SystemTime">
+      <soap:operation soapAction="http://tempuri.org/ARMS_Get_SystemTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_TestSessionTimeOut">
+      <soap:operation soapAction="http://tempuri.org/ARMS_TestSessionTimeOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Reject">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_Reject" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_WIPinfo">
+      <soap:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_HoldLot">
+      <soap:operation soapAction="http://tempuri.org/ARMS_HoldLot" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ReleaseHoldLot">
+      <soap:operation soapAction="http://tempuri.org/ARMS_ReleaseHoldLot" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_ProcessTime">
+      <soap:operation soapAction="http://tempuri.org/ARMS_Get_ProcessTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TRA_SplitLot">
+      <soap:operation soapAction="http://tempuri.org/TRA_SplitLot" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Lot_OP">
+      <soap:operation soapAction="http://tempuri.org/Get_Lot_OP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Part_OP">
+      <soap:operation soapAction="http://tempuri.org/Get_Part_OP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Check_func_Version">
+      <soap:operation soapAction="http://tempuri.org/Check_func_Version" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MachinePrivilege">
+      <soap:operation soapAction="http://tempuri.org/ARMS_MachinePrivilege" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_NCN">
+      <soap:operation soapAction="http://tempuri.org/Query_NCN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Service1Soap12" type="tns:Service1Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="user_datebase">
+      <soap12:operation soapAction="http://tempuri.org/user_datebase" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_datebase">
+      <soap12:operation soapAction="http://tempuri.org/Query_datebase" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_querycount">
+      <soap12:operation soapAction="http://tempuri.org/Sorting_querycount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_type">
+      <soap12:operation soapAction="http://tempuri.org/Sorting_query_xout_type" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout_strip">
+      <soap12:operation soapAction="http://tempuri.org/Sorting_query_xout_strip" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_query_xout">
+      <soap12:operation soapAction="http://tempuri.org/Sorting_query_xout" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Sorting_insert">
+      <soap12:operation soapAction="http://tempuri.org/Sorting_insert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF">
+      <soap12:operation soapAction="http://tempuri.org/Query_ABF" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_TEST">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_TEST">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read_TEST">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read_TEST">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_SystemTime">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_Get_SystemTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_TestSessionTimeOut">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_TestSessionTimeOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Reject">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_Reject" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_WIPinfo">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_HoldLot">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_HoldLot" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ReleaseHoldLot">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_ReleaseHoldLot" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_Get_ProcessTime">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_Get_ProcessTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TRA_SplitLot">
+      <soap12:operation soapAction="http://tempuri.org/TRA_SplitLot" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Lot_OP">
+      <soap12:operation soapAction="http://tempuri.org/Get_Lot_OP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Part_OP">
+      <soap12:operation soapAction="http://tempuri.org/Get_Part_OP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Check_func_Version">
+      <soap12:operation soapAction="http://tempuri.org/Check_func_Version" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MachinePrivilege">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_MachinePrivilege" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_NCN">
+      <soap12:operation soapAction="http://tempuri.org/Query_NCN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service1">
+    <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
+      <soap:address location="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
+      <soap12:address location="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

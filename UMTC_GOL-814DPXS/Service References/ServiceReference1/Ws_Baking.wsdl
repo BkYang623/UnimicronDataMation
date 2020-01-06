@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckLicense">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pLotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pLayer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pUID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pPwd" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pMachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pCh" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckLicenseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckLicenseResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EndProcess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pMachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pCh" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EndProcessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EndProcessResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EndProcessLot">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ProcessTime" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EndProcessLotResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EndProcessLotResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryRecipeName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LineID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="pLotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pLayer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProcCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryRecipeNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryRecipeNameResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PWD" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckPasswordResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckStep">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pLotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pLayer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pCurrPoc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckStepResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckStepResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QuerySingleRecipeSpec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Recipe" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQname" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QuerySingleRecipeSpecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QuerySingleRecipeSpecResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertEPLStateLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Main_MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="plogType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertEPLStateLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertEPLStateLogResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertEPLAlertSpecLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Main_MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="plogType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="plotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pPartNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pWorkNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pDtViewDs" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertEPLAlertSpecLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertEPLAlertSpecLogResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckExperimentLotAndGetRecipeSpec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProcName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="First_Article" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PWD" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckExperimentLotAndGetRecipeSpecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckExperimentLotAndGetRecipeSpecResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartProcess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OP_NO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RecipeName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQState" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ProcessTime" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartProcessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="StartProcessResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="APMonitor">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ServerName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPath" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateTime" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="Version" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="APMonitorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="APMonitorResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASK_ASS_DC_DATA">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InParameters" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASK_ASS_DC_DATAResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ASK_ASS_DC_DATAResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckLicenseSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckLicense" />
+  </wsdl:message>
+  <wsdl:message name="CheckLicenseSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckLicenseResponse" />
+  </wsdl:message>
+  <wsdl:message name="EndProcessSoapIn">
+    <wsdl:part name="parameters" element="tns:EndProcess" />
+  </wsdl:message>
+  <wsdl:message name="EndProcessSoapOut">
+    <wsdl:part name="parameters" element="tns:EndProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="EndProcessLotSoapIn">
+    <wsdl:part name="parameters" element="tns:EndProcessLot" />
+  </wsdl:message>
+  <wsdl:message name="EndProcessLotSoapOut">
+    <wsdl:part name="parameters" element="tns:EndProcessLotResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryRecipeNameSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryRecipeName" />
+  </wsdl:message>
+  <wsdl:message name="QueryRecipeNameSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryRecipeNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckPassword" />
+  </wsdl:message>
+  <wsdl:message name="CheckPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckStepSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckStep" />
+  </wsdl:message>
+  <wsdl:message name="CheckStepSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckStepResponse" />
+  </wsdl:message>
+  <wsdl:message name="QuerySingleRecipeSpecSoapIn">
+    <wsdl:part name="parameters" element="tns:QuerySingleRecipeSpec" />
+  </wsdl:message>
+  <wsdl:message name="QuerySingleRecipeSpecSoapOut">
+    <wsdl:part name="parameters" element="tns:QuerySingleRecipeSpecResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertEPLStateLogSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertEPLStateLog" />
+  </wsdl:message>
+  <wsdl:message name="InsertEPLStateLogSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertEPLStateLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertEPLAlertSpecLogSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertEPLAlertSpecLog" />
+  </wsdl:message>
+  <wsdl:message name="InsertEPLAlertSpecLogSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertEPLAlertSpecLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckExperimentLotAndGetRecipeSpecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckExperimentLotAndGetRecipeSpec" />
+  </wsdl:message>
+  <wsdl:message name="CheckExperimentLotAndGetRecipeSpecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckExperimentLotAndGetRecipeSpecResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartProcessSoapIn">
+    <wsdl:part name="parameters" element="tns:StartProcess" />
+  </wsdl:message>
+  <wsdl:message name="StartProcessSoapOut">
+    <wsdl:part name="parameters" element="tns:StartProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="APMonitorSoapIn">
+    <wsdl:part name="parameters" element="tns:APMonitor" />
+  </wsdl:message>
+  <wsdl:message name="APMonitorSoapOut">
+    <wsdl:part name="parameters" element="tns:APMonitorResponse" />
+  </wsdl:message>
+  <wsdl:message name="ASK_ASS_DC_DATASoapIn">
+    <wsdl:part name="parameters" element="tns:ASK_ASS_DC_DATA" />
+  </wsdl:message>
+  <wsdl:message name="ASK_ASS_DC_DATASoapOut">
+    <wsdl:part name="parameters" element="tns:ASK_ASS_DC_DATAResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WS_BakingSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLicense">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckLicense</wsdl:documentation>
+      <wsdl:input message="tns:CheckLicenseSoapIn" />
+      <wsdl:output message="tns:CheckLicenseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EndProcess">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">EndProcess</wsdl:documentation>
+      <wsdl:input message="tns:EndProcessSoapIn" />
+      <wsdl:output message="tns:EndProcessSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EndProcessLot">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">EndProcessLot</wsdl:documentation>
+      <wsdl:input message="tns:EndProcessLotSoapIn" />
+      <wsdl:output message="tns:EndProcessLotSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryRecipeName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">QueryRecipeName_Select</wsdl:documentation>
+      <wsdl:input message="tns:QueryRecipeNameSoapIn" />
+      <wsdl:output message="tns:QueryRecipeNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckPassword</wsdl:documentation>
+      <wsdl:input message="tns:CheckPasswordSoapIn" />
+      <wsdl:output message="tns:CheckPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckStep">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckStep</wsdl:documentation>
+      <wsdl:input message="tns:CheckStepSoapIn" />
+      <wsdl:output message="tns:CheckStepSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QuerySingleRecipeSpec">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">QuerySingleRecipeSpec</wsdl:documentation>
+      <wsdl:input message="tns:QuerySingleRecipeSpecSoapIn" />
+      <wsdl:output message="tns:QuerySingleRecipeSpecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLStateLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">InsertEPLStateLog</wsdl:documentation>
+      <wsdl:input message="tns:InsertEPLStateLogSoapIn" />
+      <wsdl:output message="tns:InsertEPLStateLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLAlertSpecLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">InsertEPLAlertSpecLog</wsdl:documentation>
+      <wsdl:input message="tns:InsertEPLAlertSpecLogSoapIn" />
+      <wsdl:output message="tns:InsertEPLAlertSpecLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckExperimentLotAndGetRecipeSpec">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckExperimentLotAndGetRecipeSpec</wsdl:documentation>
+      <wsdl:input message="tns:CheckExperimentLotAndGetRecipeSpecSoapIn" />
+      <wsdl:output message="tns:CheckExperimentLotAndGetRecipeSpecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartProcess">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">StartProcess</wsdl:documentation>
+      <wsdl:input message="tns:StartProcessSoapIn" />
+      <wsdl:output message="tns:StartProcessSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="APMonitor">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">APMonitor</wsdl:documentation>
+      <wsdl:input message="tns:APMonitorSoapIn" />
+      <wsdl:output message="tns:APMonitorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASK_ASS_DC_DATA">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ASK_ASS_DC_DATA</wsdl:documentation>
+      <wsdl:input message="tns:ASK_ASS_DC_DATASoapIn" />
+      <wsdl:output message="tns:ASK_ASS_DC_DATASoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WS_BakingSoap" type="tns:WS_BakingSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLicense">
+      <soap:operation soapAction="http://tempuri.org/CheckLicense" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EndProcess">
+      <soap:operation soapAction="http://tempuri.org/EndProcess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EndProcessLot">
+      <soap:operation soapAction="http://tempuri.org/EndProcessLot" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryRecipeName">
+      <soap:operation soapAction="http://tempuri.org/QueryRecipeName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPassword">
+      <soap:operation soapAction="http://tempuri.org/CheckPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckStep">
+      <soap:operation soapAction="http://tempuri.org/CheckStep" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QuerySingleRecipeSpec">
+      <soap:operation soapAction="http://tempuri.org/QuerySingleRecipeSpec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLStateLog">
+      <soap:operation soapAction="http://tempuri.org/InsertEPLStateLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLAlertSpecLog">
+      <soap:operation soapAction="http://tempuri.org/InsertEPLAlertSpecLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckExperimentLotAndGetRecipeSpec">
+      <soap:operation soapAction="http://tempuri.org/CheckExperimentLotAndGetRecipeSpec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartProcess">
+      <soap:operation soapAction="http://tempuri.org/StartProcess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="APMonitor">
+      <soap:operation soapAction="http://tempuri.org/APMonitor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASK_ASS_DC_DATA">
+      <soap:operation soapAction="http://tempuri.org/ASK_ASS_DC_DATA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WS_BakingSoap12" type="tns:WS_BakingSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLicense">
+      <soap12:operation soapAction="http://tempuri.org/CheckLicense" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EndProcess">
+      <soap12:operation soapAction="http://tempuri.org/EndProcess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EndProcessLot">
+      <soap12:operation soapAction="http://tempuri.org/EndProcessLot" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryRecipeName">
+      <soap12:operation soapAction="http://tempuri.org/QueryRecipeName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPassword">
+      <soap12:operation soapAction="http://tempuri.org/CheckPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckStep">
+      <soap12:operation soapAction="http://tempuri.org/CheckStep" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QuerySingleRecipeSpec">
+      <soap12:operation soapAction="http://tempuri.org/QuerySingleRecipeSpec" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLStateLog">
+      <soap12:operation soapAction="http://tempuri.org/InsertEPLStateLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertEPLAlertSpecLog">
+      <soap12:operation soapAction="http://tempuri.org/InsertEPLAlertSpecLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckExperimentLotAndGetRecipeSpec">
+      <soap12:operation soapAction="http://tempuri.org/CheckExperimentLotAndGetRecipeSpec" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartProcess">
+      <soap12:operation soapAction="http://tempuri.org/StartProcess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="APMonitor">
+      <soap12:operation soapAction="http://tempuri.org/APMonitor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASK_ASS_DC_DATA">
+      <soap12:operation soapAction="http://tempuri.org/ASK_ASS_DC_DATA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WS_Baking">
+    <wsdl:port name="WS_BakingSoap" binding="tns:WS_BakingSoap">
+      <soap:address location="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WS_BakingSoap12" binding="tns:WS_BakingSoap12">
+      <soap12:address location="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
