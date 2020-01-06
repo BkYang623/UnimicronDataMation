@@ -671,14 +671,16 @@ Public Class Form1
     Private Sub ConnectAndInitialAccessProducingDb()
         ProducingDb.DataSource = ProducingDbPath
         If Not ProducingDb.Initial() Then
-            MsgBox("ProducingDb資料庫連線錯誤" & vbCrLf & "ProducingDB Connect Error.", 16, "警告")
+            'MsgBox("ProducingDb資料庫連線錯誤" & vbCrLf & "ProducingDB Connect Error.", 16, "警告")
+            myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
         End If
     End Sub
 
     Private Sub ConnectAndInitialAccessDetailsDb()
         DetailsDb.DataSource = DetailsDbPath
         If Not DetailsDb.Initial() Then
-            MsgBox("DetailsDb資料庫連線錯誤" & vbCrLf & "DetailsDB Connect Error.", 16, "警告")
+            'MsgBox("DetailsDb資料庫連線錯誤" & vbCrLf & "DetailsDB Connect Error.", 16, "警告")
+            myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
         End If
     End Sub
 
@@ -7257,7 +7259,8 @@ Public Class Form1
             ProducingDb.Fill(dtProducingDB)
             ProducingDb.ConnectionClose()
         Catch ex As Exception
-            MsgBox("網路連線異常,ProducingDb資料庫連線錯誤." & vbCrLf & "ProducingDb Connect Error.", 16, "警告")
+            'MsgBox("網路連線異常,ProducingDb資料庫連線錯誤." & vbCrLf & "ProducingDb Connect Error.", 16, "警告")
+            myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
             ProducingDb.ConnectionClose()
             Exit Sub
         End Try
@@ -7270,7 +7273,8 @@ Public Class Form1
             DetailsDb.Fill(dtDetailsDB)
             DetailsDb.ConnectionClose()
         Catch ex As Exception
-            MsgBox("網路連線異常,DetailsDb資料庫連線錯誤." & vbCrLf & "DetailsDb Connect Error.", 16, "警告")
+            'MsgBox("網路連線異常,DetailsDb資料庫連線錯誤." & vbCrLf & "DetailsDb Connect Error.", 16, "警告")
+            myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
             DetailsDb.ConnectionClose()
             Exit Sub
         End Try
