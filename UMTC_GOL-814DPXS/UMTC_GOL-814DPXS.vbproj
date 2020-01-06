@@ -163,6 +163,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Document\log4net.config" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
@@ -260,6 +261,8 @@
     <Content Include="Document\Detail.mdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Document\Interop.ACTMULTILib.dll" />
+    <Content Include="Document\log4net.dll" />
     <Content Include="Document\ProducingDatabase2.mdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
