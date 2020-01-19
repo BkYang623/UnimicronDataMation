@@ -6295,7 +6295,6 @@ Public Class Form1
 #End Region
 
     Private Sub btn_M1_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M1_AddDataToProductionList.Click
-        txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
         LimitInputPiece(txt_M1_批號, txt_M1_InputPiece, M1input)
 
         If M1tmpProducingTable.Rows.Count = 0 Then
@@ -6334,6 +6333,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
+                txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6383,7 +6383,6 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M2_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M2_AddDataToProductionList.Click
-        txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
         LimitInputPiece(txt_M2_批號, txt_M2_InputPiece, M2input)
 
         If M2tmpProducingTable.Rows.Count = 0 Then
@@ -6422,6 +6421,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
+                txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6471,7 +6471,6 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M3_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M3_AddDataToProductionList.Click
-        txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
         LimitInputPiece(txt_M3_批號, txt_M3_InputPiece, M3input)
 
         If M3tmpProducingTable.Rows.Count = 0 Then
@@ -6510,6 +6509,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
+                txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6559,7 +6559,6 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M4_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M4_AddDataToProductionList.Click
-        txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
         LimitInputPiece(txt_M4_批號, txt_M4_InputPiece, M4input)
 
         If M4tmpProducingTable.Rows.Count = 0 Then
@@ -6598,6 +6597,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
+                txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
