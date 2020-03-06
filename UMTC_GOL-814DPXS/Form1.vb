@@ -1079,7 +1079,7 @@ Public Class Form1
                         End If
                     Else
                         myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-                        MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 16, "訊息")
+                        MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 64, "訊息")
                     End If
                 Else
                     MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
@@ -1458,7 +1458,7 @@ Public Class Form1
                     End If
                 Else
                     myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M2_批號.Text, 16, "訊息")
+                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M2_批號.Text, 64, "訊息")
                 End If
             Else
                 MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
@@ -1833,7 +1833,7 @@ Public Class Form1
                     End If
                 Else
                     myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M3_批號.Text, 16, "訊息")
+                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M3_批號.Text, 64, "訊息")
                 End If
             Else
                 MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
@@ -2208,7 +2208,7 @@ Public Class Form1
                     End If
                 Else
                     myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M4_批號.Text, 16, "訊息")
+                    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M4_批號.Text, 64, "訊息")
                 End If
             Else
                 MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
