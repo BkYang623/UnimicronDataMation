@@ -902,9 +902,9 @@ Public Class Form1
 
 
                             RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        M1tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
+                                                        0, tmpFirstCurrPoc(1),
                                                         dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
-                                                        txt_M1_UID.Text, txt_M1_PWD.Text)
+                                                        txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
 
                             myTextLogger.Info(RecipeSpec)
                             tmpRecipeAry = Nothing
@@ -939,16 +939,16 @@ Public Class Form1
                         For i = 0 To M1tmpRow.Count - 1
                             '取得CurrProc
                             Dim rtn_WIPinfo As DataSet
-                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14)))
+                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
                             WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                             WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
                             '取得Recipe
                             Dim rtn_TypeName As String = Nothing
                             RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        M1tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
+                                                        0, WIPCurrPoc,
                                                         dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
-                                                        txt_M1_UID.Text, txt_M1_PWD.Text)
+                                                        txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
 
                             myTextLogger.Info(RecipeSpec)
                             tmpRecipeAry = Nothing
@@ -1276,9 +1276,9 @@ Public Class Form1
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M2tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M2tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
+                                                    0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(1).Item("MachineNo"), M2machimeName + "_" + M2ReportCH, False,
-                                                    txt_M2_UID.Text, txt_M2_PWD.Text)
+                                                    txt_M2_UID.Text, txt_M2_PWD.Text) '群策層別強制0 M2tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -1313,16 +1313,16 @@ Public Class Form1
                     For i = 0 To M2tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M2tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M2tmpRow(i).Item("LotNo").Remove(0, 14)))
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M2tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M2tmpRow(i).Item("LotNo").Remove(0, 14))
                         WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M2tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M2tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
+                                                    0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(1).Item("MachineNo"), M2machimeName + "_" + M2ReportCH, False,
-                                                    txt_M2_UID.Text, txt_M2_PWD.Text)
+                                                    txt_M2_UID.Text, txt_M2_PWD.Text) '群策層別強制0 M2tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -1651,9 +1651,9 @@ Public Class Form1
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M3tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M3tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
+                                                    0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(2).Item("MachineNo"), M3machimeName + "_" + M3ReportCH, False,
-                                                    txt_M3_UID.Text, txt_M3_PWD.Text)
+                                                    txt_M3_UID.Text, txt_M3_PWD.Text) '群策層別強制0 M3tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -1688,16 +1688,16 @@ Public Class Form1
                     For i = 0 To M3tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M3tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M3tmpRow(i).Item("LotNo").Remove(0, 14)))
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M3tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M3tmpRow(i).Item("LotNo").Remove(0, 14))
                         WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M3tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M3tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
+                                                    0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(2).Item("MachineNo"), M3machimeName + "_" + M3ReportCH, False,
-                                                    txt_M3_UID.Text, txt_M3_PWD.Text)
+                                                    txt_M3_UID.Text, txt_M3_PWD.Text) '群策層別強制0 M3tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -2026,9 +2026,9 @@ Public Class Form1
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M4tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M4tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
+                                                    0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(3).Item("MachineNo"), M4machimeName + "_" + M4ReportCH, False,
-                                                    txt_M4_UID.Text, txt_M4_PWD.Text)
+                                                    txt_M4_UID.Text, txt_M4_PWD.Text) '群策層別強制0 M4tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -2063,16 +2063,16 @@ Public Class Form1
                     For i = 0 To M4tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M4tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M4tmpRow(i).Item("LotNo").Remove(0, 14)))
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M4tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M4tmpRow(i).Item("LotNo").Remove(0, 14))
                         WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
                         '取得Recipe
                         Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M4tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                    M4tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
+                                                    0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(3).Item("MachineNo"), M4machimeName + "_" + M4ReportCH, False,
-                                                    txt_M4_UID.Text, txt_M4_PWD.Text)
+                                                    txt_M4_UID.Text, txt_M4_PWD.Text) '群策層別強制0 M4tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
                         tmpRecipeAry = Nothing
@@ -6333,7 +6333,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6344,7 +6344,7 @@ Public Class Form1
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M1_批號.Text.Substring(0, 14)).ToString, CInt(txt_M1_批號.Text.Remove(0, 14))) '
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M1_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M1_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                     MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
@@ -6421,7 +6421,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6432,7 +6432,7 @@ Public Class Form1
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M2_批號.Text.Substring(0, 14)).ToString, CInt(txt_M2_批號.Text.Remove(0, 14))) '
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M2_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M2_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                     MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
@@ -6509,7 +6509,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6520,7 +6520,7 @@ Public Class Form1
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M3_批號.Text.Substring(0, 14)).ToString, CInt(txt_M3_批號.Text.Remove(0, 14))) '
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M3_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M3_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                     MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
@@ -6597,7 +6597,7 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
                 ConnectToDB() 'update dtProducingDB
                 ConnectToDetailDB()
 
@@ -6608,7 +6608,7 @@ Public Class Form1
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M4_批號.Text.Substring(0, 14)).ToString, CInt(txt_M4_批號.Text.Remove(0, 14))) '
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M4_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M4_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                     MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
@@ -7141,7 +7141,7 @@ Public Class Form1
                 Try
                     '取得Total片數
                     Dim rtn_WIPinfo As DataSet
-                    rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((LotNo.Substring(0, 14)).ToString, LotNo.Remove(0, 14)) '
+                    rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((LotNo.Substring(0, 14)).ToString, 0) '群策層別強制0 LotNo.Remove(0, 14)
                     If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                         MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", MsgBoxStyle.Information, "警告")
                         Exit Sub
@@ -7307,9 +7307,9 @@ Public Class Form1
         Dim lot As String = "198U9027-01-030" 'SMKANLRSD160802
 
         rp = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(lot.Substring(0, 14),
-                                                        lot.Remove(0, 14), "PSP08",
+                                                        0, "PSP08",
                                                         "PSPNOV001", "氮氣壓烤烤箱#1（C2A）" + "_" + M1ReportCH, False,
-                                                        "U100149", "Bb12345")
+                                                        "U100149", "Bb12345") '群策層別強制0 lot.Remove(0, 14)
 
         Dim rp_tb As New DataTable
         'Dim rp As String = "1,False,47,正常批,SMKANL3001,T2E 防焊MEC前烘烤_001_CH3,,PD_Run,10,,,預熱上限,,,,,,0,,,,,,預熱下限,,,,,,0,,,,,,段數,,,,,,1,,,,,,第1段_升溫時間,,,,,,0,,,,,,第1段_目標溫度,,,,,,170,,,,,,第1段_恆溫時間,,,,,,60,,,,,,第2段_升溫時間,,,,,,0,,,,,,第2段_目標溫度,,,,,,0,,,,,,第2段_恆溫時間,,,,,,0,,,,,,降溫時間,,,,,,-1,,,"
@@ -7650,7 +7650,7 @@ Public Class Form1
                         myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & resultAutoCheckout)
 
                         Dim rtn_WIPinfo As DataSet = Nothing
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(tmpRow(i).Item("LotNo").Remove(0, 14))) '
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(tmpRow(i).Item("LotNo").Remove(0, 14))
                         myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & rtn_WIPinfo.Tables(0).Rows(0).Item("status"))
                     End Try
 

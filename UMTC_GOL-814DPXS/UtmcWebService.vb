@@ -52,7 +52,7 @@ Public Class UtmcWebService
         End If
 
         Try
-            rtn_WIPinfo = xml_WS_QuerySql.ARMS_WIPinfo((Lot.Substring(0, 14)).ToString, CInt(Lot.Remove(0, 14)))
+            rtn_WIPinfo = xml_WS_QuerySql.ARMS_WIPinfo((Lot.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(Lot.Remove(0, 14))
             If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
                 Return "愉進Webservice:系統查無WIPinfo資料表, rtn_WIPinfo is nothing."
                 Exit Function
@@ -211,7 +211,7 @@ Public Class UtmcWebService
             xml_WS_Baking = New ServiceReference1.WS_BakingSoapClient
         End If
 
-        rtn_WIPinfo = xml_WS_QuerySql.ARMS_WIPinfo((Lot.Substring(0, 14)).ToString, CInt(Lot.Remove(0, 14)))
+        rtn_WIPinfo = xml_WS_QuerySql.ARMS_WIPinfo((Lot.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(Lot.Remove(0, 14))
         If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
             Return "愉進Webservice:CheckOut rtn_WIPinfo is nothing."
             Exit Function
@@ -234,7 +234,7 @@ Public Class UtmcWebService
 
                             gGUID = System.Guid.NewGuid()
                             Curr_Location = rtn_WIPinfo.Tables(0).Rows(0).Item(11)
-                            iLayer = CInt(Lot.Remove(0, 14))
+                            iLayer = 0 '群策層別強制0 CInt(Lot.Remove(0, 14))
                             MachineNO = rtn_WIPinfo.Tables(0).Rows(0).Item(9)
                             currProcess = rtn_WIPinfo.Tables(0).Rows(0).Item(10)
                             myTextLogger.Info("DO ARMS_CheckOut.")
