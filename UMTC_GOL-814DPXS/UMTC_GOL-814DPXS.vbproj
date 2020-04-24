@@ -143,6 +143,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\ServiceReference_XF\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\ServiceReference4\Reference.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -178,8 +183,10 @@
     <None Include="Service References\ServiceReference1_C2B\WS_Baking.wsdl" />
     <None Include="Service References\ServiceReference1_C2B\Ws_Baking1.wsdl" />
     <None Include="Service References\ServiceReference1\Ws_Baking.wsdl" />
+    <None Include="Service References\ServiceReference_XF\EII_WebQueryForBarcode.wsdl" />
     <None Include="Service References\ServiceReference4\Service11.wsdl" />
     <None Include="System.Data.DataSet2.datasource" />
+    <None Include="System.Data.DataTable1.datasource" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5">
@@ -204,6 +211,7 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\ServiceReference1_C2B\" />
     <WCFMetadataStorage Include="Service References\ServiceReference1\" />
+    <WCFMetadataStorage Include="Service References\ServiceReference_XF\" />
     <WCFMetadataStorage Include="Service References\ServiceReference4\" />
   </ItemGroup>
   <ItemGroup>
@@ -266,6 +274,12 @@
     <Content Include="Document\ProducingDatabase2.mdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Service References\ServiceReference_XF\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceReference_XF\configuration.svcinfo" />
+    <None Include="Service References\ServiceReference_XF\configuration91.svcinfo" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
