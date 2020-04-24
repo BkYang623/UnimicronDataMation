@@ -74,5 +74,8 @@
     <Setting Name="M4_lineID" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="UMTC_GOL_814DPXS_WebReference_EII_WebQueryForBarcode" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -1,0 +1,1738 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="QUERY">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERYResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERYResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_ACME">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_ACMEResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_ACMEResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_SM">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_SMResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_SMResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_NiAu">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_NiAuResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_NiAuResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_SEPC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Part" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="procname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Sname" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_SEPCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_SEPCResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_Prod">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Part" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_ProdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_ProdResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_Priority">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sPART" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sNAME" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_PriorityResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_PriorityResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_CostLineID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sPART" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_CostLineIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_CostLineIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_Read">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sEMPID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLOT" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn_ReadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckIn_ReadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sLOT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmpID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sMachine_No" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sGUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckIn_Datetime" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrent_Process" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckInResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ins_OPControl_check">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LotNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OPCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OPName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OPCheck" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HoldReason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmpID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ins_OPControl_checkResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ins_OPControl_checkResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="iCSASAW">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sMachineID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sTYPE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="C" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="E" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sETime" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="sTimeCount" type="s:float" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSigTwr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStatus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="iLight" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="sRSecond" type="s:float" />
+            <s:element minOccurs="1" maxOccurs="1" name="sRMinute" type="s:float" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFlag" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="sR" type="s:float" />
+            <s:element minOccurs="1" maxOccurs="1" name="sY" type="s:float" />
+            <s:element minOccurs="1" maxOccurs="1" name="sG" type="s:float" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAMonth" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sADate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAWeek" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="iCSASAWResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="iCSASAWResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_Read">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sEMPID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLOT" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_ReadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_ReadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sLOTNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEMPID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sQNTY" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sNEXTLocation" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEQPNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLayer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPROCCODE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLOCATION" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOutResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_ABF_Type">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sLOT" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_ABF_TypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Query_ABF_TypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_withMOMI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sLOTNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEMPID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sQNTY" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sNEXTLocation" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEQPNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLayer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPROCCODE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLOCATION" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="iFLAG" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckOut_withMOMIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckOut_withMOMIResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_MDL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_MDLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_MDLResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_LDL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sSIDE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LotID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QUERY_LDLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QUERY_LDLResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DataTable" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+            <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="int" type="s:int" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="QUERYSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY" />
+  </wsdl:message>
+  <wsdl:message name="QUERYSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERYResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMESoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_ACME" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMESoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_ACMEResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_SM" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_SMResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_NiAu" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_NiAuResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_SEPC" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_SEPCResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_Prod" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_ProdResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PrioritySoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_Priority" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PrioritySoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_PriorityResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_CostLineID" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_CostLineIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_Read" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn_ReadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckIn" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckInResponse" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkSoapIn">
+    <wsdl:part name="parameters" element="tns:ins_OPControl_check" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkSoapOut">
+    <wsdl:part name="parameters" element="tns:ins_OPControl_checkResponse" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWSoapIn">
+    <wsdl:part name="parameters" element="tns:iCSASAW" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWSoapOut">
+    <wsdl:part name="parameters" element="tns:iCSASAWResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_Read" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_ReadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeSoapIn">
+    <wsdl:part name="parameters" element="tns:Query_ABF_Type" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeSoapOut">
+    <wsdl:part name="parameters" element="tns:Query_ABF_TypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMISoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_withMOMI" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMISoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckOut_withMOMIResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_MDL" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_MDLResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLSoapIn">
+    <wsdl:part name="parameters" element="tns:QUERY_LDL" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLSoapOut">
+    <wsdl:part name="parameters" element="tns:QUERY_LDLResponse" />
+  </wsdl:message>
+  <wsdl:message name="QUERYHttpGetIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERYHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMEHttpGetIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMEHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMHttpGetIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuHttpGetIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCHttpGetIn">
+    <wsdl:part name="Part" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+    <wsdl:part name="procname" type="s:string" />
+    <wsdl:part name="Sname" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdHttpGetIn">
+    <wsdl:part name="Part" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PriorityHttpGetIn">
+    <wsdl:part name="sPART" type="s:string" />
+    <wsdl:part name="sCode" type="s:string" />
+    <wsdl:part name="sNAME" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PriorityHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDHttpGetIn">
+    <wsdl:part name="sPART" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadHttpGetIn">
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInHttpGetIn">
+    <wsdl:part name="sLOT" type="s:string" />
+    <wsdl:part name="sEmpID" type="s:string" />
+    <wsdl:part name="sMachine_No" type="s:string" />
+    <wsdl:part name="sGUID" type="s:string" />
+    <wsdl:part name="CheckIn_Datetime" type="s:string" />
+    <wsdl:part name="sCurrent_Process" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkHttpGetIn">
+    <wsdl:part name="ItemID" type="s:string" />
+    <wsdl:part name="LotNum" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+    <wsdl:part name="OPCode" type="s:string" />
+    <wsdl:part name="OPName" type="s:string" />
+    <wsdl:part name="OPCheck" type="s:string" />
+    <wsdl:part name="HoldReason" type="s:string" />
+    <wsdl:part name="EmpID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWHttpGetIn">
+    <wsdl:part name="sMachineID" type="s:string" />
+    <wsdl:part name="sTYPE" type="s:string" />
+    <wsdl:part name="C" type="s:string" />
+    <wsdl:part name="E" type="s:string" />
+    <wsdl:part name="sSTime" type="s:string" />
+    <wsdl:part name="sETime" type="s:string" />
+    <wsdl:part name="sTimeCount" type="s:string" />
+    <wsdl:part name="sSigTwr" type="s:string" />
+    <wsdl:part name="sStatus" type="s:string" />
+    <wsdl:part name="iLight" type="s:string" />
+    <wsdl:part name="sRSecond" type="s:string" />
+    <wsdl:part name="sRMinute" type="s:string" />
+    <wsdl:part name="sFlag" type="s:string" />
+    <wsdl:part name="sR" type="s:string" />
+    <wsdl:part name="sY" type="s:string" />
+    <wsdl:part name="sG" type="s:string" />
+    <wsdl:part name="sAMonth" type="s:string" />
+    <wsdl:part name="sADate" type="s:string" />
+    <wsdl:part name="sAWeek" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadHttpGetIn">
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutHttpGetIn">
+    <wsdl:part name="sLOTNO" type="s:string" />
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sQNTY" type="s:string" />
+    <wsdl:part name="sNEXTLocation" type="s:string" />
+    <wsdl:part name="sEQPNO" type="s:string" />
+    <wsdl:part name="sLayer" type="s:string" />
+    <wsdl:part name="sPROCCODE" type="s:string" />
+    <wsdl:part name="sLOCATION" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeHttpGetIn">
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMIHttpGetIn">
+    <wsdl:part name="sLOTNO" type="s:string" />
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sQNTY" type="s:string" />
+    <wsdl:part name="sNEXTLocation" type="s:string" />
+    <wsdl:part name="sEQPNO" type="s:string" />
+    <wsdl:part name="sLayer" type="s:string" />
+    <wsdl:part name="sPROCCODE" type="s:string" />
+    <wsdl:part name="sLOCATION" type="s:string" />
+    <wsdl:part name="iFLAG" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMIHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLHttpGetIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLHttpGetIn">
+    <wsdl:part name="sSIDE" type="s:string" />
+    <wsdl:part name="LotID" type="s:string" />
+    <wsdl:part name="MachineID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERYHttpPostIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERYHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMEHttpPostIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ACMEHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMHttpPostIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SMHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuHttpPostIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_NiAuHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCHttpPostIn">
+    <wsdl:part name="Part" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+    <wsdl:part name="procname" type="s:string" />
+    <wsdl:part name="Sname" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_SEPCHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdHttpPostIn">
+    <wsdl:part name="Part" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_ProdHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PriorityHttpPostIn">
+    <wsdl:part name="sPART" type="s:string" />
+    <wsdl:part name="sCode" type="s:string" />
+    <wsdl:part name="sNAME" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_PriorityHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDHttpPostIn">
+    <wsdl:part name="sPART" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_CostLineIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadHttpPostIn">
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckIn_ReadHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInHttpPostIn">
+    <wsdl:part name="sLOT" type="s:string" />
+    <wsdl:part name="sEmpID" type="s:string" />
+    <wsdl:part name="sMachine_No" type="s:string" />
+    <wsdl:part name="sGUID" type="s:string" />
+    <wsdl:part name="CheckIn_Datetime" type="s:string" />
+    <wsdl:part name="sCurrent_Process" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckInHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkHttpPostIn">
+    <wsdl:part name="ItemID" type="s:string" />
+    <wsdl:part name="LotNum" type="s:string" />
+    <wsdl:part name="Layer" type="s:string" />
+    <wsdl:part name="OPCode" type="s:string" />
+    <wsdl:part name="OPName" type="s:string" />
+    <wsdl:part name="OPCheck" type="s:string" />
+    <wsdl:part name="HoldReason" type="s:string" />
+    <wsdl:part name="EmpID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ins_OPControl_checkHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWHttpPostIn">
+    <wsdl:part name="sMachineID" type="s:string" />
+    <wsdl:part name="sTYPE" type="s:string" />
+    <wsdl:part name="C" type="s:string" />
+    <wsdl:part name="E" type="s:string" />
+    <wsdl:part name="sSTime" type="s:string" />
+    <wsdl:part name="sETime" type="s:string" />
+    <wsdl:part name="sTimeCount" type="s:string" />
+    <wsdl:part name="sSigTwr" type="s:string" />
+    <wsdl:part name="sStatus" type="s:string" />
+    <wsdl:part name="iLight" type="s:string" />
+    <wsdl:part name="sRSecond" type="s:string" />
+    <wsdl:part name="sRMinute" type="s:string" />
+    <wsdl:part name="sFlag" type="s:string" />
+    <wsdl:part name="sR" type="s:string" />
+    <wsdl:part name="sY" type="s:string" />
+    <wsdl:part name="sG" type="s:string" />
+    <wsdl:part name="sAMonth" type="s:string" />
+    <wsdl:part name="sADate" type="s:string" />
+    <wsdl:part name="sAWeek" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="iCSASAWHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadHttpPostIn">
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_ReadHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutHttpPostIn">
+    <wsdl:part name="sLOTNO" type="s:string" />
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sQNTY" type="s:string" />
+    <wsdl:part name="sNEXTLocation" type="s:string" />
+    <wsdl:part name="sEQPNO" type="s:string" />
+    <wsdl:part name="sLayer" type="s:string" />
+    <wsdl:part name="sPROCCODE" type="s:string" />
+    <wsdl:part name="sLOCATION" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOutHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeHttpPostIn">
+    <wsdl:part name="sLOT" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Query_ABF_TypeHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMIHttpPostIn">
+    <wsdl:part name="sLOTNO" type="s:string" />
+    <wsdl:part name="sEMPID" type="s:string" />
+    <wsdl:part name="sQNTY" type="s:string" />
+    <wsdl:part name="sNEXTLocation" type="s:string" />
+    <wsdl:part name="sEQPNO" type="s:string" />
+    <wsdl:part name="sLayer" type="s:string" />
+    <wsdl:part name="sPROCCODE" type="s:string" />
+    <wsdl:part name="sLOCATION" type="s:string" />
+    <wsdl:part name="iFLAG" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckOut_withMOMIHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLHttpPostIn">
+    <wsdl:part name="LotID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_MDLHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLHttpPostIn">
+    <wsdl:part name="sSIDE" type="s:string" />
+    <wsdl:part name="LotID" type="s:string" />
+    <wsdl:part name="MachineID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QUERY_LDLHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="EII_WebQueryForBarcodeSoap">
+    <wsdl:operation name="QUERY">
+      <wsdl:input message="tns:QUERYSoapIn" />
+      <wsdl:output message="tns:QUERYSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <wsdl:input message="tns:QUERY_ACMESoapIn" />
+      <wsdl:output message="tns:QUERY_ACMESoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <wsdl:input message="tns:QUERY_SMSoapIn" />
+      <wsdl:output message="tns:QUERY_SMSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <wsdl:input message="tns:QUERY_NiAuSoapIn" />
+      <wsdl:output message="tns:QUERY_NiAuSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <wsdl:input message="tns:QUERY_SEPCSoapIn" />
+      <wsdl:output message="tns:QUERY_SEPCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <wsdl:input message="tns:QUERY_ProdSoapIn" />
+      <wsdl:output message="tns:QUERY_ProdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <wsdl:input message="tns:QUERY_PrioritySoapIn" />
+      <wsdl:output message="tns:QUERY_PrioritySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <wsdl:input message="tns:QUERY_CostLineIDSoapIn" />
+      <wsdl:output message="tns:QUERY_CostLineIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <wsdl:input message="tns:ARMS_CheckIn_ReadSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_ReadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <wsdl:input message="tns:ARMS_CheckInSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <wsdl:input message="tns:ins_OPControl_checkSoapIn" />
+      <wsdl:output message="tns:ins_OPControl_checkSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <wsdl:input message="tns:iCSASAWSoapIn" />
+      <wsdl:output message="tns:iCSASAWSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <wsdl:input message="tns:ARMS_CheckOut_ReadSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_ReadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <wsdl:input message="tns:ARMS_CheckOutSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <wsdl:input message="tns:Query_ABF_TypeSoapIn" />
+      <wsdl:output message="tns:Query_ABF_TypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <wsdl:input message="tns:ARMS_CheckOut_withMOMISoapIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_withMOMISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <wsdl:input message="tns:QUERY_MDLSoapIn" />
+      <wsdl:output message="tns:QUERY_MDLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <wsdl:input message="tns:QUERY_LDLSoapIn" />
+      <wsdl:output message="tns:QUERY_LDLSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="EII_WebQueryForBarcodeHttpGet">
+    <wsdl:operation name="QUERY">
+      <wsdl:input message="tns:QUERYHttpGetIn" />
+      <wsdl:output message="tns:QUERYHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <wsdl:input message="tns:QUERY_ACMEHttpGetIn" />
+      <wsdl:output message="tns:QUERY_ACMEHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <wsdl:input message="tns:QUERY_SMHttpGetIn" />
+      <wsdl:output message="tns:QUERY_SMHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <wsdl:input message="tns:QUERY_NiAuHttpGetIn" />
+      <wsdl:output message="tns:QUERY_NiAuHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <wsdl:input message="tns:QUERY_SEPCHttpGetIn" />
+      <wsdl:output message="tns:QUERY_SEPCHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <wsdl:input message="tns:QUERY_ProdHttpGetIn" />
+      <wsdl:output message="tns:QUERY_ProdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <wsdl:input message="tns:QUERY_PriorityHttpGetIn" />
+      <wsdl:output message="tns:QUERY_PriorityHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <wsdl:input message="tns:QUERY_CostLineIDHttpGetIn" />
+      <wsdl:output message="tns:QUERY_CostLineIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <wsdl:input message="tns:ARMS_CheckIn_ReadHttpGetIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_ReadHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <wsdl:input message="tns:ARMS_CheckInHttpGetIn" />
+      <wsdl:output message="tns:ARMS_CheckInHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <wsdl:input message="tns:ins_OPControl_checkHttpGetIn" />
+      <wsdl:output message="tns:ins_OPControl_checkHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <wsdl:input message="tns:iCSASAWHttpGetIn" />
+      <wsdl:output message="tns:iCSASAWHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <wsdl:input message="tns:ARMS_CheckOut_ReadHttpGetIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_ReadHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <wsdl:input message="tns:ARMS_CheckOutHttpGetIn" />
+      <wsdl:output message="tns:ARMS_CheckOutHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <wsdl:input message="tns:Query_ABF_TypeHttpGetIn" />
+      <wsdl:output message="tns:Query_ABF_TypeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <wsdl:input message="tns:ARMS_CheckOut_withMOMIHttpGetIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_withMOMIHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <wsdl:input message="tns:QUERY_MDLHttpGetIn" />
+      <wsdl:output message="tns:QUERY_MDLHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <wsdl:input message="tns:QUERY_LDLHttpGetIn" />
+      <wsdl:output message="tns:QUERY_LDLHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="EII_WebQueryForBarcodeHttpPost">
+    <wsdl:operation name="QUERY">
+      <wsdl:input message="tns:QUERYHttpPostIn" />
+      <wsdl:output message="tns:QUERYHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <wsdl:input message="tns:QUERY_ACMEHttpPostIn" />
+      <wsdl:output message="tns:QUERY_ACMEHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <wsdl:input message="tns:QUERY_SMHttpPostIn" />
+      <wsdl:output message="tns:QUERY_SMHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <wsdl:input message="tns:QUERY_NiAuHttpPostIn" />
+      <wsdl:output message="tns:QUERY_NiAuHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <wsdl:input message="tns:QUERY_SEPCHttpPostIn" />
+      <wsdl:output message="tns:QUERY_SEPCHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <wsdl:input message="tns:QUERY_ProdHttpPostIn" />
+      <wsdl:output message="tns:QUERY_ProdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <wsdl:input message="tns:QUERY_PriorityHttpPostIn" />
+      <wsdl:output message="tns:QUERY_PriorityHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <wsdl:input message="tns:QUERY_CostLineIDHttpPostIn" />
+      <wsdl:output message="tns:QUERY_CostLineIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <wsdl:input message="tns:ARMS_CheckIn_ReadHttpPostIn" />
+      <wsdl:output message="tns:ARMS_CheckIn_ReadHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <wsdl:input message="tns:ARMS_CheckInHttpPostIn" />
+      <wsdl:output message="tns:ARMS_CheckInHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <wsdl:input message="tns:ins_OPControl_checkHttpPostIn" />
+      <wsdl:output message="tns:ins_OPControl_checkHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <wsdl:input message="tns:iCSASAWHttpPostIn" />
+      <wsdl:output message="tns:iCSASAWHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <wsdl:input message="tns:ARMS_CheckOut_ReadHttpPostIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_ReadHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <wsdl:input message="tns:ARMS_CheckOutHttpPostIn" />
+      <wsdl:output message="tns:ARMS_CheckOutHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <wsdl:input message="tns:Query_ABF_TypeHttpPostIn" />
+      <wsdl:output message="tns:Query_ABF_TypeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <wsdl:input message="tns:ARMS_CheckOut_withMOMIHttpPostIn" />
+      <wsdl:output message="tns:ARMS_CheckOut_withMOMIHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <wsdl:input message="tns:QUERY_MDLHttpPostIn" />
+      <wsdl:output message="tns:QUERY_MDLHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <wsdl:input message="tns:QUERY_LDLHttpPostIn" />
+      <wsdl:output message="tns:QUERY_LDLHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="EII_WebQueryForBarcodeSoap" type="tns:EII_WebQueryForBarcodeSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="QUERY">
+      <soap:operation soapAction="http://tempuri.org/QUERY" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <soap:operation soapAction="http://tempuri.org/QUERY_ACME" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <soap:operation soapAction="http://tempuri.org/QUERY_SM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <soap:operation soapAction="http://tempuri.org/QUERY_NiAu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <soap:operation soapAction="http://tempuri.org/QUERY_SEPC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <soap:operation soapAction="http://tempuri.org/QUERY_Prod" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <soap:operation soapAction="http://tempuri.org/QUERY_Priority" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <soap:operation soapAction="http://tempuri.org/QUERY_CostLineID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <soap:operation soapAction="http://tempuri.org/ins_OPControl_check" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <soap:operation soapAction="http://tempuri.org/iCSASAW" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <soap:operation soapAction="http://tempuri.org/Query_ABF_Type" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckOut_withMOMI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <soap:operation soapAction="http://tempuri.org/QUERY_MDL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <soap:operation soapAction="http://tempuri.org/QUERY_LDL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="EII_WebQueryForBarcodeSoap12" type="tns:EII_WebQueryForBarcodeSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="QUERY">
+      <soap12:operation soapAction="http://tempuri.org/QUERY" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_ACME" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_SM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_NiAu" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_SEPC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_Prod" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_Priority" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_CostLineID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn_Read" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <soap12:operation soapAction="http://tempuri.org/ins_OPControl_check" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <soap12:operation soapAction="http://tempuri.org/iCSASAW" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_Read" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <soap12:operation soapAction="http://tempuri.org/Query_ABF_Type" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_withMOMI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_MDL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <soap12:operation soapAction="http://tempuri.org/QUERY_LDL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="EII_WebQueryForBarcodeHttpGet" type="tns:EII_WebQueryForBarcodeHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="QUERY">
+      <http:operation location="/QUERY" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <http:operation location="/QUERY_ACME" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <http:operation location="/QUERY_SM" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <http:operation location="/QUERY_NiAu" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <http:operation location="/QUERY_SEPC" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <http:operation location="/QUERY_Prod" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <http:operation location="/QUERY_Priority" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <http:operation location="/QUERY_CostLineID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <http:operation location="/ARMS_CheckIn_Read" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <http:operation location="/ARMS_CheckIn" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <http:operation location="/ins_OPControl_check" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <http:operation location="/iCSASAW" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <http:operation location="/ARMS_CheckOut_Read" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <http:operation location="/ARMS_CheckOut" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <http:operation location="/Query_ABF_Type" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <http:operation location="/ARMS_CheckOut_withMOMI" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <http:operation location="/QUERY_MDL" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <http:operation location="/QUERY_LDL" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="EII_WebQueryForBarcodeHttpPost" type="tns:EII_WebQueryForBarcodeHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="QUERY">
+      <http:operation location="/QUERY" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_ACME">
+      <http:operation location="/QUERY_ACME" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SM">
+      <http:operation location="/QUERY_SM" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_NiAu">
+      <http:operation location="/QUERY_NiAu" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_SEPC">
+      <http:operation location="/QUERY_SEPC" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Prod">
+      <http:operation location="/QUERY_Prod" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_Priority">
+      <http:operation location="/QUERY_Priority" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_CostLineID">
+      <http:operation location="/QUERY_CostLineID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn_Read">
+      <http:operation location="/ARMS_CheckIn_Read" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckIn">
+      <http:operation location="/ARMS_CheckIn" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ins_OPControl_check">
+      <http:operation location="/ins_OPControl_check" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="iCSASAW">
+      <http:operation location="/iCSASAW" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_Read">
+      <http:operation location="/ARMS_CheckOut_Read" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut">
+      <http:operation location="/ARMS_CheckOut" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_ABF_Type">
+      <http:operation location="/Query_ABF_Type" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckOut_withMOMI">
+      <http:operation location="/ARMS_CheckOut_withMOMI" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_MDL">
+      <http:operation location="/QUERY_MDL" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QUERY_LDL">
+      <http:operation location="/QUERY_LDL" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EII_WebQueryForBarcode">
+    <wsdl:port name="EII_WebQueryForBarcodeSoap" binding="tns:EII_WebQueryForBarcodeSoap">
+      <soap:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+    </wsdl:port>
+    <wsdl:port name="EII_WebQueryForBarcodeSoap12" binding="tns:EII_WebQueryForBarcodeSoap12">
+      <soap12:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+    </wsdl:port>
+    <wsdl:port name="EII_WebQueryForBarcodeHttpGet" binding="tns:EII_WebQueryForBarcodeHttpGet">
+      <http:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+    </wsdl:port>
+    <wsdl:port name="EII_WebQueryForBarcodeHttpPost" binding="tns:EII_WebQueryForBarcodeHttpPost">
+      <http:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
