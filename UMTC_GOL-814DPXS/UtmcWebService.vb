@@ -186,6 +186,24 @@ Public Class UtmcWebService
         Return rtn_checkInOK
     End Function
 
+    ''' <summary>
+    ''' 新豐廠用
+    ''' </summary>
+    ''' <returns></returns>
+    Public Function webserviceCheckIn(ByVal OP As String, ByVal Lot As String) As String
+        Dim xml_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+        Dim rtn_read As DataTable
+        Dim rtn_checkIN As DataTable
+
+        rtn_read = xml_WS_XF.ARMS_CheckIn_Read(OP, Lot)
+
+        If Not IsNothing(rtn_read) Then
+            myTextLogger.Info("ARMS_CheckIn_Read OK.")
+            TableToLogfile(rtn_read)
+        End If
+
+    End Function
+
     Public Function webserviceCheckOut(ByVal OP As String, ByVal Part As String, ByVal Lot As String,
                                ByVal myMachineNo As String, ByVal myMachineName As String, ByVal Channel As String,
                                ByVal ProcName As String, ByVal pCurrPoc As String) As String
