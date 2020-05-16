@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="UTE3tPgL2QJ4IxlhKrDiZTPPOmg=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="NDLDLkaiSwlmSXMYX+qXHXdtyf5soKV9e134nhCkDqA=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="Service1Soap">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="Service1Soap" contract="ServiceReference4.Service1Soap" bindingType="basicHttpBinding" address="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" bindingConfiguration="Service1Soap">
+    <endpoint name="Service1Soap" contract="ServiceReference4.Service1Soap" bindingType="basicHttpBinding" address="http://10.112.65.111/ws_querysql/Service1.asmx" bindingConfiguration="Service1Soap">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.112.65.111/ws_querysql_C2A/Service1.asmx</serializedValue>
+          <serializedValue>http://10.112.65.111/ws_querysql/Service1.asmx</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

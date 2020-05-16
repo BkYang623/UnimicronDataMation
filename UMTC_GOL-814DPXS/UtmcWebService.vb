@@ -130,6 +130,8 @@ Public Class UtmcWebService
                                         End Try
                                     End If
                                 End If
+                            Else
+                                rtn_checkInOK = rtn_read.Tables(0).Rows(0).Item("errormsg").ToString
                             End If
                         End If
                     End If
@@ -179,7 +181,7 @@ Public Class UtmcWebService
                                                                                      "", "", "", "", ""), ex.ToString & " E6(CheckIn 失敗)")
 
 
-            rtn_checkInOK = "CheckIn Exception."
+            rtn_checkInOK = "CheckIn Exception. " + ex.ToString
             myTextLogger.Info(ex.ToString)
         End Try
 

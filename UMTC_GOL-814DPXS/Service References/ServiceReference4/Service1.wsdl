@@ -1530,10 +1530,10 @@
   </wsdl:binding>
   <wsdl:service name="Service1">
     <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
-      <soap:address location="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" />
+      <soap:address location="http://10.112.65.111/ws_querysql/Service1.asmx" />
     </wsdl:port>
     <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
-      <soap12:address location="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" />
+      <soap12:address location="http://10.112.65.111/ws_querysql/Service1.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

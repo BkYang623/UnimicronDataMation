@@ -1012,7 +1012,7 @@ Public Class Form1
                                         Exit Sub
                                     End If
                                 Catch ex As Exception
-                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
+                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
                                     myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                     myTextLogger.Info(ex.ToString)
                                     Exit Sub
@@ -1386,7 +1386,7 @@ Public Class Form1
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M2_CheckInResult.Text = M2tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
+                                lab_M2_CheckInResult.Text = M2tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -1761,7 +1761,7 @@ Public Class Form1
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M3_CheckInResult.Text = M3tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
+                                lab_M3_CheckInResult.Text = M3tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -2136,7 +2136,7 @@ Public Class Form1
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M4_CheckInResult.Text = M4tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
+                                lab_M4_CheckInResult.Text = M4tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -6351,7 +6351,7 @@ Public Class Form1
                 End If
 
                 Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
+                If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
                     totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
                     currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
                     M1EXEcurrProc = currProc
@@ -6439,7 +6439,7 @@ Public Class Form1
                 End If
 
                 Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
+                If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
                     totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
                     currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
                     M2EXEcurrProc = currProc
@@ -6527,7 +6527,7 @@ Public Class Form1
                 End If
 
                 Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
+                If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
                     totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
                     currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
                     M3EXEcurrProc = currProc
@@ -6615,7 +6615,7 @@ Public Class Form1
                 End If
 
                 Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
+                If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
                     totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
                     currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
                     M4EXEcurrProc = currProc
@@ -7148,7 +7148,7 @@ Public Class Form1
                     End If
 
                     Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                    If pop = "PNL   " Or pop = "Strip " Then
+                    If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
                         totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
                         currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
 

@@ -183,8 +183,8 @@
     <None Include="Service References\ServiceReference1_C2B\WS_Baking.wsdl" />
     <None Include="Service References\ServiceReference1_C2B\Ws_Baking1.wsdl" />
     <None Include="Service References\ServiceReference1\Ws_Baking.wsdl" />
-    <None Include="Service References\ServiceReference4\Service11.wsdl" />
     <None Include="Service References\ServiceReference2_HF\EII_WebQueryForBarcode.wsdl" />
+    <None Include="Service References\ServiceReference4\Service1.wsdl" />
     <None Include="System.Data.DataSet2.datasource" />
     <None Include="System.Data.DataTable.datasource" />
   </ItemGroup>
@@ -245,9 +245,6 @@
     <None Include="Service References\ServiceReference1_C2B\WS_Baking.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\ServiceReference4\Service11.disco" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ServiceReference1_C2B\Ws_Baking1.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -274,6 +271,7 @@
     <Content Include="Document\ProducingDatabase2.mdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Service References\ServiceReference4\Service1.disco" />
     <None Include="Service References\ServiceReference2_HF\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.vb</LastGenOutput>
