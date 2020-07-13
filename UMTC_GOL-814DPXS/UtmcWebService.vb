@@ -102,7 +102,11 @@ Public Class UtmcWebService
                                 myTextLogger.Info("END ARMS_CheckIn.")
                                 If Not IsNothing(rtn_checkIN) Then
                                     If rtn_checkIN.Tables(0).Rows.Count > 0 Then
-
+                                        If rtn_checkIN.Tables(0).Rows(0).Item("errormsg").ToString <> "OK" _
+                                            Or rtn_checkIN.Tables(0).Rows(0).Item("errormsg").ToString <> "ok" Then
+                                            Return rtn_checkIN.Tables(0).Rows(0).Item("errormsg").ToString
+                                            Exit Function
+                                        End If
                                         myTextLogger.Info("rtn_checkIN GET.")
                                         TableToLogfile(rtn_checkIN.Tables(0))
                                         'MsgBox(rtn_checkIN.Tables(0).Rows(0).Item(8).ToString())
