@@ -997,9 +997,9 @@ Partial Class Form1
         Me.lab_M1_resultRecipeName.Location = New System.Drawing.Point(580, 201)
         Me.lab_M1_resultRecipeName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_resultRecipeName.Name = "lab_M1_resultRecipeName"
-        Me.lab_M1_resultRecipeName.Size = New System.Drawing.Size(243, 44)
+        Me.lab_M1_resultRecipeName.Size = New System.Drawing.Size(207, 44)
         Me.lab_M1_resultRecipeName.TabIndex = 114
-        Me.lab_M1_resultRecipeName.Text = "RecipeName:"
+        Me.lab_M1_resultRecipeName.Text = "配方名稱:"
         '
         'txt_M1_lineID
         '
@@ -2112,9 +2112,9 @@ Partial Class Form1
         Me.lab_M2_resultRecipeName.Location = New System.Drawing.Point(580, 201)
         Me.lab_M2_resultRecipeName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M2_resultRecipeName.Name = "lab_M2_resultRecipeName"
-        Me.lab_M2_resultRecipeName.Size = New System.Drawing.Size(243, 44)
+        Me.lab_M2_resultRecipeName.Size = New System.Drawing.Size(207, 44)
         Me.lab_M2_resultRecipeName.TabIndex = 121
-        Me.lab_M2_resultRecipeName.Text = "RecipeName:"
+        Me.lab_M2_resultRecipeName.Text = "配方名稱:"
         '
         'txt_M2_lineID
         '
@@ -3523,9 +3523,9 @@ Partial Class Form1
         Me.lab_M3_resultRecipeName.Location = New System.Drawing.Point(580, 201)
         Me.lab_M3_resultRecipeName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M3_resultRecipeName.Name = "lab_M3_resultRecipeName"
-        Me.lab_M3_resultRecipeName.Size = New System.Drawing.Size(243, 44)
+        Me.lab_M3_resultRecipeName.Size = New System.Drawing.Size(207, 44)
         Me.lab_M3_resultRecipeName.TabIndex = 121
-        Me.lab_M3_resultRecipeName.Text = "RecipeName:"
+        Me.lab_M3_resultRecipeName.Text = "配方名稱:"
         '
         'btn_M3_checkOK
         '
@@ -4792,9 +4792,9 @@ Partial Class Form1
         Me.lab_M4_resultRecipeName.Location = New System.Drawing.Point(580, 201)
         Me.lab_M4_resultRecipeName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M4_resultRecipeName.Name = "lab_M4_resultRecipeName"
-        Me.lab_M4_resultRecipeName.Size = New System.Drawing.Size(243, 44)
+        Me.lab_M4_resultRecipeName.Size = New System.Drawing.Size(207, 44)
         Me.lab_M4_resultRecipeName.TabIndex = 121
-        Me.lab_M4_resultRecipeName.Text = "RecipeName:"
+        Me.lab_M4_resultRecipeName.Text = "配方名稱:"
         '
         'btn_M4_checkOK
         '
