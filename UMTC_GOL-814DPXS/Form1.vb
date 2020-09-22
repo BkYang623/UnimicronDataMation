@@ -1071,13 +1071,17 @@ Public Class Form1
                                     '    End If
                                     'Next
 
+                                    'If Not M1SetRecipe(isVisualLotM1) Then
+                                    '    Panel_M1_Auth.Visible = False
+                                    '    Exit Sub
+                                    'End If
+
                                     RecordRecipeToLogfile(M1dtRecipe)
 
-                                    If Not M1SetRecipe(isVisualLotM1) Then
-                                        Panel_M1_Auth.Visible = False
-                                        Exit Sub
-                                    End If
-                                    If Not SetRecipe_2020New(M1dtRecipe, M1nowTmp, M1checkOK, myPLC_Mitsubishi_M1) Then
+                                    If SetRecipe_SZ(M1recipeName, M1dtRecipe, M1nowTmp, myPLC_Mitsubishi_M1) Then
+                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                    Else
+                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -1450,9 +1454,17 @@ Public Class Form1
                                     '    End If
                                     'Next
 
+                                    'If Not M2SetRecipe(isVisualLotM2) Then
+                                    '    Panel_M2_Auth.Visible = False
+                                    '    Exit Sub
+                                    'End If
+
                                     RecordRecipeToLogfile(M2dtRecipe)
 
-                                    If Not M2SetRecipe(isVisualLotM2) Then
+                                    If SetRecipe_SZ(M2recipeName, M2dtRecipe, M2nowTmp, myPLC_Mitsubishi_M2) Then
+                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                    Else
+                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M2_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -1825,9 +1837,17 @@ Public Class Form1
                                     '    End If
                                     'Next
 
+                                    'If Not M3SetRecipe(isVisualLotM3) Then
+                                    '    Panel_M3_Auth.Visible = False
+                                    '    Exit Sub
+                                    'End If
+
                                     RecordRecipeToLogfile(M3dtRecipe)
 
-                                    If Not M3SetRecipe(isVisualLotM3) Then
+                                    If SetRecipe_SZ(M3recipeName, M3dtRecipe, M3nowTmp, myPLC_Mitsubishi_M3) Then
+                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                    Else
+                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M3_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -2200,9 +2220,17 @@ Public Class Form1
                                     '    End If
                                     'Next
 
+                                    'If Not M4SetRecipe(isVisualLotM4) Then
+                                    '    Panel_M4_Auth.Visible = False
+                                    '    Exit Sub
+                                    'End If
+
                                     RecordRecipeToLogfile(M4dtRecipe)
 
-                                    If Not M4SetRecipe(isVisualLotM4) Then
+                                    If SetRecipe_SZ(M4recipeName, M4dtRecipe, M4nowTmp, myPLC_Mitsubishi_M4) Then
+                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                    Else
+                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M4_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -8574,10 +8602,10 @@ Public Class Form1
     ''' <param name="WebRpTable">M1dtRecipe</param>
     ''' <param name="MachineRp">dsMachineRp</param>
     ''' <returns></returns>
-    Private Function CompareRp(ByVal WebRpName As String, ByVal WebRpTable As DataTable, ByVal MachineRp As DataSet) As Boolean
-        Dim result, BoolRpName As Boolean
-        Dim MatchRpTableIndex As Integer = -1
+    Private Function CompareRp(ByVal WebRpName As String, ByVal WebRpTable As DataTable, ByVal MachineRp As DataSet) As Short
+        Dim BoolRpName As Boolean
         Dim UseSection As Integer = -1
+        Dim MatchRpTableIndex As Short = -1
         Dim DefaultColdingTime As String
 
         'Compare RecipeName
@@ -8590,9 +8618,8 @@ Public Class Form1
         'Compare RecipeName
         If BoolRpName = False Then
             myTextLogger.Info("配方比對異常:" + WebRpName + " ,機台無此配方名稱")
-            MessageBox.Show(WebRpName + " ,機台無此配方名稱", "配方比對異常", MessageBoxButtons.OK)
-            result = False
-            Return result
+            'MessageBox.Show(WebRpName + " ,機台無此配方名稱", "配方比對異常", MessageBoxButtons.OK)
+            Return -1
         End If
 
         TableToLogfile(MachineRp.Tables(MatchRpTableIndex))
@@ -8602,9 +8629,8 @@ Public Class Form1
             myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).ItemArray("段數").ToString + " " +
                               MachineRp.Tables(MatchRpTableIndex).Rows(0).ItemArray("RpName").ToString + ":" +
                               MachineRp.Tables(MatchRpTableIndex).Rows(0).ItemArray("UseSection").ToString + " ,段數比對不合")
-            MessageBox.Show(WebRpName + " ,段數比對不合", "配方比對異常", MessageBoxButtons.OK)
-            result = False
-            Return result
+            'MessageBox.Show(WebRpName + " ,段數比對不合", "配方比對異常", MessageBoxButtons.OK)
+            Return -1
         End If
 
         UseSection = CInt(WebRpTable.Rows(0).ItemArray("段數").ToString)
@@ -8612,18 +8638,16 @@ Public Class Form1
         For i = 0 To UseSection - 1
             If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("TargetTemperature").ToString <> WebRpTable.Rows(0)(4 + 3 * i).ToString() Then
                 myTextLogger.Info(WebRpName + " ,目標溫度比對不合")
-                MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
-                result = False
-                Return result
+                'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
+                Return -1
             End If
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
             If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("ThermostaticTime").ToString <> WebRpTable.Rows(0)(5 + 3 * i).ToString() Then
                 myTextLogger.Info(WebRpName + " ,恆溫時間比對不合")
-                MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
-                result = False
-                Return result
+                'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
+                Return -1
             End If
         Next
 
@@ -8636,23 +8660,20 @@ Public Class Form1
         For i = 0 To UseSection - 1
             If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("ColdingTime").ToString <> DefaultColdingTime Then
                 myTextLogger.Info(WebRpName + " ,降溫時間比對不合")
-                MessageBox.Show(WebRpName + " ,降溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
-                result = False
-                Return result
+                'MessageBox.Show(WebRpName + " ,降溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
+                Return -1
             End If
         Next
 
-
-        result = True
-        Return result
+        Return MatchRpTableIndex + 1 '人機配方從1開始
     End Function
 
-    Private Function SetRecipe_2020New(ByVal WebRecipe As DataTable, ByVal CurrentTemperature As Short, ByRef SetupOkCheck As Boolean, ByVal plc As PLC_MITSUBISHI) As Boolean
+    Private Function SetRecipe_SZ(ByVal WebRpName As String, ByVal WebRecipe As DataTable, ByVal CurrentTemperature As Short, ByVal plc As PLC_MITSUBISHI) As Boolean
         Dim LimitUp, LimitDown As String
         Dim result As Boolean = False
 
-        LimitUp = WebRecipe.Rows(0).Item("預熱上限") '預熱上限
-        LimitDown = WebRecipe.Rows(0).Item("預熱下限") '預熱下限
+        LimitUp = WebRecipe.Rows(0).Item("預熱上限").ToString '預熱上限
+        LimitDown = WebRecipe.Rows(0).Item("預熱下限").ToString '預熱下限
         'UseSection = CShort(WebRecipe.Rows(0).Item("段數")) '段數
 
         'If LimitUp = "" And LimitDown = "" Then
@@ -8673,12 +8694,10 @@ Public Class Form1
         If CurrentTemperature > CShort(LimitUp) Then    '檢查預熱溫度
             'MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
             MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            SetupOkCheck = False
             Return False
         ElseIf CurrentTemperature < CShort(LimitDown) Then    '檢查預熱溫度
             'MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
             MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            SetupOkCheck = False
             Return False
             'ElseIf M1SelectRecipeNumber <> 1 Then
             '    M1checkOK = False
@@ -8687,7 +8706,12 @@ Public Class Form1
         Else
             UpdateEqpRecipeTableValue(tmpEqpRpList)
 
-            If CompareRp(M1recipeName, M1dtRecipe, dsMachineRp) Then
+            Dim TmpRpIndex As Short
+            TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
+
+            If TmpRpIndex <> -1 Then
+                plc.SetDevice("D4563", TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
+                plc.SetDevice("D4564", 1)           'PC -> PLC D4564 配方選定:OK->1
                 plc.SetDevice("D4556", 1) 'PLC防呆0→1
                 plc.SetDevice("M50", 1) '手動切自動20150415
                 plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
@@ -8701,15 +8725,10 @@ Public Class Form1
                 '    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
                 'End If
                 result = True
-                MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Else
-
+                result = False
             End If
-
-
-
         End If
-
 
         Return result
     End Function
