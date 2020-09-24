@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="3426b45b-7f74-43bb-beaf-d3305c0a7cf5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="639b0127-9941-406d-b30d-250ae144da8b" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -19,10 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="C:\Users\yuchuan.chang\Desktop\UnimicronDataMation\UMTC_GOL-814DPXS\Service References\ServiceReference2\EII_WebQueryForBarcode.wsdl" Protocol="file" SourceId="1" />
+    <MetadataSource Address="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="EII_WebQueryForBarcode.wsdl" MetadataType="Wsdl" ID="eebe8fc0-ba75-4f49-b602-78585071017d" SourceId="1" SourceUrl="file:///C:/Users/yuchuan.chang/Desktop/UnimicronDataMation/UMTC_GOL-814DPXS/Service References/ServiceReference2/EII_WebQueryForBarcode.wsdl" />
+    <MetadataFile FileName="EII_WebQueryForBarcode.wsdl" MetadataType="Wsdl" ID="4c97f7d9-98c0-4155-b632-201939a64276" SourceId="1" SourceUrl="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?wsdl" />
+    <MetadataFile FileName="EII_WebQueryForBarcode.disco" MetadataType="Disco" ID="be29b86b-afb3-4852-bc02-f31ffef5f9ef" SourceId="1" SourceUrl="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

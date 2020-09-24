@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="QUERY">
@@ -334,6 +334,28 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="Query_CLSFLOW">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="spart" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Query_CLSFLOWResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Query_CLSFLOWResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="ARMS_CheckOut_withMOMI">
         <s:complexType>
           <s:sequence>
@@ -495,6 +517,12 @@
   <wsdl:message name="Query_ABF_TypeSoapOut">
     <wsdl:part name="parameters" element="tns:Query_ABF_TypeResponse" />
   </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWSoapIn">
+    <wsdl:part name="parameters" element="tns:Query_CLSFLOW" />
+  </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWSoapOut">
+    <wsdl:part name="parameters" element="tns:Query_CLSFLOWResponse" />
+  </wsdl:message>
   <wsdl:message name="ARMS_CheckOut_withMOMISoapIn">
     <wsdl:part name="parameters" element="tns:ARMS_CheckOut_withMOMI" />
   </wsdl:message>
@@ -646,6 +674,13 @@
     <wsdl:part name="sLOT" type="s:string" />
   </wsdl:message>
   <wsdl:message name="Query_ABF_TypeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWHttpGetIn">
+    <wsdl:part name="spart" type="s:string" />
+    <wsdl:part name="proc" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWHttpGetOut">
     <wsdl:part name="Body" element="tns:DataTable" />
   </wsdl:message>
   <wsdl:message name="ARMS_CheckOut_withMOMIHttpGetIn">
@@ -811,6 +846,13 @@
   <wsdl:message name="Query_ABF_TypeHttpPostOut">
     <wsdl:part name="Body" element="tns:DataTable" />
   </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWHttpPostIn">
+    <wsdl:part name="spart" type="s:string" />
+    <wsdl:part name="proc" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Query_CLSFLOWHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
   <wsdl:message name="ARMS_CheckOut_withMOMIHttpPostIn">
     <wsdl:part name="sLOTNO" type="s:string" />
     <wsdl:part name="sEMPID" type="s:string" />
@@ -900,6 +942,10 @@
       <wsdl:input message="tns:Query_ABF_TypeSoapIn" />
       <wsdl:output message="tns:Query_ABF_TypeSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <wsdl:input message="tns:Query_CLSFLOWSoapIn" />
+      <wsdl:output message="tns:Query_CLSFLOWSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="ARMS_CheckOut_withMOMI">
       <wsdl:input message="tns:ARMS_CheckOut_withMOMISoapIn" />
       <wsdl:output message="tns:ARMS_CheckOut_withMOMISoapOut" />
@@ -974,6 +1020,10 @@
       <wsdl:input message="tns:Query_ABF_TypeHttpGetIn" />
       <wsdl:output message="tns:Query_ABF_TypeHttpGetOut" />
     </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <wsdl:input message="tns:Query_CLSFLOWHttpGetIn" />
+      <wsdl:output message="tns:Query_CLSFLOWHttpGetOut" />
+    </wsdl:operation>
     <wsdl:operation name="ARMS_CheckOut_withMOMI">
       <wsdl:input message="tns:ARMS_CheckOut_withMOMIHttpGetIn" />
       <wsdl:output message="tns:ARMS_CheckOut_withMOMIHttpGetOut" />
@@ -1047,6 +1097,10 @@
     <wsdl:operation name="Query_ABF_Type">
       <wsdl:input message="tns:Query_ABF_TypeHttpPostIn" />
       <wsdl:output message="tns:Query_ABF_TypeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <wsdl:input message="tns:Query_CLSFLOWHttpPostIn" />
+      <wsdl:output message="tns:Query_CLSFLOWHttpPostOut" />
     </wsdl:operation>
     <wsdl:operation name="ARMS_CheckOut_withMOMI">
       <wsdl:input message="tns:ARMS_CheckOut_withMOMIHttpPostIn" />
@@ -1191,6 +1245,15 @@
     </wsdl:operation>
     <wsdl:operation name="Query_ABF_Type">
       <soap:operation soapAction="http://tempuri.org/Query_ABF_Type" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <soap:operation soapAction="http://tempuri.org/Query_CLSFLOW" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1363,6 +1426,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <soap12:operation soapAction="http://tempuri.org/Query_CLSFLOW" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_CheckOut_withMOMI">
       <soap12:operation soapAction="http://tempuri.org/ARMS_CheckOut_withMOMI" style="document" />
       <wsdl:input>
@@ -1521,6 +1593,15 @@
     </wsdl:operation>
     <wsdl:operation name="Query_ABF_Type">
       <http:operation location="/Query_ABF_Type" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <http:operation location="/Query_CLSFLOW" />
       <wsdl:input>
         <http:urlEncoded />
       </wsdl:input>
@@ -1693,6 +1774,15 @@
         <mime:mimeXml part="Body" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Query_CLSFLOW">
+      <http:operation location="/Query_CLSFLOW" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_CheckOut_withMOMI">
       <http:operation location="/ARMS_CheckOut_withMOMI" />
       <wsdl:input>
@@ -1723,16 +1813,16 @@
   </wsdl:binding>
   <wsdl:service name="EII_WebQueryForBarcode">
     <wsdl:port name="EII_WebQueryForBarcodeSoap" binding="tns:EII_WebQueryForBarcodeSoap">
-      <soap:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <soap:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeSoap12" binding="tns:EII_WebQueryForBarcodeSoap12">
-      <soap12:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <soap12:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeHttpGet" binding="tns:EII_WebQueryForBarcodeHttpGet">
-      <http:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <http:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeHttpPost" binding="tns:EII_WebQueryForBarcodeHttpPost">
-      <http:address location="http://10.44.66.108/Webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <http:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

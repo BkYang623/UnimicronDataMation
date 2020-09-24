@@ -162,6 +162,13 @@ Namespace ServiceReference_XF
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Query_ABF_Type", ReplyAction:="*")>  _
         Function Query_ABF_TypeAsync(ByVal sLOT As String) As System.Threading.Tasks.Task(Of System.Data.DataTable)
         
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Query_CLSFLOW", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function Query_CLSFLOW(ByVal spart As String, ByVal proc As String) As System.Data.DataTable
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Query_CLSFLOW", ReplyAction:="*")>  _
+        Function Query_CLSFLOWAsync(ByVal spart As String, ByVal proc As String) As System.Threading.Tasks.Task(Of System.Data.DataTable)
+        
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_CheckOut_withMOMI", ReplyAction:="*"),  _
          System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
         Function ARMS_CheckOut_withMOMI(ByVal sLOTNO As String, ByVal sEMPID As String, ByVal sQNTY As String, ByVal sNEXTLocation As String, ByVal sEQPNO As String, ByVal sLayer As String, ByVal sPROCCODE As String, ByVal sLOCATION As String, ByVal iFLAG As Integer) As System.Data.DataTable
@@ -371,6 +378,14 @@ Namespace ServiceReference_XF
         
         Public Function Query_ABF_TypeAsync(ByVal sLOT As String) As System.Threading.Tasks.Task(Of System.Data.DataTable) Implements ServiceReference_XF.EII_WebQueryForBarcodeSoap.Query_ABF_TypeAsync
             Return MyBase.Channel.Query_ABF_TypeAsync(sLOT)
+        End Function
+        
+        Public Function Query_CLSFLOW(ByVal spart As String, ByVal proc As String) As System.Data.DataTable Implements ServiceReference_XF.EII_WebQueryForBarcodeSoap.Query_CLSFLOW
+            Return MyBase.Channel.Query_CLSFLOW(spart, proc)
+        End Function
+        
+        Public Function Query_CLSFLOWAsync(ByVal spart As String, ByVal proc As String) As System.Threading.Tasks.Task(Of System.Data.DataTable) Implements ServiceReference_XF.EII_WebQueryForBarcodeSoap.Query_CLSFLOWAsync
+            Return MyBase.Channel.Query_CLSFLOWAsync(spart, proc)
         End Function
         
         Public Function ARMS_CheckOut_withMOMI(ByVal sLOTNO As String, ByVal sEMPID As String, ByVal sQNTY As String, ByVal sNEXTLocation As String, ByVal sEQPNO As String, ByVal sLayer As String, ByVal sPROCCODE As String, ByVal sLOCATION As String, ByVal iFLAG As Integer) As System.Data.DataTable Implements ServiceReference_XF.EII_WebQueryForBarcodeSoap.ARMS_CheckOut_withMOMI

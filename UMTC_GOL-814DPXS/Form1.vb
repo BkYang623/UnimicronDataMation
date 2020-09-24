@@ -7303,31 +7303,60 @@ Public Class Form1
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
 
-        Dim rp As String = Nothing
-        Dim lot As String = "198U9027-01-030" 'SMKANLRSD160802
+        Dim i As Integer = 3
 
-        rp = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(lot.Substring(0, 14),
-                                                        lot.Remove(0, 14), "PSP08",
-                                                        "PSPNOV001", "氮氣壓烤烤箱#1（C2A）" + "_" + M1ReportCH, False,
-                                                        "U100149", "Bb12345")
+        If i = 1 Then
+            Dim rp As String = Nothing
+            Dim lot As String = "198U9027-01-030" 'SMKANLRSD160802
 
-        Dim rp_tb As New DataTable
-        'Dim rp As String = "1,False,47,正常批,SMKANL3001,T2E 防焊MEC前烘烤_001_CH3,,PD_Run,10,,,預熱上限,,,,,,0,,,,,,預熱下限,,,,,,0,,,,,,段數,,,,,,1,,,,,,第1段_升溫時間,,,,,,0,,,,,,第1段_目標溫度,,,,,,170,,,,,,第1段_恆溫時間,,,,,,60,,,,,,第2段_升溫時間,,,,,,0,,,,,,第2段_目標溫度,,,,,,0,,,,,,第2段_恆溫時間,,,,,,0,,,,,,降溫時間,,,,,,-1,,,"
-        Dim rp_ary() As String = Nothing
-        Dim rp_dropTime As String = ""
+            rp = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(lot.Substring(0, 14),
+                                                            lot.Remove(0, 14), "PSP08",
+                                                            "PSPNOV001", "氮氣壓烤烤箱#1（C2A）" + "_" + M1ReportCH, False,
+                                                            "U100149", "Bb12345")
 
-        rp_ary = rp.Split(CChar(","))
-        rp_tb = GetRecipeTable(rp_ary)
+            Dim rp_tb As New DataTable
+            'Dim rp As String = "1,False,47,正常批,SMKANL3001,T2E 防焊MEC前烘烤_001_CH3,,PD_Run,10,,,預熱上限,,,,,,0,,,,,,預熱下限,,,,,,0,,,,,,段數,,,,,,1,,,,,,第1段_升溫時間,,,,,,0,,,,,,第1段_目標溫度,,,,,,170,,,,,,第1段_恆溫時間,,,,,,60,,,,,,第2段_升溫時間,,,,,,0,,,,,,第2段_目標溫度,,,,,,0,,,,,,第2段_恆溫時間,,,,,,0,,,,,,降溫時間,,,,,,-1,,,"
+            Dim rp_ary() As String = Nothing
+            Dim rp_dropTime As String = ""
 
-        Try
-            If (rp_tb.Rows(0).Item("降溫時間")) = "-1" Then
-                rp_dropTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
-            Else
-                rp_dropTime = CInt((rp_tb.Rows(0).Item("降溫時間")) * 10).ToString
+            rp_ary = rp.Split(CChar(","))
+            rp_tb = GetRecipeTable(rp_ary)
+
+            Try
+                If (rp_tb.Rows(0).Item("降溫時間")) = "-1" Then
+                    rp_dropTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                Else
+                    rp_dropTime = CInt((rp_tb.Rows(0).Item("降溫時間")) * 10).ToString
+                End If
+            Catch ex As Exception
+                MessageBox.Show(ex.ToString)
+            End Try
+        ElseIf i = 2 Then
+            Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+            Dim dt1, dt2 As DataTable
+            Dim lot1 As String = "207V3090-02-000"
+            dt1 = RecipeService_WS_XF.QUERY_NiAu(lot1.Substring(0, 14))
+
+            If dt1.Rows.Count > 0 Then
+                Dim _sPart As String = "2165311D08"
+                Dim _currProcName As String = dt1.Rows(0)(0).ToString
+                dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
+
+                If dt2.Rows.Count > 0 Then
+                    Dim _recipeName As String = dt2.Rows(0)(0).ToString
+                End If
             End If
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
+        ElseIf i = 3 Then
+            Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+            Dim dt1, dt2 As DataTable
+            Dim opid As String = ""
+            Dim sLot As String = "207V3090-02-000"
+
+            dt1 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
+            dt2 = RecipeService_WS_XF.ARMS_CheckIn(sLot, opid, "MachineNO", "gGUID",
+                                                   "CheckinDatetime", "CurrentProcess")
+        End If
+
     End Sub
 
     Private Function QueryLotNoCurrProcFromDB(ByVal dt As DataTable, ByVal row As DataRow) As EnumerableRowCollection(Of DataRow)
