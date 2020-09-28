@@ -196,7 +196,7 @@ Public Class UtmcWebService
         Dim gGUID As Guid
 
         rtn_read = xml_WS_XF.ARMS_CheckIn_Read(OP, Lot)
-
+        'xml_WS_XF.
         If Not IsNothing(rtn_read) Then
             myTextLogger.Info("ARMS_CheckIn_Read OK.")
             TableToLogfile(rtn_read)
