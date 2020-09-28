@@ -334,7 +334,7 @@ Public Class Form1
         myAutoRecipe = New AutoRecipe
 
         'DbLink
-        System.Diagnostics.Process.Start(My.Application.Info.DirectoryPath & "\DbLink.bat")
+        'System.Diagnostics.Process.Start(My.Application.Info.DirectoryPath & "\DbLink.bat")
 
         pEPL_State_CH1 = 0
         pEPL_State_CH2 = 0
