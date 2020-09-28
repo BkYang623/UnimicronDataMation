@@ -192,8 +192,8 @@ Public Class UtmcWebService
     ''' <returns></returns>
     Public Function webserviceCheckIn(ByVal OP As String, ByVal Lot As String) As String
         Dim xml_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
-        Dim rtn_read As DataTable
-        Dim rtn_checkIN As DataTable
+        Dim rtn_read, rtn_checkIN As DataTable
+        Dim gGUID As Guid
 
         rtn_read = xml_WS_XF.ARMS_CheckIn_Read(OP, Lot)
 
