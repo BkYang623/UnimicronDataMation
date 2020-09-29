@@ -7369,7 +7369,7 @@ Public Class Form1
         ElseIf TestInt = 1 Then
 
             InitEqpRecipeTable()
-            UpdateEqpRecipeTableValue(tmpEqpRpList)
+            UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
             If CompareRp(M1recipeName, M1dtRecipe, dsMachineRp) Then
             Else
@@ -8506,10 +8506,10 @@ Public Class Form1
                     tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + j))
                 Next
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + ((i * RpSpacing) + j)))
+                    tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
                 Next
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + ((i * RpSpacing) + j)))
+                    tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
                 Next
             Next
 
@@ -8546,50 +8546,49 @@ Public Class Form1
         End If
 
     End Sub
-    Private Sub UpdateEqpRecipeTableValue(ByRef _tmpEqpRpList As List(Of String))
+    Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByRef _tmpEqpRpList As List(Of String))
 
         ReDim tmpEqpRpListResult(_tmpEqpRpList.Count - 1)
-        myPLC_Mitsubishi_M1.ReadDeviceRandom(_tmpEqpRpList.ToArray, tmpEqpRpListResult)
+        plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, tmpEqpRpListResult)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
-                dsMachineRp.Tables(i).Clear()
+                'dsMachineRp.Tables(i).Clear()
                 For j = 0 To RpSection - 1
                     If j = 0 Then
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
                     Else
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("RpName") = ""
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("ColdingTime") = ""
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("UseSection") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 3))
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 3))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
                 Next
             Next
 
         Else
             For i = 0 To RpCount - 1
-                dsMachineRp.Tables(i).Clear()
+                'dsMachineRp.Tables(i).Clear()
                 For j = 0 To RpSection - 1
 
                     If j = 0 Then
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
                     Else
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("RpName") = ""
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("ColdingTime") = ""
-                        dsMachineRp.Tables(i).Rows(j).ItemArray("UseSection") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection))
-                    dsMachineRp.Tables(i).Rows(j).ItemArray("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection + RpSection))
-
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection + RpSection))
                 Next
             Next
         End If
@@ -8704,7 +8703,10 @@ Public Class Form1
             '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
             '    Return False
         Else
-            UpdateEqpRecipeTableValue(tmpEqpRpList)
+            UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
+            myTextLogger.Info("↓↓ EqRp[1] Recipe Record for Test↓↓")
+            TableToLogfile(dsMachineRp.Tables(0))
+            myTextLogger.Info("↑↑ EqRp[1] Recipe Record for Test↑↑")
 
             Dim TmpRpIndex As Short
             TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
