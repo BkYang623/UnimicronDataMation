@@ -7371,7 +7371,9 @@ Public Class Form1
             InitEqpRecipeTable()
             UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
-            If CompareRp(M1recipeName, M1dtRecipe, dsMachineRp) Then
+            Dim s As Short
+            s = CompareRp(M1recipeName, M1dtRecipe, dsMachineRp)
+            If s <> -1 Then
             Else
 
             End If
@@ -8439,18 +8441,18 @@ Public Class Form1
     Private Sub InitEqpRecipeTable()
 
         dsDefaultConfig.ReadXml(xmlDefaultConfig)
-        RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(0))
-        RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(1))
-        RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(2))
-        RpSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(3))
-        RpName = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(4))
-        SectionSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(5))
-        TargetTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(6))
-        ThermostaticTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(7))
-        ThermostaticTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(8))
-        ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(9))
-        UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(10))
-        RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).ItemArray(11))
+        RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
+        RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
+        RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(2))
+        RpSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(3))
+        RpName = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(4))
+        SectionSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(5))
+        TargetTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(6))
+        ThermostaticTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(7))
+        ThermostaticTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(8))
+        ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(9))
+        UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(10))
+        RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(11))
 
 
         If RpTableSort = 0 Then
@@ -8609,7 +8611,7 @@ Public Class Form1
 
         'Compare RecipeName
         For i = 0 To MachineRp.Tables.Count - 1
-            If MachineRp.Tables(i).Rows(0).ItemArray("RpName").ToString = WebRpName Then
+            If MachineRp.Tables(i).Rows(0).Item("RpName").ToString = WebRpName Then
                 MatchRpTableIndex = i
                 BoolRpName = True
             End If
@@ -8624,18 +8626,18 @@ Public Class Form1
         TableToLogfile(MachineRp.Tables(MatchRpTableIndex))
 
         'Compare UseSection
-        If MachineRp.Tables(MatchRpTableIndex).Rows(0).ItemArray("UseSection").ToString <> WebRpTable.Rows(0).ItemArray("段數").ToString Then
-            myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).ItemArray("段數").ToString + " " +
-                              MachineRp.Tables(MatchRpTableIndex).Rows(0).ItemArray("RpName").ToString + ":" +
-                              MachineRp.Tables(MatchRpTableIndex).Rows(0).ItemArray("UseSection").ToString + " ,段數比對不合")
+        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString <> WebRpTable.Rows(0).Item("段數").ToString Then
+            myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("段數").ToString + " " +
+                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString + " ,段數比對不合")
             'MessageBox.Show(WebRpName + " ,段數比對不合", "配方比對異常", MessageBoxButtons.OK)
             Return -1
         End If
 
-        UseSection = CInt(WebRpTable.Rows(0).ItemArray("段數").ToString)
+        UseSection = CInt(WebRpTable.Rows(0).Item("段數").ToString)
         'Compare TargetTemperature
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("TargetTemperature").ToString <> WebRpTable.Rows(0)(4 + 3 * i).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> WebRpTable.Rows(0)(4 + 3 * i).ToString() Then
                 myTextLogger.Info(WebRpName + " ,目標溫度比對不合")
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
@@ -8643,7 +8645,7 @@ Public Class Form1
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("ThermostaticTime").ToString <> WebRpTable.Rows(0)(5 + 3 * i).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> WebRpTable.Rows(0)(5 + 3 * i).ToString() Then
                 myTextLogger.Info(WebRpName + " ,恆溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
@@ -8657,7 +8659,7 @@ Public Class Form1
         End If
         'Compare ColdingTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).ItemArray("ColdingTime").ToString <> DefaultColdingTime Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ColdingTime").ToString <> DefaultColdingTime Then
                 myTextLogger.Info(WebRpName + " ,降溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,降溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
