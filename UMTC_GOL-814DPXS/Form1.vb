@@ -598,6 +598,8 @@ Public Class Form1
         dv_M3_ProductionList.DataSource = M3tmpProducingTableBindingSource
         dv_M4_ProductionList.DataSource = M4tmpProducingTableBindingSource
 
+        InitEqpRecipeTable()
+
         If dtLocal.Rows(0).Item("S3") = "1" Then
 
             ConnectAndInitialAccessProducingDb()
@@ -8440,6 +8442,7 @@ Public Class Form1
 
     Private Sub InitEqpRecipeTable()
 
+        dsMachineRp.Tables.Clear()
         dsDefaultConfig.ReadXml(xmlDefaultConfig)
         RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
         RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
