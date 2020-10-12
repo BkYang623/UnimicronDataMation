@@ -12,7 +12,7 @@ Public Class Form1
     '群策C2B Webservice ServiceReference1設定
     'http://10.112.65.111/WS_RMS/Ws_Baking.asmx
 
-    Private myAutoRecipe As AutoRecipe
+    'Private myAutoRecipe As AutoRecipe
     Private myUtmcWebService As New UtmcWebService
     Private myPLC_Mitsubishi_M1 As PLC_MITSUBISHI
     Private myPLC_Mitsubishi_M2 As PLC_MITSUBISHI
@@ -331,7 +331,7 @@ Public Class Form1
             Exit Sub
         End If
 
-        myAutoRecipe = New AutoRecipe
+        'myAutoRecipe = New AutoRecipe
 
         'DbLink
         'System.Diagnostics.Process.Start(My.Application.Info.DirectoryPath & "\DbLink.bat")
@@ -590,14 +590,14 @@ Public Class Form1
 
         If dtLocal.Rows(0).Item("S3") = "1" Then
 
-            ConnectAndInitialAccessProducingDb()
-            ConnectAndInitialAccessDetailsDb()
+            'ConnectAndInitialAccessProducingDb()
+            'ConnectAndInitialAccessDetailsDb()
 
-            Try
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
-            Catch ex As Exception
+            'Try
+            '    RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
+            'Catch ex As Exception
 
-            End Try
+            'End Try
 
         ElseIf dtLocal.Rows(0).Item("PCB") = "1" Then
         ElseIf dtLocal.Rows(0).Item("C2B") = "1" Then
@@ -825,12 +825,12 @@ Public Class Form1
             myTextLogger.Info(ex.ToString)
         End Try
 
-        Try
-            RecipeService_WS_Baking.APMonitor(Process.GetCurrentProcess().MainModule.ModuleName, Environment.MachineName,
-                                              My.Application.Info.DirectoryPath, Now, "", Me.Text)
-        Catch ex As Exception
-            myTextLogger.Info(ex.ToString)
-        End Try
+        'Try
+        '    RecipeService_WS_Baking.APMonitor(Process.GetCurrentProcess().MainModule.ModuleName, Environment.MachineName,
+        '                                      My.Application.Info.DirectoryPath, Now, "", Me.Text)
+        'Catch ex As Exception
+        '    myTextLogger.Info(ex.ToString)
+        'End Try
     End Sub
 
     Public Sub timer_M1_Event_Tick(sender As Object, e As EventArgs) Handles timer_M1_Event.Tick
@@ -1047,18 +1047,18 @@ Public Class Form1
                                             Exit For
                                         End If
                                         'Inssert Data To DB
-                                        ConnectToDB() 'update dtProducingDB
-                                        If Not InsertDataToAccess(M1tmpRow(i)) Then
-                                            myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
-                                            MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                            Panel_M1_Auth.Visible = False
-                                            Exit Sub
-                                        End If
+                                        'ConnectToDB() 'update dtProducingDB
+                                        'If Not InsertDataToAccess(M1tmpRow(i)) Then
+                                        '    myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
+                                        '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                                        '    Panel_M1_Auth.Visible = False
+                                        '    Exit Sub
+                                        'End If
 
-                                        ConnectToDetailDB()
-                                        If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
-                                            myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
-                                        End If
+                                        'ConnectToDetailDB()
+                                        'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
+                                        '    myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
+                                        'End If
                                     Next
 
                                     RecordRecipeToLogfile(M1dtRecipe)
@@ -1422,18 +1422,18 @@ Public Class Form1
                                             Exit For
                                         End If
                                         'Inssert Data To DB
-                                        ConnectToDB() 'update dtProducingDB
-                                        If Not InsertDataToAccess(M2tmpRow(i)) Then
-                                            myTextLogger.Info("M2網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M2tmpRow(i).Item("LotNo"))
-                                            MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                            Panel_M2_Auth.Visible = False
-                                            Exit Sub
-                                        End If
+                                        'ConnectToDB() 'update dtProducingDB
+                                        'If Not InsertDataToAccess(M2tmpRow(i)) Then
+                                        '    myTextLogger.Info("M2網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M2tmpRow(i).Item("LotNo"))
+                                        '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                                        '    Panel_M2_Auth.Visible = False
+                                        '    Exit Sub
+                                        'End If
 
-                                        ConnectToDetailDB()
-                                        If Not UpdateRecipeNameProducingTimeToDetailsAccess(M2tmpRow(i).Item("LotNo"), M2tmpRow(i).Item("currProc"), txt_M2_machineNo.Text, M2ReportCH, M2recipeName, GetProducingTime(M2dtRecipe)) Then
-                                            myTextLogger.Info("M2網路連線異常,生產前更新Details資料庫失敗. " & M2tmpRow(i).Item("LotNo"))
-                                        End If
+                                        'ConnectToDetailDB()
+                                        'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M2tmpRow(i).Item("LotNo"), M2tmpRow(i).Item("currProc"), txt_M2_machineNo.Text, M2ReportCH, M2recipeName, GetProducingTime(M2dtRecipe)) Then
+                                        '    myTextLogger.Info("M2網路連線異常,生產前更新Details資料庫失敗. " & M2tmpRow(i).Item("LotNo"))
+                                        'End If
                                     Next
 
                                     RecordRecipeToLogfile(M2dtRecipe)
@@ -1797,18 +1797,18 @@ Public Class Form1
                                             Exit For
                                         End If
                                         'Inssert Data To DB
-                                        ConnectToDB() 'update dtProducingDB
-                                        If Not InsertDataToAccess(M3tmpRow(i)) Then
-                                            myTextLogger.Info("M3網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M3tmpRow(i).Item("LotNo"))
-                                            MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                            Panel_M3_Auth.Visible = False
-                                            Exit Sub
-                                        End If
+                                        'ConnectToDB() 'update dtProducingDB
+                                        'If Not InsertDataToAccess(M3tmpRow(i)) Then
+                                        '    myTextLogger.Info("M3網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M3tmpRow(i).Item("LotNo"))
+                                        '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                                        '    Panel_M3_Auth.Visible = False
+                                        '    Exit Sub
+                                        'End If
 
-                                        ConnectToDetailDB()
-                                        If Not UpdateRecipeNameProducingTimeToDetailsAccess(M3tmpRow(i).Item("LotNo"), M3tmpRow(i).Item("currProc"), txt_M3_machineNo.Text, M3ReportCH, M3recipeName, GetProducingTime(M3dtRecipe)) Then
-                                            myTextLogger.Info("M3網路連線異常,生產前更新Details資料庫失敗. " & M3tmpRow(i).Item("LotNo"))
-                                        End If
+                                        'ConnectToDetailDB()
+                                        'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M3tmpRow(i).Item("LotNo"), M3tmpRow(i).Item("currProc"), txt_M3_machineNo.Text, M3ReportCH, M3recipeName, GetProducingTime(M3dtRecipe)) Then
+                                        '    myTextLogger.Info("M3網路連線異常,生產前更新Details資料庫失敗. " & M3tmpRow(i).Item("LotNo"))
+                                        'End If
                                     Next
 
                                     RecordRecipeToLogfile(M3dtRecipe)
@@ -2172,18 +2172,18 @@ Public Class Form1
                                             Exit For
                                         End If
                                         'Inssert Data To DB
-                                        ConnectToDB() 'update dtProducingDB
-                                        If Not InsertDataToAccess(M4tmpRow(i)) Then
-                                            myTextLogger.Info("M4網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M4tmpRow(i).Item("LotNo"))
-                                            MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                            Panel_M4_Auth.Visible = False
-                                            Exit Sub
-                                        End If
+                                        'ConnectToDB() 'update dtProducingDB
+                                        'If Not InsertDataToAccess(M4tmpRow(i)) Then
+                                        '    myTextLogger.Info("M4網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M4tmpRow(i).Item("LotNo"))
+                                        '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                                        '    Panel_M4_Auth.Visible = False
+                                        '    Exit Sub
+                                        'End If
 
-                                        ConnectToDetailDB()
-                                        If Not UpdateRecipeNameProducingTimeToDetailsAccess(M4tmpRow(i).Item("LotNo"), M4tmpRow(i).Item("currProc"), txt_M4_machineNo.Text, M4ReportCH, M4recipeName, GetProducingTime(M4dtRecipe)) Then
-                                            myTextLogger.Info("M4網路連線異常,生產前更新Details資料庫失敗. " & M4tmpRow(i).Item("LotNo"))
-                                        End If
+                                        'ConnectToDetailDB()
+                                        'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M4tmpRow(i).Item("LotNo"), M4tmpRow(i).Item("currProc"), txt_M4_machineNo.Text, M4ReportCH, M4recipeName, GetProducingTime(M4dtRecipe)) Then
+                                        '    myTextLogger.Info("M4網路連線異常,生產前更新Details資料庫失敗. " & M4tmpRow(i).Item("LotNo"))
+                                        'End If
                                     Next
 
                                     RecordRecipeToLogfile(M4dtRecipe)
@@ -2723,9 +2723,9 @@ Public Class Form1
                             M1tmpProducingTable.AcceptChanges()
                             Exit For
                         Else
-                            ConnectToDB()
-                            ConnectToDetailDB()
-                            lab_M1_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M1tmpProducingTable, txt_M1_procCode.Text, M1ReportCH, M1ProcName, txt_M1_machineNo.Text)
+                            'ConnectToDB()
+                            'ConnectToDetailDB()
+                            'lab_M1_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M1tmpProducingTable, txt_M1_procCode.Text, M1ReportCH, M1ProcName, txt_M1_machineNo.Text)
                             myPLC_Mitsubishi_M1.SetDevice("M7500", 0)
                             myTextLogger.Info("M1 FINISH M7500 OFF.")
                         End If
@@ -3059,9 +3059,9 @@ Public Class Form1
                                 M2tmpProducingTable.AcceptChanges()
                                 Exit For
                             Else
-                                ConnectToDB()
-                                ConnectToDetailDB()
-                                lab_M2_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M2tmpProducingTable, txt_M2_procCode.Text, M2ReportCH, M2ProcName, txt_M2_machineNo.Text)
+                                'ConnectToDB()
+                                'ConnectToDetailDB()
+                                'lab_M2_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M2tmpProducingTable, txt_M2_procCode.Text, M2ReportCH, M2ProcName, txt_M2_machineNo.Text)
                                 myPLC_Mitsubishi_M2.SetDevice("M7500", 0)
                                 myTextLogger.Info("M2 FINISH M7500 OFF.")
                             End If
@@ -3421,9 +3421,9 @@ Public Class Form1
                                 M3tmpProducingTable.AcceptChanges()
                                 Exit For
                             Else
-                                ConnectToDB()
-                                ConnectToDetailDB()
-                                lab_M3_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M3tmpProducingTable, txt_M3_procCode.Text, M3ReportCH, M3ProcName, txt_M3_machineNo.Text)
+                                'ConnectToDB()
+                                'ConnectToDetailDB()
+                                'lab_M3_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M3tmpProducingTable, txt_M3_procCode.Text, M3ReportCH, M3ProcName, txt_M3_machineNo.Text)
                                 myPLC_Mitsubishi_M3.SetDevice("M7500", 0)
                                 myTextLogger.Info("M3 FINISH M7500 OFF.")
                             End If
@@ -3780,9 +3780,9 @@ Public Class Form1
                                 M4tmpProducingTable.AcceptChanges()
                                 Exit For
                             Else
-                                ConnectToDB()
-                                ConnectToDetailDB()
-                                lab_M4_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M4tmpProducingTable, txt_M4_procCode.Text, M4ReportCH, M4ProcName, txt_M4_machineNo.Text)
+                                'ConnectToDB()
+                                'ConnectToDetailDB()
+                                'lab_M4_CheckInResult.Text = AutoCheckoutWhenProcessEnd(dtProducingDB, M4tmpProducingTable, txt_M4_procCode.Text, M4ReportCH, M4ProcName, txt_M4_machineNo.Text)
                                 myPLC_Mitsubishi_M4.SetDevice("M7500", 0)
                                 myTextLogger.Info("M4 FINISH M7500 OFF.")
                             End If
@@ -6333,9 +6333,9 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
-                ConnectToDB() 'update dtProducingDB
-                ConnectToDetailDB()
+                'txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'ConnectToDB() 'update dtProducingDB
+                'ConnectToDetailDB()
 
                 If txt_M1_批號.TextLength < 14 Then
                     MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
@@ -6421,9 +6421,9 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
-                ConnectToDB() 'update dtProducingDB
-                ConnectToDetailDB()
+                'txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'ConnectToDB() 'update dtProducingDB
+                'ConnectToDetailDB()
 
                 If txt_M2_批號.TextLength < 14 Then
                     MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
@@ -6509,9 +6509,9 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
-                ConnectToDB() 'update dtProducingDB
-                ConnectToDetailDB()
+                'txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'ConnectToDB() 'update dtProducingDB
+                'ConnectToDetailDB()
 
                 If txt_M3_批號.TextLength < 14 Then
                     MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
@@ -6597,9 +6597,9 @@ Public Class Form1
                     MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
-                txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
-                ConnectToDB() 'update dtProducingDB
-                ConnectToDetailDB()
+                'txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
+                'ConnectToDB() 'update dtProducingDB
+                'ConnectToDetailDB()
 
                 If txt_M4_批號.TextLength < 14 Then
                     MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
@@ -7159,7 +7159,7 @@ Public Class Form1
                             Dim queryResult As EnumerableRowCollection(Of DataRow) = Nothing
                             InputPiece = 0
 
-                            ConnectToDB()
+                            'ConnectToDB()
 
                             queryResult = QueryLotNoCurrProcFromDB(dtProducingDB, LotNo, currProc)
                             myTextLogger.Info(LotNo & " 片數輔助資料查詢筆數:" & queryResult.Count)
@@ -8056,17 +8056,28 @@ Public Class Form1
                 UID = InputBox("Please Enter UID.", "輸入工號/Enter UID")
                 PWD = InputBox("Please Enter PWD.", "輸入密碼/Enter PWD")
 
-                If (UID = "gp") Or (RecipeService_WS_Baking.CheckPassword(UID, PWD)) Then
+                If (UID = "gp") Then
                     myTextLogger.Info(Me.Text & " Process Close." & UID)
-
+                Else
+                    Dim t As Boolean
                     Try
-                        RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S2", UID & " EPL Close")
+                        t = RecipeService_WS_Baking.CheckPassword(UID, PWD)
                     Catch ex As Exception
 
                     End Try
-                Else
-                    MsgBox("工號或密碼錯誤/UID or PWD error.", MsgBoxStyle.Information, "Message")
-                    e.Cancel = True
+
+                    If t Then
+                        myTextLogger.Info(Me.Text & " Process Close." & UID)
+
+                        'Try
+                        '    RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S2", UID & " EPL Close")
+                        'Catch ex As Exception
+
+                        'End Try
+                    Else
+                        MessageBox.Show("工號或密碼錯誤/UID or PWD error.", "Tips", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        e.Cancel = True
+                    End If
                 End If
             Else
                 e.Cancel = True
