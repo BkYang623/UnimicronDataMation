@@ -8622,7 +8622,6 @@ Public Class Form1
         'Compare RecipeName
         If BoolRpName = False Then
             myTextLogger.Info("配方比對異常:" + WebRpName + " ,機台無此配方名稱")
-            'MessageBox.Show(WebRpName + " ,機台無此配方名稱", "配方比對異常", MessageBoxButtons.OK)
             Return -1
         End If
 
@@ -8664,7 +8663,6 @@ Public Class Form1
         For i = 0 To UseSection - 1
             If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ColdingTime").ToString <> DefaultColdingTime Then
                 myTextLogger.Info(WebRpName + " ,降溫時間比對不合")
-                'MessageBox.Show(WebRpName + " ,降溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
         Next
@@ -8678,16 +8676,7 @@ Public Class Form1
 
         LimitUp = WebRecipe.Rows(0).Item("預熱上限").ToString '預熱上限
         LimitDown = WebRecipe.Rows(0).Item("預熱下限").ToString '預熱下限
-        'UseSection = CShort(WebRecipe.Rows(0).Item("段數")) '段數
 
-        'If LimitUp = "" And LimitDown = "" Then
-        '    LimitUp = "999"
-        '    LimitDown = "0"
-        'End If
-        'If LimitUp = "0" And LimitDown = "0" Then    '檢查預熱溫度
-        '    LimitUp = "999"
-        '    LimitDown = "0"
-        'End If
         If LimitUp = "0" Or LimitUp = "" Then
             LimitUp = "999"
         End If
@@ -8696,17 +8685,11 @@ Public Class Form1
         End If
 
         If CurrentTemperature > CShort(LimitUp) Then    '檢查預熱溫度
-            'MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
             MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return False
         ElseIf CurrentTemperature < CShort(LimitDown) Then    '檢查預熱溫度
-            'MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
             MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return False
-            'ElseIf M1SelectRecipeNumber <> 1 Then
-            '    M1checkOK = False
-            '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
-            '    Return False
         Else
             UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
             myTextLogger.Info("↓↓ EqRp[1] Recipe Record for Test↓↓")
