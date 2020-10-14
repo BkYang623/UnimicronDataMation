@@ -7370,6 +7370,15 @@ Public Class Form1
 #End Region
         ElseIf TestInt = 1 Then
 
+            'Dim tmp As Integer = 21825
+            'Dim tmpstring1, tmpstring2, result As String
+            'tmpstring1 = Conversion.Hex(tmp)
+            'If tmpstring1.Length = 4 Then
+            '    tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(2, 2))
+            '    tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(0, 2))
+            '    result += tmpstring2
+            'End If
+
             InitEqpRecipeTable()
             UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
@@ -8442,6 +8451,7 @@ Public Class Form1
 
     Private Sub InitEqpRecipeTable()
 
+        tmpEqpRpList.Clear()
         dsMachineRp.Tables.Clear()
         dsDefaultConfig.ReadXml(xmlDefaultConfig)
         RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
@@ -8551,7 +8561,7 @@ Public Class Form1
         End If
 
     End Sub
-    Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByRef _tmpEqpRpList As List(Of String))
+    Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
 
         ReDim tmpEqpRpListResult(_tmpEqpRpList.Count - 1)
         plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, tmpEqpRpListResult)
@@ -8561,7 +8571,7 @@ Public Class Form1
                 'dsMachineRp.Tables(i).Clear()
                 For j = 0 To RpSection - 1
                     If j = 0 Then
-                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
                     Else
@@ -8582,7 +8592,7 @@ Public Class Form1
                 For j = 0 To RpSection - 1
 
                     If j = 0 Then
-                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
                     Else
@@ -8598,6 +8608,35 @@ Public Class Form1
             Next
         End If
     End Sub
+
+    Private Function ReadEqRpname(ByVal plc As PLC_MITSUBISHI, ByVal RpIndex As Integer, ByVal RpNameMaxLength As Integer) As String
+        Dim tmpstring1, tmpstring2 As String
+        Dim result As String = ""
+        Dim tmp As Short
+        Dim readplc As Integer
+
+        For i = 0 To (RpNameMaxLength / 2) - 1
+            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 21) + i), tmp)
+            tmpstring1 = Conversion.Hex(readplc)
+            If tmpstring1.Length = 4 Then
+                tmpstring2 = ""
+                tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(2, 2))
+                tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(0, 2))
+                result += tmpstring2
+            End If
+        Next
+
+        result = result.Trim
+        Return result
+    End Function
+
+    Public Function HexStringToAsciiString(ByVal hexString As String) As String
+        Dim array() As String = hexString.Split(New Char() {" "c}, StringSplitOptions.RemoveEmptyEntries)
+        For idx As Integer = 0 To array.Length - 1
+            array(idx) = Chr(CInt(String.Format("&h{0}", array(idx))))
+        Next
+        Return String.Join(String.Empty, array)
+    End Function
 
     ''' <summary>
     ''' Compare WebserviceRecipe and EquipmentRecipe(20Sets)
@@ -8647,7 +8686,7 @@ Public Class Form1
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> WebRpTable.Rows(0)(5 + 3 * i).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToInt32(WebRpTable.Rows(0)(5 + 3 * i)) * 10).ToString Then '時間*10
                 myTextLogger.Info(WebRpName + " ,恆溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
@@ -8661,7 +8700,7 @@ Public Class Form1
         End If
         'Compare ColdingTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ColdingTime").ToString <> DefaultColdingTime Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ColdingTime").ToString <> (Convert.ToInt32(DefaultColdingTime) * 10).ToString Then '時間*10
                 myTextLogger.Info(WebRpName + " ,降溫時間比對不合")
                 Return -1
             End If
