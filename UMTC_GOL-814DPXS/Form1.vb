@@ -225,7 +225,7 @@ Public Class Form1
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
     Dim M3nowTmp, M3nowSection, M3useSection, M3nowStatus As Short 'M3nowStatus=D4500
     Dim M3_D4556, M3_D4557, M3_D4558, M3_D4559, M3_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
-    Dim M3_M719, M3_M718,M3_M208 As Integer
+    Dim M3_M719, M3_M718, M3_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M3_D531:Recipe組數
 
     Dim myFileOutput_M3 As New DataMationFileOutput
@@ -7332,6 +7332,7 @@ Public Class Form1
                 MessageBox.Show(ex.ToString)
             End Try
         ElseIf i = 2 Then
+            ''取配方名稱
             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
             Dim dt1, dt2 As DataTable
             Dim lot1 As String = "207V3090-02-000"
@@ -7347,14 +7348,62 @@ Public Class Form1
                 End If
             End If
         ElseIf i = 3 Then
-            Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
-            Dim dt1, dt2 As DataTable
-            Dim opid As String = ""
-            Dim sLot As String = "207V3090-02-000"
+            ''
+            ''缺機台名稱, 配方名稱, 站點名稱
+            ''
 
-            dt1 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
-            dt2 = RecipeService_WS_XF.ARMS_CheckIn(sLot, opid, "MachineNO", "gGUID",
-                                                   "CheckinDatetime", "CurrentProcess")
+            ''Checkin流程
+            Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+            Dim dt1, dt2, dt3 As DataTable
+            Dim opid As String = "07879"
+            Dim sLot As String = "20923028-02-00"
+            Dim rtn_checkInOK As String = ""
+
+            '1.比對站點
+            dt1 = RecipeService_WS_XF.QUERY_NiAu(sLot.Substring(0, 14))
+            'dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot)
+            If dt1.Rows.Count > 0 Then
+                If myUtmcWebService.CheckCurrProcess("myString", dt1.Rows(0)(0)) <> 0 Then
+                    '2.CheckIn_Read
+                    dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
+                    '3.確認批號狀態
+                    If dt2.Rows(0).Item("CURRENT_STATUS") = "MoveIn" Then
+                        If dt2.Rows.Count > 0 Then
+                            If dt2.Rows(0).Item("errormsg").ToString = "OK" Then
+                                Dim gGUID, currentProcess As String
+
+                                gGUID = dt2.Rows(0).Item("GUID")
+                                currentProcess = dt2.Rows(0).Item("Current_process")
+                                '4.ARMS_CheckIn
+                                dt3 = RecipeService_WS_XF.ARMS_CheckIn(sLot, opid, "MachineNO", gGUID,
+                                                               DateTime.Now, currentProcess)
+                                If dt3.Rows.Count > 0 Then
+                                    rtn_checkInOK = dt3.Rows(0).Item(8).ToString()
+                                Else
+                                    'ARMS_CheckIn查詢錯誤
+                                End If
+                            Else
+                                rtn_checkInOK = sLot + dt2.Rows(0).Item("errormsg").ToString
+                            End If
+
+                        Else
+                            'ARMS_CheckIn_Read查詢錯誤
+                        End If
+                    ElseIf dt2.Rows(0).Item("CURRENT_STATUS") = "CheckIn" Then
+                        rtn_checkInOK = "OK"
+                    Else
+                        '狀態錯誤
+                        rtn_checkInOK = dt2.Rows(0).Item("errormsg")
+                    End If
+                Else
+                    '站點錯誤
+                End If
+            Else
+                'QUERY_NiAu查詢錯誤
+            End If
+
+
+
         End If
 
     End Sub
