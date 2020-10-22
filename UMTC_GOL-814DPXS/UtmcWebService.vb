@@ -190,18 +190,54 @@ Public Class UtmcWebService
     ''' 新豐廠用
     ''' </summary>
     ''' <returns></returns>
-    Public Function webserviceCheckIn(ByVal OP As String, ByVal Lot As String) As String
-        Dim xml_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
-        Dim rtn_read, rtn_checkIN As DataTable
-        Dim gGUID As Guid
+    Public Function webserviceCheckIn(ByVal opid As String, ByVal sLot As String,
+                               ByVal myMachineName As String, ByVal pCurrPoc As String) As String
+        Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+        Dim dt1, dt2, dt3 As DataTable
+        Dim rtn_checkInOK As String = ""
 
-        rtn_read = xml_WS_XF.ARMS_CheckIn_Read(OP, Lot)
-        'xml_WS_XF.
-        If Not IsNothing(rtn_read) Then
-            myTextLogger.Info("ARMS_CheckIn_Read OK.")
-            TableToLogfile(rtn_read)
+        '1.比對站點
+        dt1 = RecipeService_WS_XF.QUERY_NiAu(sLot.Substring(0, 14))
+        If dt1.Rows.Count > 0 Then
+            If CheckCurrProcess(pCurrPoc, dt1.Rows(0)(0)) <> 0 Then
+                '2.CheckIn_Read
+                dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
+                '3.確認批號狀態
+                If dt2.Rows(0).Item("CURRENT_STATUS") = "MoveIn" Then
+                    If dt2.Rows.Count > 0 Then
+                        If dt2.Rows(0).Item("errormsg").ToString = "OK" Then
+                            Dim gGUID, currentProcess As String
+
+                            gGUID = dt2.Rows(0).Item("GUID")
+                            currentProcess = dt2.Rows(0).Item("Current_process")
+                            '4.ARMS_CheckIn
+                            dt3 = RecipeService_WS_XF.ARMS_CheckIn(sLot, opid, myMachineName, gGUID,
+                                                           DateTime.Now, currentProcess)
+                            If dt3.Rows.Count > 0 Then
+                                rtn_checkInOK = dt3.Rows(0).Item(8).ToString()
+                            Else
+                                Return "ARMS_CheckIn查詢0筆資料"
+                            End If
+                        Else
+                            rtn_checkInOK = sLot + dt2.Rows(0).Item("errormsg").ToString
+                        End If
+                    Else
+                        Return "ARMS_CheckIn_Read查詢0筆資料"
+                    End If
+                ElseIf dt2.Rows(0).Item("CURRENT_STATUS") = "CheckIn" Then
+                    rtn_checkInOK = "OK"
+                Else
+                    '狀態錯誤
+                    rtn_checkInOK = dt2.Rows(0).Item("errormsg")
+                End If
+            Else
+                Return "站點錯誤 批號不在當站"
+            End If
+        Else
+            Return "QUERY_NiAu查詢0筆資料"
         End If
 
+        Return rtn_checkInOK
     End Function
 
     Public Function webserviceCheckOut(ByVal OP As String, ByVal Part As String, ByVal Lot As String,

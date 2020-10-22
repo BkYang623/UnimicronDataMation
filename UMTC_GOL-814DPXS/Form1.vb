@@ -937,57 +937,84 @@ Public Class Form1
                     Else
                         isVisualLotM1 = False
                         For i = 0 To M1tmpRow.Count - 1
-                            '取得CurrProc
-                            Dim rtn_WIPinfo As DataSet
-                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14)))
-                            WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
-                            WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
+                            'D780~787
+                            Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
+                            Dim dt1, dt2 As DataTable
+                            'Dim lot1 As String = "207V3090-02-000"
+                            dt1 = RecipeService_WS_XF.QUERY_NiAu((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
 
-                            '取得Recipe
-                            Dim rtn_TypeName As String = Nothing
-                            RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        M1tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
-                                                        dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
-                                                        txt_M1_UID.Text, txt_M1_PWD.Text)
+                            If dt1.Rows.Count > 0 Then
+                                Dim _sPart As String = "2165311D08"
+                                Dim _currProcName As String = dt1.Rows(0)(0).ToString
+                                dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
 
-                            myTextLogger.Info(RecipeSpec)
-                            tmpRecipeAry = Nothing
-                            tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                            rtn_TypeName = tmpRecipeAry(3)
-
-                            If tmpRecipeAry(1) = "False" Then
-                                isByPassM1 = False
+                                If dt2.Rows.Count > 0 Then
+                                    Dim _recipeName As String = dt2.Rows(0)(0).ToString
+                                Else
+                                    lab_M1_CheckInResult.Text = "Query_CLSFLOW查詢0筆資料"
+                                    myTextLogger.Info("Query_CLSFLOW查詢0筆資料")
+                                    MessageBox.Show("Query_CLSFLOW查詢0筆資料", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                                    Exit Sub
+                                End If
                             Else
-                                isByPassM1 = True
-                            End If
-
-                            '1:正常生產 2:虛擬批 3:NG
-                            If tmpRecipeAry(0) <> "1" Then
-                                MsgBox("Webservice:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
-                                Panel_M1_Auth.Visible = False
+                                lab_M1_CheckInResult.Text = "QUERY_NiAu查詢0筆資料"
+                                myTextLogger.Info("QUERY_NiAu查詢0筆資料")
+                                MessageBox.Show("QUERY_NiAu查詢0筆資料", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                                 Exit Sub
                             End If
+#Region "old"
+                            ''取得CurrProc
+                            'Dim rtn_WIPinfo As DataSet
+                            'rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14)))
+                            'WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                            'WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
-                            '比對站點
-                            If Not isOkProcName(txt_M1_procCode.Text, WIPCurrPoc) Then
-                                MsgBox("Webservice:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
+                            ''取得Recipe
+                            'Dim rtn_TypeName As String = Nothing
+                            'RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
+                            '                            M1tmpRow(i).Item("LotNo").Remove(0, 14), WIPCurrPoc,
+                            '                            dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
+                            '                            txt_M1_UID.Text, txt_M1_PWD.Text)
 
-                            Dim errorMessage = tmpRecipeAry(6)
-                            If errorMessage <> "" Then
-                                MsgBox("Webservice:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
-                                lab_M1_CheckInResult.Text = "Webservice:" & errorMessage
-                                Panel_M1_Auth.Visible = False
-                                myTextLogger.Info("Webservice:" & errorMessage)
-                                Exit Sub
-                            End If
+                            'myTextLogger.Info(RecipeSpec)
+                            'tmpRecipeAry = Nothing
+                            'tmpRecipeAry = RecipeSpec.Split(CChar(","))
+                            'rtn_TypeName = tmpRecipeAry(3)
 
-                            If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
+                            'If tmpRecipeAry(1) = "False" Then
+                            '    isByPassM1 = False
+                            'Else
+                            '    isByPassM1 = True
+                            'End If
+
+                            ''1:正常生產 2:虛擬批 3:NG
+                            'If tmpRecipeAry(0) <> "1" Then
+                            '    MsgBox("Webservice:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                            '    Panel_M1_Auth.Visible = False
+                            '    Exit Sub
+                            'End If
+
+                            ''比對站點
+                            'If Not isOkProcName(txt_M1_procCode.Text, WIPCurrPoc) Then
+                            '    MsgBox("Webservice:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                            '    Panel_M1_Auth.Visible = False
+                            '    Exit Sub
+                            'End If
+
+                            'Dim errorMessage = tmpRecipeAry(6)
+                            'If errorMessage <> "" Then
+                            '    MsgBox("Webservice:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            '    lab_M1_CheckInResult.Text = "Webservice:" & errorMessage
+                            '    Panel_M1_Auth.Visible = False
+                            '    myTextLogger.Info("Webservice:" & errorMessage)
+                            '    Exit Sub
+                            'End If
+
+                            'If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
+                            '    Panel_M1_Auth.Visible = False
+                            '    Exit Sub
+                            'End If
+#End Region
                         Next
 
                         If defaultCheckIn = 1 Then
@@ -995,8 +1022,8 @@ Public Class Form1
                             For i = 0 To M1tmpRow.Count - 1
                                 rtn_checkInOK = Nothing
                                 Try
-                                    rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
-                                                                    M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
+                                    rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("LotNo"),
+                                                                    M1tmpRow(i).Item("CheckinMachineNo"), M1ProcName)
                                     If rtn_checkInOK = "OK" Then
                                         If M1tmpRow(i).Item("Checkin").ToString = "" Then
                                             M1tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
