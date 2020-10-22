@@ -7382,7 +7382,14 @@ Public Class Form1
             InitEqpRecipeTable()
             UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
+            Dim rp As String = "1,False,30,正常批,SMKPOS010,Postcure烤箱E_CH2,,PD_Run,14,AUS308/AUS320,,段數,34,,3,,1.00,3,,=,,AUS308/AUS320,,降溫時間,31,,30,,1.00,30,,=,,AUS308/AUS320,,第1段_目標溫度,10,,100,,1.00,100,,=,,AUS308/AUS320,,第1段_升溫時間,25,,10,,1.00,10,,=,,AUS308/AUS320,,第1段_恆溫時間,16,,10,,1.00,10,,=,,AUS308/AUS320,,第2段_目標溫度,33,,130,,1.00,130,,=,,AUS308/AUS320,,第2段_升溫時間,32,,10,,1.00,10,,=,,AUS308/AUS320,,第2段_恆溫時間,30,,20,,1.00,20,,=,,AUS308/AUS320,,第3段_目標溫度,40,,155,,1.00,155,,=,,AUS308/AUS320,,第3段_升溫時間,39,,10,,1.00,10,,=,,AUS308/AUS320,,第3段_恆溫時間,38,,60,,1.00,60,,=,,AUS308/AUS320,,預熱下限,37,,0,,1.00,0,,=,,AUS308/AUS320,,預熱上限,36,,0,,1.00,0,,=,,AUS308/AUS320,,模式,44,,1,,1.00,1,,=,"
+            Dim rp_ary() As String = Nothing
+            Dim rp_dropTime As String = ""
             Dim s As Short
+            M1recipeName = "1234"
+            rp_ary = rp.Split(CChar(","))
+            M1dtRecipe = GetRecipeTable(rp_ary)
+
             s = CompareRp(M1recipeName, M1dtRecipe, dsMachineRp)
             If s <> -1 Then
             Else
@@ -8441,10 +8448,17 @@ Public Class Form1
                 txt_M4_InputPiece.Text = ""
         End Select
     End Sub
+    'Private Sub TableToLogfile(ByVal dtRecipe As DataTable)
+    '    For o = 0 To dtRecipe.Rows.Count - 1
+    '        For i = 0 To dtRecipe.Columns.Count - 1
+    '            myTextLogger.Info(dtRecipe.Columns(i).ColumnName & ":" & dtRecipe.Rows(0).Item(i).ToString)
+    '        Next
+    '    Next
+    'End Sub
     Private Sub TableToLogfile(ByVal dtRecipe As DataTable)
-        For o = 0 To dtRecipe.Rows.Count - 1
-            For i = 0 To dtRecipe.Columns.Count - 1
-                myTextLogger.Info(dtRecipe.Columns(i).ColumnName & ":" & dtRecipe.Rows(0).Item(i).ToString)
+        For i = 0 To dtRecipe.Rows.Count - 1
+            For j = 0 To dtRecipe.Columns.Count - 1
+                myTextLogger.Info(dtRecipe.Columns(j).ColumnName & ":" & dtRecipe.Rows(i).Item(j).ToString)
             Next
         Next
     End Sub
@@ -8656,15 +8670,20 @@ Public Class Form1
             If MachineRp.Tables(i).Rows(0).Item("RpName").ToString = WebRpName Then
                 MatchRpTableIndex = i
                 BoolRpName = True
+                myTextLogger.Info("↓↓ EquipmentRecipe Recipe Record ↓↓")
+                TableToLogfile(MachineRp.Tables(i))
+                myTextLogger.Info("↑↑ EquipmentRecipe Recipe Record ↑↑")
+                myTextLogger.Info("↓↓ WebRpTable Record ↓↓")
+                TableToLogfile(WebRpTable)
+                myTextLogger.Info("↑↑ WebRpTable Record ↑↑")
             End If
         Next
+
         'Compare RecipeName
         If BoolRpName = False Then
             myTextLogger.Info("配方比對異常:" + WebRpName + " ,機台無此配方名稱")
             Return -1
         End If
-
-        TableToLogfile(MachineRp.Tables(MatchRpTableIndex))
 
         'Compare UseSection
         If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString <> WebRpTable.Rows(0).Item("段數").ToString Then
@@ -8678,33 +8697,37 @@ Public Class Form1
         UseSection = CInt(WebRpTable.Rows(0).Item("段數").ToString)
         'Compare TargetTemperature
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> WebRpTable.Rows(0)(4 + 3 * i).ToString() Then
-                myTextLogger.Info(WebRpName + " ,目標溫度比對不合")
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> WebRpTable.Rows(0)(2 + 3 * i).ToString() Then
+                Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString
+                Dim tmp2 As String = WebRpTable.Rows(0)(2 + 3 * i).ToString()
+                myTextLogger.Info(tmp1 + "," + tmp2 + " ,目標溫度比對不合")
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToInt32(WebRpTable.Rows(0)(5 + 3 * i)) * 10).ToString Then '時間*10
-                myTextLogger.Info(WebRpName + " ,恆溫時間比對不合")
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToInt32(WebRpTable.Rows(0)(4 + 3 * i)) * 10).ToString Then '時間*10
+                Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString
+                Dim tmp2 As String = (Convert.ToInt32(WebRpTable.Rows(0)(4 + 3 * i)) * 10).ToString
+                myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
         Next
 
-        If WebRpTable.Rows(0)(9).ToString() <> "-1" Then
+        If WebRpTable.Rows(0).Item("降溫時間").ToString() = "-1" Then
             DefaultColdingTime = "30"
         Else
-            DefaultColdingTime = WebRpTable.Rows(0)(9).ToString()
+            DefaultColdingTime = WebRpTable.Rows(0).Item("降溫時間").ToString
         End If
         'Compare ColdingTime
-        For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ColdingTime").ToString <> (Convert.ToInt32(DefaultColdingTime) * 10).ToString Then '時間*10
-                myTextLogger.Info(WebRpName + " ,降溫時間比對不合")
-                Return -1
-            End If
-        Next
+        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString <> (Convert.ToInt32(DefaultColdingTime) * 10).ToString Then '時間*10
+            Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString
+            Dim tmp2 As String = (Convert.ToInt32(DefaultColdingTime) * 10).ToString
+            myTextLogger.Info(tmp1 + "," + tmp2 + " ,降溫時間比對不合")
+            Return -1
+        End If
 
         Return MatchRpTableIndex + 1 '人機配方從1開始
     End Function
@@ -8731,9 +8754,6 @@ Public Class Form1
             Return False
         Else
             UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
-            myTextLogger.Info("↓↓ EqRp[1] Recipe Record for Test↓↓")
-            TableToLogfile(dsMachineRp.Tables(0))
-            myTextLogger.Info("↑↑ EqRp[1] Recipe Record for Test↑↑")
 
             Dim TmpRpIndex As Short
             TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
