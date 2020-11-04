@@ -7164,6 +7164,30 @@ Public Class Form1
         End If
     End Sub
 
+    Private Sub txt_M1_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_料號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
+    Private Sub txt_M2_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_料號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
+    Private Sub txt_M3_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_料號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
+    Private Sub txt_M4_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_料號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
     Private Sub TipInputPiece(ByVal LotNo As String, ByVal txtBox_InputPiece As TextBox, ByVal InputPiece As String)
         Dim totalPiece As String = "0"
         Dim currProc As String = ""
@@ -8736,48 +8760,46 @@ Public Class Form1
         Dim LimitUp, LimitDown As String
         Dim result As Boolean = False
 
-        LimitUp = WebRecipe.Rows(0).Item("預熱上限").ToString '預熱上限
-        LimitDown = WebRecipe.Rows(0).Item("預熱下限").ToString '預熱下限
+        Try
+            LimitUp = WebRecipe.Rows(0).Item("預熱上限").ToString '預熱上限
+            LimitDown = WebRecipe.Rows(0).Item("預熱下限").ToString '預熱下限
 
-        If LimitUp = "0" Or LimitUp = "" Then
-            LimitUp = "999"
-        End If
-        If LimitDown = "0" Or LimitDown = "" Then
-            LimitDown = "0"
-        End If
-
-        If CurrentTemperature > CShort(LimitUp) Then    '檢查預熱溫度
-            MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Return False
-        ElseIf CurrentTemperature < CShort(LimitDown) Then    '檢查預熱溫度
-            MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Return False
-        Else
-            UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
-
-            Dim TmpRpIndex As Short
-            TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
-
-            If TmpRpIndex <> -1 Then
-                plc.SetDevice("D4563", TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
-                plc.SetDevice("D4564", 1)           'PC -> PLC D4564 配方選定:OK->1
-                plc.SetDevice("D4556", 1) 'PLC防呆0→1
-                plc.SetDevice("M50", 1) '手動切自動20150415
-                plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
-                myTextLogger.Info("PLC" + plc.StationNumber + " START M7500 OFF.")
-                myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
-                'SetupOkCheck = False
-                'MsgBox("OK,機台可以啟動", CType(64, MsgBoxStyle), "訊息")
-                'If isVisualLot() Then
-                '    MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
-                'Else
-                '    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
-                'End If
-                result = True
-            Else
-                result = False
+            If LimitUp = "0" Or LimitUp = "" Then
+                LimitUp = "999"
             End If
-        End If
+            If LimitDown = "0" Or LimitDown = "" Then
+                LimitDown = "0"
+            End If
+
+            If CurrentTemperature > CShort(LimitUp) Then    '檢查預熱溫度
+                MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return False
+            ElseIf CurrentTemperature < CShort(LimitDown) Then    '檢查預熱溫度
+                MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return False
+            Else
+                UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
+
+                Dim TmpRpIndex As Short
+                TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
+
+                If TmpRpIndex <> -1 Then
+                    plc.SetDevice("D4563", TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
+                    plc.SetDevice("D4564", 1)           'PC -> PLC D4564 配方選定:OK->1
+                    plc.SetDevice("D4556", 1) 'PLC防呆0→1
+                    plc.SetDevice("M50", 1) '手動切自動20150415
+                    plc.SetDevice("M1", 1) '烤箱自動啟動
+                    plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                    'myTextLogger.Info("PLC" + plc.StationNumber.ToString() + " START M7500 OFF.")
+                    'myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
+                    result = True
+                Else
+                    result = False
+                End If
+            End If
+        Catch ex As Exception
+            result = False
+        End Try
 
         Return result
     End Function
