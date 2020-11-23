@@ -940,10 +940,10 @@ Public Class Form1
                             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
                             Dim dt1, dt2 As DataTable
                             'Dim lot1 As String = "207V3090-02-000"
+                            Dim _sPart As String = "2165311D08"
                             dt1 = RecipeService_WS_XF.QUERY_NiAu((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
 
                             If dt1.Rows.Count > 0 Then
-                                Dim _sPart As String = "2165311D08"
                                 Dim _currProcName As String = dt1.Rows(0)(0).ToString
                                 dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
 
@@ -957,6 +957,11 @@ Public Class Form1
                                         MessageBox.Show("機台當前生產配方選擇錯誤", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
+                                    Else
+                                        lab_M1_CheckInResult.Text = "機台當前生產配方選擇正確"
+                                        myTextLogger.Info("機台當前生產配方選擇正確")
+                                        'MessageBox.Show("機台當前生產配方選擇錯誤", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                                        Panel_M1_Auth.Visible = False
                                     End If
                                 Else
                                     lab_M1_CheckInResult.Text = "Query_CLSFLOW查詢0筆資料"
@@ -1009,62 +1014,62 @@ Public Class Form1
                         End If
                     End If
 
-                    If isByPassM1 = False Then
-                        '設定配方
-                        If M1checkOK Then
-                            M1RecipeTextBoxInitial()
+                    'If isByPassM1 = False Then
+                    '    '設定配方
+                    '    If M1checkOK Then
+                    '        M1RecipeTextBoxInitial()
 
-                            'Connect to PLC
-                            'myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
-                            myPLC_Mitsubishi_M1.Disconnect()
-                            myPLC_Mitsubishi_M1.Connect()
+                    '        'Connect to PLC
+                    '        'myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
+                    '        myPLC_Mitsubishi_M1.Disconnect()
+                    '        myPLC_Mitsubishi_M1.Connect()
 
-                            If myPLC_Mitsubishi_M1.CommLineOpen = True Then
-                                If M1nowStatus = 5 Then
-                                    MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M1nowStatus <> 8 Then
-                                    MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                Else
+                    '        If myPLC_Mitsubishi_M1.CommLineOpen = True Then
+                    '            If M1nowStatus = 5 Then
+                    '                MsgBox("機台生產中不可設定配方.", 16, "警告")
+                    '            ElseIf M1nowStatus <> 8 Then
+                    '                MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                    '            Else
 
-                                    For i = 0 To M1tmpRow.Count - 1
-                                        If isVisualLot(M1tmpRow(i).Item("LotNo")) Then
-                                            Exit For
-                                        End If
-                                        'Inssert Data To DB
-                                        'ConnectToDB() 'update dtProducingDB
-                                        'If Not InsertDataToAccess(M1tmpRow(i)) Then
-                                        '    myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
-                                        '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                        '    Panel_M1_Auth.Visible = False
-                                        '    Exit Sub
-                                        'End If
+                    '                'For i = 0 To M1tmpRow.Count - 1
+                    '                '    If isVisualLot(M1tmpRow(i).Item("LotNo")) Then
+                    '                '        Exit For
+                    '                '    End If
+                    '                '    'Inssert Data To DB
+                    '                '    'ConnectToDB() 'update dtProducingDB
+                    '                '    'If Not InsertDataToAccess(M1tmpRow(i)) Then
+                    '                '    '    myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
+                    '                '    '    MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                    '                '    '    Panel_M1_Auth.Visible = False
+                    '                '    '    Exit Sub
+                    '                '    'End If
 
-                                        'ConnectToDetailDB()
-                                        'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
-                                        '    myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
-                                        'End If
-                                    Next
+                    '                '    'ConnectToDetailDB()
+                    '                '    'If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
+                    '                '    '    myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
+                    '                '    'End If
+                    '                'Next
 
-                                    RecordRecipeToLogfile(M1dtRecipe)
+                    '                'RecordRecipeToLogfile(M1dtRecipe)
 
-                                    If Not M1SetRecipe(isVisualLotM1) Then
-                                        Panel_M1_Auth.Visible = False
-                                        Exit Sub
-                                    End If
+                    '                'If Not M1SetRecipe(isVisualLotM1) Then
+                    '                '    Panel_M1_Auth.Visible = False
+                    '                '    Exit Sub
+                    '                'End If
 
-                                    M1IsReStart = False
-                                    M1IsEXE = True
-                                End If
-                            Else
-                                MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
-                            End If
-                        Else
-                            MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
-                        End If
-                    Else
-                        myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-                        MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 16, "訊息")
-                    End If
+                    '                M1IsReStart = False
+                    '                M1IsEXE = True
+                    '            End If
+                    '        Else
+                    '            MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                    '        End If
+                    '    Else
+                    '        MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
+                    '    End If
+                    'Else
+                    '    myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
+                    '    MsgBox("Webservice:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 16, "訊息")
+                    'End If
                 Else
                     MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
                     Exit Sub
