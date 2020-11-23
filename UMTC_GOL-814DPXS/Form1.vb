@@ -2653,7 +2653,7 @@ Public Class Form1
 
             ReSetM1RunningStatus(StartBakeAllowed, M1RunningStatus)
 
-            CheckM1SelectRecipeNumber(StartBakeAllowed)
+            'CheckM1SelectRecipeNumber(StartBakeAllowed)
 
         End If
 
@@ -3154,10 +3154,10 @@ Public Class Form1
             End If
 
             '改由btn_M2_checkOK_Click取代
-            If M2_D4556 = 1 And txt_M2_料號.Text <> "dummy" And M2_D531 <> 1 Then
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M2_D4556 = 1 And txt_M2_料號.Text <> "dummy" And M2_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M2nowStatus = 5 Then
@@ -3514,10 +3514,10 @@ Public Class Form1
             End If
 
             '改由btn_M3_checkOK_Click取代
-            If M3_D4556 = 1 And txt_M3_料號.Text <> "dummy" And M3_D531 <> 1 Then
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M3_D4556 = 1 And txt_M3_料號.Text <> "dummy" And M3_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M3nowStatus = 5 Then
@@ -3871,10 +3871,10 @@ Public Class Form1
             End If
 
             '改由btn_M4_checkOK_Click取代
-            If M4_D4556 = 1 And txt_M4_料號.Text <> "dummy" And M4_D531 <> 1 Then
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M4_D4556 = 1 And txt_M4_料號.Text <> "dummy" And M4_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M4nowStatus = 5 Then
@@ -5065,10 +5065,10 @@ Public Class Form1
                 MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M1checkOK = False
                 Return False
-            ElseIf M1SelectRecipeNumber <> 1 Then
-                M1checkOK = False
-                MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
-                Return False
+                'ElseIf M1SelectRecipeNumber <> 1 Then
+                '    M1checkOK = False
+                '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
+                '    Return False
             Else
                 myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
                 myPLC_Mitsubishi_M1.SetDevice("M50", 1) '手動切自動20150415
@@ -5374,10 +5374,10 @@ Public Class Form1
                 MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M2checkOK = False
                 Return False
-            ElseIf M2_D531 <> 1 Then
-                M2checkOK = False
-                MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
-                Return False
+                'ElseIf M2_D531 <> 1 Then
+                '    M2checkOK = False
+                '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
+                '    Return False
             Else
                 myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
                 myPLC_Mitsubishi_M2.SetDevice("M50", 1) '手動切自動20150415
@@ -5700,10 +5700,10 @@ Public Class Form1
                 MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M3checkOK = False
                 Return False
-            ElseIf M3_D531 <> 1 Then
-                M3checkOK = False
-                MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
-                Return False
+                'ElseIf M3_D531 <> 1 Then
+                '    M3checkOK = False
+                '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
+                '    Return False
             Else
                 myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
                 myPLC_Mitsubishi_M3.SetDevice("M50", 1) '手動切自動20150415
@@ -6008,10 +6008,10 @@ Public Class Form1
                 MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M4checkOK = False
                 Return False
-            ElseIf M4_D531 <> 1 Then
-                M4checkOK = False
-                MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
-                Return False
+                'ElseIf M4_D531 <> 1 Then
+                '    M4checkOK = False
+                '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
+                '    Return False
             Else
                 myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
                 myPLC_Mitsubishi_M4.SetDevice("M50", 1) '手動切自動20150415
@@ -7419,6 +7419,25 @@ Public Class Form1
             Else
 
             End If
+        ElseIf TestInt = 2 Then
+
+            For i = 0 To dsMachineRp.Tables.Count - 1
+                Dim tmp As String = ""
+                Dim jr As Integer = 0
+                For j = 0 To dsMachineRp.Tables(i).Rows.Count - 1
+                    For k = 0 To dsMachineRp.Tables(i).Columns.Count - 1
+                        'myTextLogger.Info(dsMachineRp.Tables(i).Columns(k).ColumnName & ":" & dsMachineRp.Tables(i).Rows(j).Item(k).ToString)
+                        If j <> jr Then
+                            jr = j
+                            tmp += tmp + "\r\n"
+                        End If
+
+                    Next
+                Next
+                If Not MessageBox.Show(tmp, "EqRecipeTable", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) Then
+                    Exit For
+                End If
+            Next
 
         End If
     End Sub
@@ -8654,7 +8673,7 @@ Public Class Form1
         Dim readplc As Integer
 
         For i = 0 To (RpNameMaxLength / 2) - 1
-            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 21) + i), tmp)
+            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 100) + i), tmp)
             tmpstring1 = Conversion.Hex(readplc)
             If tmpstring1.Length = 4 Then
                 tmpstring2 = ""
@@ -8691,6 +8710,7 @@ Public Class Form1
 
         'Compare RecipeName
         For i = 0 To MachineRp.Tables.Count - 1
+            myTextLogger.Info(tmpEqpRpList(i * 21) & ":" & MachineRp.Tables(i).Rows(0).Item("RpName").ToString)
             If MachineRp.Tables(i).Rows(0).Item("RpName").ToString = WebRpName Then
                 MatchRpTableIndex = i
                 BoolRpName = True
