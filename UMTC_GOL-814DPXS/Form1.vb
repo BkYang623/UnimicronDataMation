@@ -940,12 +940,12 @@ Public Class Form1
                             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
                             Dim dt1, dt2 As DataTable
                             'Dim lot1 As String = "207V3090-02-000"
-                            Dim _sPart As String = "2165311D08"
-                            dt1 = RecipeService_WS_XF.QUERY_NiAu((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
+                            'Dim _sPart As String = "2165311D08"
+                            dt1 = RecipeService_WS_XF.QUERY_NiAu((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString) 'lot1
 
                             If dt1.Rows.Count > 0 Then
                                 Dim _currProcName As String = dt1.Rows(0)(0).ToString
-                                dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
+                                dt2 = RecipeService_WS_XF.Query_CLSFLOW(M1tmpRow(i).Item("PartNo").ToString, _currProcName) '_sPart
 
                                 If dt2.Rows.Count > 0 Then
                                     Dim _recipeName As String = dt2.Rows(0)(0).ToString
@@ -958,9 +958,6 @@ Public Class Form1
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     Else
-                                        lab_M1_CheckInResult.Text = "機台當前生產配方選擇正確"
-                                        myTextLogger.Info("機台當前生產配方選擇正確")
-                                        'MessageBox.Show("機台當前生產配方選擇錯誤", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                                         Panel_M1_Auth.Visible = False
                                     End If
                                 Else
@@ -985,14 +982,16 @@ Public Class Form1
                                 rtn_checkInOK = Nothing
                                 Try
                                     rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("LotNo"),
-                                                                    M1tmpRow(i).Item("CheckinMachineNo"), M1ProcName)
+                                                                    M1machimeName, M1ProcName) 'M1tmpRow(i).Item("CheckinMachineNo")
                                     If rtn_checkInOK = "OK" Then
                                         If M1tmpRow(i).Item("Checkin").ToString = "" Then
                                             M1tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
                                         End If
 
                                         myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
-                                        lab_M1_CheckInResult.Text = "AutoCheckIn OK"
+                                        lab_M1_CheckInResult.Text = "AutoCheckIn OK, 機台當前生產配方選擇正確"
+                                        myTextLogger.Info("AutoCheckIn OK, 機台當前生產配方選擇正確")
+                                        'MessageBox.Show("AutoCheckIn OK, 機台當前生產配方選擇正確", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                         myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
@@ -6284,7 +6283,7 @@ Public Class Form1
 #End Region
 
     Private Sub btn_M1_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M1_AddDataToProductionList.Click
-        LimitInputPiece(txt_M1_批號, txt_M1_InputPiece, M1input)
+        'LimitInputPiece(txt_M1_批號, txt_M1_InputPiece, M1input)
 
         If M1tmpProducingTable.Rows.Count = 0 Then
             M1tmpProducingTable.Clear()
@@ -6294,7 +6293,8 @@ Public Class Form1
                                   My.Application.Info.DirectoryPath & "\M1\tmpProduceData.xml")
         End If
 
-        If M1resultValueStatus2(4) = 1 Then 'M1resultValueStatus2(4) = 1
+        Dim i As Integer = 1 'For test
+        If M1resultValueStatus2(4) = 1 Then 'D4559: PC連線  (1：連線　0：未連線ByPass) M1resultValueStatus2(4)
             Dim totalPiece As String = "0"
             Dim currProc As String = ""
 
@@ -6331,28 +6331,28 @@ Public Class Form1
                     Exit Sub
                 End If
 
-                '取得Total片數
-                Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M1_批號.Text.Substring(0, 14)).ToString, CInt(txt_M1_批號.Text.Remove(0, 14))) '
-                If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
-                    Exit Sub
-                End If
+                ''取得Total片數
+                'Dim rtn_WIPinfo As DataSet
+                'rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M1_批號.Text.Substring(0, 14)).ToString, CInt(txt_M1_批號.Text.Remove(0, 14))) '
+                'If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
+                '    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                '    Exit Sub
+                'End If
 
-                Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
-                    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
-                    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
-                    M1EXEcurrProc = currProc
+                'Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
+                'If pop = "PNL   " Or pop = "Strip " Then
+                '    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
+                '    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
+                '    M1EXEcurrProc = currProc
 
-                    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
-                        Exit Sub
-                    End If
-                Else
-                    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
-                    Exit Sub
-                End If
+                '    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
+                '        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                '        Exit Sub
+                '    End If
+                'Else
+                '    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                '    Exit Sub
+                'End If
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M1tmpProducingTable, txt_M1_批號.Text)) Then
                     InsertNewDataToTmpTable(M1tmpProducingTable, txt_M1_machineNo.Text, currProc, txt_M1_料號.Text, txt_M1_批號.Text.ToUpper,
@@ -7069,41 +7069,41 @@ Public Class Form1
         'UpdateRecipeNameProducingTimeToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, "Recipe2", GetProducingTime(18000))
     End Sub
 
-    Private Sub txt_M1_批號_Leave(sender As Object, e As EventArgs) Handles txt_M1_批號.Leave
-        Dim lot As String = Nothing
-        txt_M1_批號.Text = txt_M1_批號.Text.Trim
-        lot = txt_M1_批號.Text
-        Trip0(lot)
-        M1input = Nothing
-        TipInputPiece(lot, txt_M1_InputPiece, M1input)
-    End Sub
+    'Private Sub txt_M1_批號_Leave(sender As Object, e As EventArgs) Handles txt_M1_批號.Leave
+    '    Dim lot As String = Nothing
+    '    txt_M1_批號.Text = txt_M1_批號.Text.Trim
+    '    lot = txt_M1_批號.Text
+    '    Trip0(lot)
+    '    M1input = Nothing
+    '    TipInputPiece(lot, txt_M1_InputPiece, M1input)
+    'End Sub
 
-    Private Sub txt_M2_批號_Leave(sender As Object, e As EventArgs) Handles txt_M2_批號.Leave
-        Dim lot As String = Nothing
-        txt_M2_批號.Text = txt_M2_批號.Text.Trim
-        lot = txt_M2_批號.Text
-        Trip0(lot)
-        M2input = Nothing
-        TipInputPiece(lot, txt_M2_InputPiece, M2input)
-    End Sub
+    'Private Sub txt_M2_批號_Leave(sender As Object, e As EventArgs) Handles txt_M2_批號.Leave
+    '    Dim lot As String = Nothing
+    '    txt_M2_批號.Text = txt_M2_批號.Text.Trim
+    '    lot = txt_M2_批號.Text
+    '    Trip0(lot)
+    '    M2input = Nothing
+    '    TipInputPiece(lot, txt_M2_InputPiece, M2input)
+    'End Sub
 
-    Private Sub txt_M3_批號_Leave(sender As Object, e As EventArgs) Handles txt_M3_批號.Leave
-        Dim lot As String = Nothing
-        txt_M3_批號.Text = txt_M3_批號.Text.Trim
-        lot = txt_M3_批號.Text
-        Trip0(lot)
-        M3input = Nothing
-        TipInputPiece(lot, txt_M3_InputPiece, M3input)
-    End Sub
+    'Private Sub txt_M3_批號_Leave(sender As Object, e As EventArgs) Handles txt_M3_批號.Leave
+    '    Dim lot As String = Nothing
+    '    txt_M3_批號.Text = txt_M3_批號.Text.Trim
+    '    lot = txt_M3_批號.Text
+    '    Trip0(lot)
+    '    M3input = Nothing
+    '    TipInputPiece(lot, txt_M3_InputPiece, M3input)
+    'End Sub
 
-    Private Sub txt_M4_批號_Leave(sender As Object, e As EventArgs) Handles txt_M4_批號.Leave
-        Dim lot As String = Nothing
-        txt_M4_批號.Text = txt_M4_批號.Text.Trim
-        lot = txt_M4_批號.Text
-        Trip0(lot)
-        M4input = Nothing
-        TipInputPiece(lot, txt_M4_InputPiece, M4input)
-    End Sub
+    'Private Sub txt_M4_批號_Leave(sender As Object, e As EventArgs) Handles txt_M4_批號.Leave
+    '    Dim lot As String = Nothing
+    '    txt_M4_批號.Text = txt_M4_批號.Text.Trim
+    '    lot = txt_M4_批號.Text
+    '    Trip0(lot)
+    '    M4input = Nothing
+    '    TipInputPiece(lot, txt_M4_InputPiece, M4input)
+    'End Sub
 
     Private Sub Trip0(ByVal LotNo As String)
         If LotNo.Length > 14 Then
