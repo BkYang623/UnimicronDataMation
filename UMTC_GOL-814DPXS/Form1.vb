@@ -100,7 +100,8 @@ Public Class Form1
 
 
     '目前溫度,段數,設備狀態;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M1nowTmp, M1useSection, M1nowStatus As Short 'M1nowStatus=D4500
+    Dim M1nowTmp, M1useSection, M1nowStatus, M1ProcessStstus As Short 'M1nowStatus=D4500, M1ProcessStstus=D4501
+    'D4501.0升溫=1 D4501.1恆溫=2 D4501.2降溫=4 D4501.3大量充氮=8
     'M1_D531:Recipe組數
     Dim M1SelectRecipeNumber As Short
 
@@ -991,6 +992,7 @@ Public Class Form1
                                         myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
                                         lab_M1_CheckInResult.Text = "AutoCheckIn OK, 機台當前生產配方選擇正確"
                                         myTextLogger.Info("AutoCheckIn OK, 機台當前生產配方選擇正確")
+                                        myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
                                         'MessageBox.Show("AutoCheckIn OK, 機台當前生產配方選擇正確", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
@@ -2507,6 +2509,19 @@ Public Class Form1
                             dataTable.Rows(i).Item("Value") = 2  '待機
                         End If
                     End If
+                    If dataTable.Rows(i).Item("Content") = "生產狀態" Then
+                        If M1ProcessStstus = 0 Then
+                            dataTable.Rows(i).Item("Value") = "待機"  '待機
+                        ElseIf M1ProcessStstus = 1 Then
+                            dataTable.Rows(i).Item("Value") = "升溫中"  '升溫
+                        ElseIf M1ProcessStstus = 2 Then
+                            dataTable.Rows(i).Item("Value") = "恆溫中"  '恆溫
+                        ElseIf M1ProcessStstus = 4 Then
+                            dataTable.Rows(i).Item("Value") = "降溫中"  '降溫
+                        ElseIf M1ProcessStstus = 8 Then
+                            dataTable.Rows(i).Item("Value") = "大量充氮"  '大量充氮
+                        End If
+                    End If
                 End If
             Next
         Next
@@ -2597,7 +2612,7 @@ Public Class Form1
 
             ReSetM1RunningStatus(StartBakeAllowed, M1RunningStatus)
 
-            CheckM1SelectRecipeNumber(StartBakeAllowed)
+            'CheckM1SelectRecipeNumber(StartBakeAllowed)
 
         End If
 
@@ -2659,6 +2674,7 @@ Public Class Form1
         M1nowTmp = M1resultValueStatus2(6)
         M1nowSection = M1resultValueStatus2(7)
         M1nowStatus = M1resultValueStatus2(0)
+        M1ProcessStstus = M1resultValueStatus2(9)
         lab_M1_nowTmpNowSection.Text = "目前溫度: " + (M1nowTmp).ToString + "  目前段數: " + (M1nowSection).ToString + " 使用段數: " + (M1useSection).ToString
 
     End Sub
@@ -3102,10 +3118,10 @@ Public Class Form1
             End If
 
             '改由btn_M2_checkOK_Click取代
-            If M2_D4556 = 1 And txt_M2_料號.Text <> "dummy" And M2_D531 <> 1 Then
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M2_D4556 = 1 And txt_M2_料號.Text <> "dummy" And M2_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M2nowStatus = 5 Then
@@ -3464,10 +3480,10 @@ Public Class Form1
             End If
 
             '改由btn_M3_checkOK_Click取代
-            If M3_D4556 = 1 And txt_M3_料號.Text <> "dummy" And M3_D531 <> 1 Then
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M3_D4556 = 1 And txt_M3_料號.Text <> "dummy" And M3_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M3nowStatus = 5 Then
@@ -3823,10 +3839,10 @@ Public Class Form1
             End If
 
             '改由btn_M4_checkOK_Click取代
-            If M4_D4556 = 1 And txt_M4_料號.Text <> "dummy" And M4_D531 <> 1 Then
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
-                MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
-            End If
+            'If M4_D4556 = 1 And txt_M4_料號.Text <> "dummy" And M4_D531 <> 1 Then
+            '    myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
+            '    MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            'End If
         End If
 
         If M4nowStatus = 5 Then
@@ -7255,6 +7271,42 @@ Public Class Form1
         End Try
     End Sub
 
+    Private Sub txt_M1_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_料號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M2_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_料號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M3_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_料號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M4_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_料號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M1_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_批號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M2_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_批號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M3_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_批號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M4_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_批號.KeyPress
+
+    End Sub
+
+    Private Sub txt_M4_工號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_工號.KeyPress
+
+    End Sub
+
     Private Sub ConnectToDetailDB()
         Try
             DetailsDb.ConnectionClose()
@@ -7292,7 +7344,7 @@ Public Class Form1
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
 
-        Dim i As Integer = 3
+        Dim i As Integer = 2
 
         If i = 1 Then
             Dim rp As String = Nothing
@@ -7324,16 +7376,17 @@ Public Class Form1
             ''取配方名稱
             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
             Dim dt1, dt2 As DataTable
-            Dim lot1 As String = "207V3090-02-000"
+            Dim lot1 As String = "20AN3065-01-000"
             dt1 = RecipeService_WS_XF.QUERY_NiAu(lot1.Substring(0, 14))
 
             If dt1.Rows.Count > 0 Then
-                Dim _sPart As String = "2165311D08"
+                Dim _sPart As String = "2231439B05"
                 Dim _currProcName As String = dt1.Rows(0)(0).ToString
                 dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
 
                 If dt2.Rows.Count > 0 Then
                     Dim _recipeName As String = dt2.Rows(0)(0).ToString
+                    MessageBox.Show(dt2.Rows(0)(0).ToString)
                 End If
             End If
         ElseIf i = 3 Then
