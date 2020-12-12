@@ -7117,39 +7117,39 @@ Public Class Form1
     End Sub
 
     Private Sub txt_M1_批號_Leave(sender As Object, e As EventArgs) Handles txt_M1_批號.Leave
-        'Dim lot As String = Nothing
-        'txt_M1_批號.Text = txt_M1_批號.Text.Trim
-        'lot = txt_M1_批號.Text
-        'Trip0(lot)
-        'M1input = Nothing
-        'TipInputPiece(lot, txt_M1_InputPiece, M1input)
+        Dim lot As String = Nothing
+        txt_M1_批號.Text = txt_M1_批號.Text.Trim
+        lot = txt_M1_批號.Text
+        Trip0(lot)
+        M1input = Nothing
+        TipInputPiece(lot, txt_M1_InputPiece, M1input)
     End Sub
 
     Private Sub txt_M2_批號_Leave(sender As Object, e As EventArgs) Handles txt_M2_批號.Leave
-        'Dim lot As String = Nothing
-        'txt_M2_批號.Text = txt_M2_批號.Text.Trim
-        'lot = txt_M2_批號.Text
-        'Trip0(lot)
-        'M2input = Nothing
-        'TipInputPiece(lot, txt_M2_InputPiece, M2input)
+        Dim lot As String = Nothing
+        txt_M2_批號.Text = txt_M2_批號.Text.Trim
+        lot = txt_M2_批號.Text
+        Trip0(lot)
+        M2input = Nothing
+        TipInputPiece(lot, txt_M2_InputPiece, M2input)
     End Sub
 
     Private Sub txt_M3_批號_Leave(sender As Object, e As EventArgs) Handles txt_M3_批號.Leave
-        'Dim lot As String = Nothing
-        'txt_M3_批號.Text = txt_M3_批號.Text.Trim
-        'lot = txt_M3_批號.Text
-        'Trip0(lot)
-        'M3input = Nothing
-        'TipInputPiece(lot, txt_M3_InputPiece, M3input)
+        Dim lot As String = Nothing
+        txt_M3_批號.Text = txt_M3_批號.Text.Trim
+        lot = txt_M3_批號.Text
+        Trip0(lot)
+        M3input = Nothing
+        TipInputPiece(lot, txt_M3_InputPiece, M3input)
     End Sub
 
     Private Sub txt_M4_批號_Leave(sender As Object, e As EventArgs) Handles txt_M4_批號.Leave
-        'Dim lot As String = Nothing
-        'txt_M4_批號.Text = txt_M4_批號.Text.Trim
-        'lot = txt_M4_批號.Text
-        'Trip0(lot)
-        'M4input = Nothing
-        'TipInputPiece(lot, txt_M4_InputPiece, M4input)
+        Dim lot As String = Nothing
+        txt_M4_批號.Text = txt_M4_批號.Text.Trim
+        lot = txt_M4_批號.Text
+        Trip0(lot)
+        M4input = Nothing
+        TipInputPiece(lot, txt_M4_InputPiece, M4input)
     End Sub
 
     Private Sub Trip0(ByVal LotNo As String)
