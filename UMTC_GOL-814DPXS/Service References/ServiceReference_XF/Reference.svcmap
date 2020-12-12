@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="EII_WebQueryForBarcode.wsdl" MetadataType="Wsdl" ID="4c97f7d9-98c0-4155-b632-201939a64276" SourceId="1" SourceUrl="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?wsdl" />
-    <MetadataFile FileName="EII_WebQueryForBarcode.disco" MetadataType="Disco" ID="be29b86b-afb3-4852-bc02-f31ffef5f9ef" SourceId="1" SourceUrl="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?disco" />
+    <MetadataFile FileName="EII_WebQueryForBarcode1.wsdl" MetadataType="Wsdl" ID="7a8b6bf2-401a-4f0f-abab-b50008eb724a" SourceId="1" SourceUrl="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?wsdl" />
+    <MetadataFile FileName="EII_WebQueryForBarcode1.disco" MetadataType="Disco" ID="dc2dd600-1198-4d43-8b65-04cc03407af0" SourceId="1" SourceUrl="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

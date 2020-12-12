@@ -1813,16 +1813,16 @@
   </wsdl:binding>
   <wsdl:service name="EII_WebQueryForBarcode">
     <wsdl:port name="EII_WebQueryForBarcodeSoap" binding="tns:EII_WebQueryForBarcodeSoap">
-      <soap:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <soap:address location="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeSoap12" binding="tns:EII_WebQueryForBarcodeSoap12">
-      <soap12:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <soap12:address location="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeHttpGet" binding="tns:EII_WebQueryForBarcodeHttpGet">
-      <http:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <http:address location="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
     <wsdl:port name="EII_WebQueryForBarcodeHttpPost" binding="tns:EII_WebQueryForBarcodeHttpPost">
-      <http:address location="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
+      <http:address location="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

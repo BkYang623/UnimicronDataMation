@@ -162,7 +162,8 @@ Public Class Form1
     Dim M2checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M2nowTmp, M2nowSection, M2useSection, M2nowStatus As Short 'M2nowStatus=D4500
+    Dim M2nowTmp, M2nowSection, M2useSection, M2nowStatus, M2ProcessStstus As Short 'M2nowStatus=D4500, M1ProcessStstus=D4501
+    'D4501.0升溫=1 D4501.1恆溫=2 D4501.2降溫=4 D4501.3大量充氮=8
     Dim M2_D4556, M2_D4557, M2_D4558, M2_D4559, M2_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
     Dim M2_M719, M2_M718, M2_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M2_D531:Recipe組數
@@ -224,7 +225,8 @@ Public Class Form1
     Dim M3checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M3nowTmp, M3nowSection, M3useSection, M3nowStatus As Short 'M3nowStatus=D4500
+    Dim M3nowTmp, M3nowSection, M3useSection, M3nowStatus, M3ProcessStstus As Short 'M3nowStatus=D4500, M3ProcessStstus=D4501
+    'D4501.0升溫=1 D4501.1恆溫=2 D4501.2降溫=4 D4501.3大量充氮=8
     Dim M3_D4556, M3_D4557, M3_D4558, M3_D4559, M3_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
     Dim M3_M719, M3_M718, M3_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M3_D531:Recipe組數
@@ -286,7 +288,8 @@ Public Class Form1
     Dim M4checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M4nowTmp, M4nowSection, M4useSection, M4nowStatus As Short 'M4nowStatus=D4500
+    Dim M4nowTmp, M4nowSection, M4useSection, M4nowStatus, M4ProcessStstus As Short 'M4nowStatus=D4500, M4ProcessStstus=D4501
+    'D4501.0升溫=1 D4501.1恆溫=2 D4501.2降溫=4 D4501.3大量充氮=8
     Dim M4_D4556, M4_D4557, M4_D4558, M4_D4559, M4_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
     Dim M4_M719, M4_M718, M4_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M4_D531:Recipe組數
@@ -954,11 +957,12 @@ Public Class Form1
 
                                     If _recipeName <> _eqCurrRpName Then
                                         lab_M1_CheckInResult.Text = "機台當前生產配方選擇錯誤"
-                                        myTextLogger.Info("機台當前生產配方選擇錯誤")
+                                        myTextLogger.Info("機台當前生產配方選擇錯誤" + _recipeName + _eqCurrRpName)
                                         MessageBox.Show("機台當前生產配方選擇錯誤", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     Else
+                                        lab_M1_CheckInResult.Text = "機台當前生產配方選擇正確"
                                         Panel_M1_Auth.Visible = False
                                     End If
                                 Else
@@ -1012,6 +1016,7 @@ Public Class Form1
                             M1checkOK = True
                         Else
                             M1checkOK = True '不做Checkin
+                            myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
                         End If
                     End If
 
@@ -2499,17 +2504,17 @@ Public Class Form1
                     dataTable.Rows(i).Item("Value") = statusTable.Rows(n).Item("Value")
 
                     '2015/07/24
+                    'If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
+                    '    '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
+                    '    If M1nowStatus = 5 Then
+                    '        dataTable.Rows(i).Item("Value") = 1  '正常生產
+                    '    ElseIf M1nowStatus = 7 Then
+                    '        dataTable.Rows(i).Item("Value") = 4  '異常
+                    '    Else
+                    '        dataTable.Rows(i).Item("Value") = 2  '待機
+                    '    End If
+                    'End If
                     If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
-                        '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
-                        If M1nowStatus = 5 Then
-                            dataTable.Rows(i).Item("Value") = 1  '正常生產
-                        ElseIf M1nowStatus = 7 Then
-                            dataTable.Rows(i).Item("Value") = 4  '異常
-                        Else
-                            dataTable.Rows(i).Item("Value") = 2  '待機
-                        End If
-                    End If
-                    If dataTable.Rows(i).Item("Content") = "生產狀態" Then
                         If M1ProcessStstus = 0 Then
                             dataTable.Rows(i).Item("Value") = "待機"  '待機
                         ElseIf M1ProcessStstus = 1 Then
@@ -2519,7 +2524,7 @@ Public Class Form1
                         ElseIf M1ProcessStstus = 4 Then
                             dataTable.Rows(i).Item("Value") = "降溫中"  '降溫
                         ElseIf M1ProcessStstus = 8 Then
-                            dataTable.Rows(i).Item("Value") = "大量充氮"  '大量充氮
+                            dataTable.Rows(i).Item("Value") = "氮氣填充中"  '大量充氮
                         End If
                     End If
                 End If
@@ -2968,14 +2973,27 @@ Public Class Form1
                     dataTable.Rows(i).Item("Value") = statusTable.Rows(n).Item("Value")
 
                     '2015/07/24
+                    'If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
+                    '    '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
+                    '    If M2nowStatus = 5 Then
+                    '        dataTable.Rows(i).Item("Value") = 1  '正常生產
+                    '    ElseIf M2nowStatus = 7 Then
+                    '        dataTable.Rows(i).Item("Value") = 4  '異常
+                    '    Else
+                    '        dataTable.Rows(i).Item("Value") = 2  '待機
+                    '    End If
+                    'End If
                     If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
-                        '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
-                        If M2nowStatus = 5 Then
-                            dataTable.Rows(i).Item("Value") = 1  '正常生產
-                        ElseIf M2nowStatus = 7 Then
-                            dataTable.Rows(i).Item("Value") = 4  '異常
-                        Else
-                            dataTable.Rows(i).Item("Value") = 2  '待機
+                        If M2ProcessStstus = 0 Then
+                            dataTable.Rows(i).Item("Value") = "待機"  '待機
+                        ElseIf M2ProcessStstus = 1 Then
+                            dataTable.Rows(i).Item("Value") = "升溫中"  '升溫
+                        ElseIf M2ProcessStstus = 2 Then
+                            dataTable.Rows(i).Item("Value") = "恆溫中"  '恆溫
+                        ElseIf M2ProcessStstus = 4 Then
+                            dataTable.Rows(i).Item("Value") = "降溫中"  '降溫
+                        ElseIf M2ProcessStstus = 8 Then
+                            dataTable.Rows(i).Item("Value") = "氮氣填充中"  '大量充氮
                         End If
                     End If
                 End If
@@ -2992,6 +3010,7 @@ Public Class Form1
         M2nowTmp = M2resultValueStatus2(6)
         M2nowSection = M2resultValueStatus2(7)
         M2nowStatus = M2resultValueStatus2(0)
+        M2ProcessStstus = M2resultValueStatus2(9)
         lab_M2_nowTmpNowSection.Text = "目前溫度: " + (M2nowTmp).ToString + "  目前段數: " + (M2nowSection).ToString + " 使用段數: " + (M2useSection).ToString
 
         M2_D4556 = M2resultValueStatus2(1)
@@ -3331,14 +3350,27 @@ Public Class Form1
                     dataTable.Rows(i).Item("Value") = statusTable.Rows(n).Item("Value")
 
                     '2015/07/24
+                    'If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
+                    '    '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
+                    '    If M3nowStatus = 5 Then
+                    '        dataTable.Rows(i).Item("Value") = 1  '正常生產
+                    '    ElseIf M3nowStatus = 7 Then
+                    '        dataTable.Rows(i).Item("Value") = 4  '異常
+                    '    Else
+                    '        dataTable.Rows(i).Item("Value") = 2  '待機
+                    '    End If
+                    'End If
                     If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
-                        '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
-                        If M3nowStatus = 5 Then
-                            dataTable.Rows(i).Item("Value") = 1  '正常生產
-                        ElseIf M3nowStatus = 7 Then
-                            dataTable.Rows(i).Item("Value") = 4  '異常
-                        Else
-                            dataTable.Rows(i).Item("Value") = 2  '待機
+                        If M3ProcessStstus = 0 Then
+                            dataTable.Rows(i).Item("Value") = "待機"  '待機
+                        ElseIf M3ProcessStstus = 1 Then
+                            dataTable.Rows(i).Item("Value") = "升溫中"  '升溫
+                        ElseIf M3ProcessStstus = 2 Then
+                            dataTable.Rows(i).Item("Value") = "恆溫中"  '恆溫
+                        ElseIf M3ProcessStstus = 4 Then
+                            dataTable.Rows(i).Item("Value") = "降溫中"  '降溫
+                        ElseIf M3ProcessStstus = 8 Then
+                            dataTable.Rows(i).Item("Value") = "氮氣填充中"  '大量充氮
                         End If
                     End If
                 End If
@@ -3353,6 +3385,7 @@ Public Class Form1
         M3nowTmp = M3resultValueStatus2(6)
         M3nowSection = M3resultValueStatus2(7)
         M3nowStatus = M3resultValueStatus2(0)
+        M3ProcessStstus = M3resultValueStatus2(9)
         lab_M3_nowTmpNowSection.Text = "目前溫度: " + (M3nowTmp).ToString + "  目前段數: " + (M3nowSection).ToString + " 使用段數: " + (M3useSection).ToString
 
 
@@ -3690,14 +3723,27 @@ Public Class Form1
                     dataTable.Rows(i).Item("Value") = statusTable.Rows(n).Item("Value")
 
                     '2015/07/24
+                    'If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
+                    '    '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
+                    '    If M4nowStatus = 5 Then
+                    '        dataTable.Rows(i).Item("Value") = 1  '正常生產
+                    '    ElseIf M4nowStatus = 7 Then
+                    '        dataTable.Rows(i).Item("Value") = 4  '異常
+                    '    Else
+                    '        dataTable.Rows(i).Item("Value") = 2  '待機
+                    '    End If
+                    'End If
                     If dataTable.Rows(i).Item("Content") = "設備狀態(Status)" Then
-                        '設備狀態(1=正常,2=待機,4=異常,8=維修 欣興定義)
-                        If M4nowStatus = 5 Then
-                            dataTable.Rows(i).Item("Value") = 1  '正常生產
-                        ElseIf M4nowStatus = 7 Then
-                            dataTable.Rows(i).Item("Value") = 4  '異常
-                        Else
-                            dataTable.Rows(i).Item("Value") = 2  '待機
+                        If M4ProcessStstus = 0 Then
+                            dataTable.Rows(i).Item("Value") = "待機"  '待機
+                        ElseIf M4ProcessStstus = 1 Then
+                            dataTable.Rows(i).Item("Value") = "升溫中"  '升溫
+                        ElseIf M4ProcessStstus = 2 Then
+                            dataTable.Rows(i).Item("Value") = "恆溫中"  '恆溫
+                        ElseIf M4ProcessStstus = 4 Then
+                            dataTable.Rows(i).Item("Value") = "降溫中"  '降溫
+                        ElseIf M4ProcessStstus = 8 Then
+                            dataTable.Rows(i).Item("Value") = "氮氣填充中"  '大量充氮
                         End If
                     End If
                 End If
@@ -3712,6 +3758,7 @@ Public Class Form1
         M4nowTmp = M4resultValueStatus2(6)
         M4nowSection = M4resultValueStatus2(7)
         M4nowStatus = M4resultValueStatus2(0)
+        M4ProcessStstus = M4resultValueStatus2(9)
         lab_M4_nowTmpNowSection.Text = "目前溫度: " + (M4nowTmp).ToString + "  目前段數: " + (M4nowSection).ToString + " 使用段數: " + (M4useSection).ToString
 
 
@@ -7272,39 +7319,75 @@ Public Class Form1
     End Sub
 
     Private Sub txt_M1_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_料號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M2_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_料號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M3_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_料號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M4_料號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_料號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M1_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_批號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M2_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_批號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M3_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_批號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M4_批號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_批號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
 
+    Private Sub txt_M1_工號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M1_工號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
+    Private Sub txt_M2_工號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M2_工號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+
+    Private Sub txt_M3_工號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M3_工號.KeyPress
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub txt_M4_工號_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_M4_工號.KeyPress
-
+        If e.KeyChar = Chr(13) Then
+            SendKeys.Send("{TAB}")
+        End If
     End Sub
 
     Private Sub ConnectToDetailDB()
@@ -7344,7 +7427,7 @@ Public Class Form1
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
 
-        Dim i As Integer = 2
+        Dim i As Integer = 3
 
         If i = 1 Then
             Dim rp As String = Nothing
@@ -7376,11 +7459,11 @@ Public Class Form1
             ''取配方名稱
             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
             Dim dt1, dt2 As DataTable
-            Dim lot1 As String = "20AN3065-01-000"
+            Dim lot1 As String = "20AC3010-01-010"
             dt1 = RecipeService_WS_XF.QUERY_NiAu(lot1.Substring(0, 14))
 
             If dt1.Rows.Count > 0 Then
-                Dim _sPart As String = "2231439B05"
+                Dim _sPart As String = "5131R31AT1"
                 Dim _currProcName As String = dt1.Rows(0)(0).ToString
                 dt2 = RecipeService_WS_XF.Query_CLSFLOW(_sPart, _currProcName)
 
@@ -7397,19 +7480,19 @@ Public Class Form1
             ''Checkin流程
             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
             Dim dt1, dt2, dt3 As DataTable
-            Dim opid As String = "07879"
-            Dim sLot As String = "20923028-02-00"
+            Dim opid As String = "47815"
+            Dim sLot As String = "20AC3010-01-010"
             Dim rtn_checkInOK As String = ""
 
             '1.比對站點
             dt1 = RecipeService_WS_XF.QUERY_NiAu(sLot.Substring(0, 14))
             'dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot)
             If dt1.Rows.Count > 0 Then
-                If myUtmcWebService.CheckCurrProcess("myString", dt1.Rows(0)(0)) <> 0 Then
+                If myUtmcWebService.CheckCurrProcess("FVI1BAK1", dt1.Rows(0)(0)) <> 0 Then
                     '2.CheckIn_Read
                     dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
                     '3.確認批號狀態
-                    If dt2.Rows(0).Item("CURRENT_STATUS") = "MoveIn" Then
+                    If dt2.Rows(0).Item("CURRENT_STATUS").ToString = "MoveIn" Then
                         If dt2.Rows.Count > 0 Then
                             If dt2.Rows(0).Item("errormsg").ToString = "OK" Then
                                 Dim gGUID, currentProcess As String
@@ -7431,11 +7514,12 @@ Public Class Form1
                         Else
                             'ARMS_CheckIn_Read查詢錯誤
                         End If
-                    ElseIf dt2.Rows(0).Item("CURRENT_STATUS") = "CheckIn" Then
+                    ElseIf dt2.Rows(0).Item("CURRENT_STATUS").ToString = "CheckIn" Then
                         rtn_checkInOK = "OK"
                     Else
                         '狀態錯誤
                         rtn_checkInOK = dt2.Rows(0).Item("errormsg")
+                        MessageBox.Show(rtn_checkInOK)
                     End If
                 Else
                     '站點錯誤

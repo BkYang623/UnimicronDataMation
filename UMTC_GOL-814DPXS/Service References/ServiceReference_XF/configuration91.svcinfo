@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="N93MKPagF8cSSy/2sXf02m4VmwTyaV/+M+GSQWQjFO8=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="alHoYQ45W8RWOA1B1MWymLka/wMXwAQbVjBkeNkDCm4=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="EII_WebQueryForBarcodeSoap1">
       <properties>
@@ -263,10 +263,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="EII_WebQueryForBarcodeSoap" contract="ServiceReference_XF.EII_WebQueryForBarcodeSoap" bindingType="basicHttpBinding" address="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" bindingConfiguration="EII_WebQueryForBarcodeSoap1">
+    <endpoint name="EII_WebQueryForBarcodeSoap" contract="ServiceReference_XF.EII_WebQueryForBarcodeSoap" bindingType="basicHttpBinding" address="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" bindingConfiguration="EII_WebQueryForBarcodeSoap1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx</serializedValue>
+          <serializedValue>http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -348,10 +348,10 @@
         </property>
       </properties>
     </endpoint>
-    <endpoint name="EII_WebQueryForBarcodeSoap12" contract="ServiceReference_XF.EII_WebQueryForBarcodeSoap" bindingType="customBinding" address="http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" bindingConfiguration="EII_WebQueryForBarcodeSoap121">
+    <endpoint name="EII_WebQueryForBarcodeSoap12" contract="ServiceReference_XF.EII_WebQueryForBarcodeSoap" bindingType="customBinding" address="http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx" bindingConfiguration="EII_WebQueryForBarcodeSoap121">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.44.66.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx</serializedValue>
+          <serializedValue>http://10.46.65.108/webservice_PP(ACME)/EII_WebQueryForBarcode.asmx</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

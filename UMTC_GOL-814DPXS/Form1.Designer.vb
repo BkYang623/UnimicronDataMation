@@ -5696,6 +5696,7 @@ Partial Class Form1
         Me.btn_RP_Test.TabIndex = 20
         Me.btn_RP_Test.Text = "Recipe"
         Me.btn_RP_Test.UseVisualStyleBackColor = True
+        Me.btn_RP_Test.Visible = False
         '
         'btn_TestCheckin
         '

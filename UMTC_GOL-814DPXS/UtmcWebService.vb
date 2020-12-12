@@ -203,7 +203,7 @@ Public Class UtmcWebService
                 '2.CheckIn_Read
                 dt2 = RecipeService_WS_XF.ARMS_CheckIn_Read(opid, sLot) '工號,批號
                 '3.確認批號狀態
-                If dt2.Rows(0).Item("CURRENT_STATUS") = "MoveIn" Then
+                If dt2.Rows(0).Item("CURRENT_STATUS").ToString = "MoveIn" Then
                     If dt2.Rows.Count > 0 Then
                         If dt2.Rows(0).Item("errormsg").ToString = "OK" Then
                             Dim gGUID, currentProcess As String
@@ -224,11 +224,11 @@ Public Class UtmcWebService
                     Else
                         Return "ARMS_CheckIn_Read查詢0筆資料"
                     End If
-                ElseIf dt2.Rows(0).Item("CURRENT_STATUS") = "CheckIn" Then
+                ElseIf dt2.Rows(0).Item("CURRENT_STATUS").ToString = "CheckIn" Then
                     rtn_checkInOK = "OK"
                 Else
                     '狀態錯誤
-                    rtn_checkInOK = dt2.Rows(0).Item("errormsg")
+                    rtn_checkInOK = sLot + dt2.Rows(0).Item("errormsg")
                 End If
             Else
                 Return "站點錯誤 批號不在當站"
