@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Ws_Baking.wsdl" MetadataType="Wsdl" ID="45df3804-e724-44f7-9141-8d55cd4d67a7" SourceId="1" SourceUrl="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx?wsdl" />
-    <MetadataFile FileName="Ws_Baking.disco" MetadataType="Disco" ID="b0531958-3524-4b27-9f2e-6618f0b15ea4" SourceId="1" SourceUrl="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx?disco" />
+    <MetadataFile FileName="Ws_Baking1.wsdl" MetadataType="Wsdl" ID="0fcf435b-ba8a-4b07-a7bd-72036bc9a1b1" SourceId="1" SourceUrl="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx?wsdl" />
+    <MetadataFile FileName="Ws_Baking1.disco" MetadataType="Disco" ID="07ec2d0f-d00b-4508-a11f-3a75a409861f" SourceId="1" SourceUrl="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

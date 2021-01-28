@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="4jtNOTwC27ofRoQcO0H5bpGAsOo=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="hoCV9necO5tWoKFc5GRv10A97MSr0ONn89T4o7SNp4I=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="WS_BakingSoap1">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="WS_BakingSoap1" contract="ServiceReference1.WS_BakingSoap" bindingType="basicHttpBinding" address="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" bindingConfiguration="WS_BakingSoap1">
+    <endpoint name="WS_BakingSoap1" contract="ServiceReference1.WS_BakingSoap" bindingType="basicHttpBinding" address="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx" bindingConfiguration="WS_BakingSoap1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx</serializedValue>
+          <serializedValue>http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.112.65.111/ws_querysql_C2A/Service1.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.30.40.80/ws_querysql/Service1.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service11.disco" MetadataType="Disco" ID="d1448abc-479e-4bab-9a3f-489c789a45e5" SourceId="1" SourceUrl="http://10.112.65.111/ws_querysql_C2A/Service1.asmx?disco" />
-    <MetadataFile FileName="Service11.wsdl" MetadataType="Wsdl" ID="b2877c89-af48-4fec-94f7-e3fb2e97f05f" SourceId="1" SourceUrl="http://10.112.65.111/ws_querysql_C2A/Service1.asmx?wsdl" />
+    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="a60eeca5-938a-4b67-a53a-ba6709d8bb4c" SourceId="1" SourceUrl="http://10.30.40.80/ws_querysql/Service1.asmx?disco" />
+    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="a8947db6-44f4-4d84-8dac-1e3ca283d07f" SourceId="1" SourceUrl="http://10.30.40.80/ws_querysql/Service1.asmx?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

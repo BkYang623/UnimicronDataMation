@@ -61,10 +61,6 @@
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Interop.ACTMULTILib">
-      <HintPath>bin\Debug\Interop.ACTMULTILib.dll</HintPath>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </Reference>
     <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Release\log4net.dll</HintPath>
@@ -173,11 +169,11 @@
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
     <None Include="App.config" />
+    <None Include="Service References\ServiceReference1\Ws_Baking1.wsdl" />
     <None Include="Service References\ServiceReference1_C2B\Webservice.wsdl" />
     <None Include="Service References\ServiceReference1_C2B\WS_Baking.wsdl" />
     <None Include="Service References\ServiceReference1_C2B\Ws_Baking1.wsdl" />
-    <None Include="Service References\ServiceReference1\Ws_Baking.wsdl" />
-    <None Include="Service References\ServiceReference4\Service11.wsdl" />
+    <None Include="Service References\ServiceReference4\Service1.wsdl" />
     <None Include="System.Data.DataSet2.datasource" />
   </ItemGroup>
   <ItemGroup>
@@ -236,13 +232,7 @@
     <None Include="Service References\ServiceReference1_C2B\WS_Baking.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\ServiceReference4\Service11.disco" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ServiceReference1_C2B\Ws_Baking1.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ServiceReference1\Ws_Baking.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ServiceReference1\configuration91.svcinfo" />
@@ -255,6 +245,23 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.vb</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceReference1\Ws_Baking1.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceReference4\Service1.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="ACTMULTILib">
+      <Guid>{A306B141-AE98-11D3-83AE-00A024BDBF2B}</Guid>
+      <VersionMajor>3</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

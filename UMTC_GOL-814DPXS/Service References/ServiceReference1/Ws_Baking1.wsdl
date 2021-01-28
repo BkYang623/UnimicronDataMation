@@ -672,10 +672,10 @@
   </wsdl:binding>
   <wsdl:service name="WS_Baking">
     <wsdl:port name="WS_BakingSoap" binding="tns:WS_BakingSoap">
-      <soap:address location="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" />
+      <soap:address location="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx" />
     </wsdl:port>
     <wsdl:port name="WS_BakingSoap12" binding="tns:WS_BakingSoap12">
-      <soap12:address location="http://10.112.65.111/WS_RMS_C2A/Ws_Baking.asmx" />
+      <soap12:address location="http://192.9.178.59/WS_Baking_test/Ws_Baking.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

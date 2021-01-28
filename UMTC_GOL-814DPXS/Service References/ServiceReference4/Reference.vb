@@ -173,6 +173,13 @@ Namespace ServiceReference4
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_HoldLot", ReplyAction:="*")>  _
         Function ARMS_HoldLotAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
         
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_HoldLot_Test", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function ARMS_HoldLot_Test(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_HoldLot_Test", ReplyAction:="*")>  _
+        Function ARMS_HoldLot_TestAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_ReleaseHoldLot", ReplyAction:="*"),  _
          System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
         Function ARMS_ReleaseHoldLot(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String, ByVal HoldNote As String) As System.Data.DataSet
@@ -228,6 +235,13 @@ Namespace ServiceReference4
         
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Query_NCN", ReplyAction:="*")>  _
         Function Query_NCNAsync(ByVal NCNNO As String) As System.Threading.Tasks.Task(Of String)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Get_Lot_ProcessNote", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function Get_Lot_ProcessNote(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Get_Lot_ProcessNote", ReplyAction:="*")>  _
+        Function Get_Lot_ProcessNoteAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
     End Interface
     
     <System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")>  _
@@ -437,6 +451,14 @@ Namespace ServiceReference4
             Return MyBase.Channel.ARMS_HoldLotAsync(Lot_Number, Layer, OP_NO)
         End Function
         
+        Public Function ARMS_HoldLot_Test(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_HoldLot_Test
+            Return MyBase.Channel.ARMS_HoldLot_Test(Lot_Number, Layer, OP_NO)
+        End Function
+        
+        Public Function ARMS_HoldLot_TestAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.ARMS_HoldLot_TestAsync
+            Return MyBase.Channel.ARMS_HoldLot_TestAsync(Lot_Number, Layer, OP_NO)
+        End Function
+        
         Public Function ARMS_ReleaseHoldLot(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal OP_NO As String, ByVal HoldNote As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_ReleaseHoldLot
             Return MyBase.Channel.ARMS_ReleaseHoldLot(Lot_Number, Layer, OP_NO, HoldNote)
         End Function
@@ -499,6 +521,14 @@ Namespace ServiceReference4
         
         Public Function Query_NCNAsync(ByVal NCNNO As String) As System.Threading.Tasks.Task(Of String) Implements ServiceReference4.Service1Soap.Query_NCNAsync
             Return MyBase.Channel.Query_NCNAsync(NCNNO)
+        End Function
+        
+        Public Function Get_Lot_ProcessNote(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.Get_Lot_ProcessNote
+            Return MyBase.Channel.Get_Lot_ProcessNote(Lot_Number, Layer, Get_Process)
+        End Function
+        
+        Public Function Get_Lot_ProcessNoteAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.Get_Lot_ProcessNoteAsync
+            Return MyBase.Channel.Get_Lot_ProcessNoteAsync(Lot_Number, Layer, Get_Process)
         End Function
     End Class
 End Namespace
