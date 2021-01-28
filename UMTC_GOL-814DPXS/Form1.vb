@@ -1055,7 +1055,7 @@ Public Class Form1
 
                                         ConnectToDetailDB()
                                         If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
-                                            myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
+                                            myTextLogger.Info("M1生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
                                         End If
                                     Next
 
@@ -1430,7 +1430,7 @@ Public Class Form1
 
                                         ConnectToDetailDB()
                                         If Not UpdateRecipeNameProducingTimeToDetailsAccess(M2tmpRow(i).Item("LotNo"), M2tmpRow(i).Item("currProc"), txt_M2_machineNo.Text, M2ReportCH, M2recipeName, GetProducingTime(M2dtRecipe)) Then
-                                            myTextLogger.Info("M2網路連線異常,生產前更新Details資料庫失敗. " & M2tmpRow(i).Item("LotNo"))
+                                            myTextLogger.Info("M2生產前更新Details資料庫失敗. " & M2tmpRow(i).Item("LotNo"))
                                         End If
                                     Next
 
@@ -1805,7 +1805,7 @@ Public Class Form1
 
                                         ConnectToDetailDB()
                                         If Not UpdateRecipeNameProducingTimeToDetailsAccess(M3tmpRow(i).Item("LotNo"), M3tmpRow(i).Item("currProc"), txt_M3_machineNo.Text, M3ReportCH, M3recipeName, GetProducingTime(M3dtRecipe)) Then
-                                            myTextLogger.Info("M3網路連線異常,生產前更新Details資料庫失敗. " & M3tmpRow(i).Item("LotNo"))
+                                            myTextLogger.Info("M3生產前更新Details資料庫失敗. " & M3tmpRow(i).Item("LotNo"))
                                         End If
                                     Next
 
@@ -2180,7 +2180,7 @@ Public Class Form1
 
                                         ConnectToDetailDB()
                                         If Not UpdateRecipeNameProducingTimeToDetailsAccess(M4tmpRow(i).Item("LotNo"), M4tmpRow(i).Item("currProc"), txt_M4_machineNo.Text, M4ReportCH, M4recipeName, GetProducingTime(M4dtRecipe)) Then
-                                            myTextLogger.Info("M4網路連線異常,生產前更新Details資料庫失敗. " & M4tmpRow(i).Item("LotNo"))
+                                            myTextLogger.Info("M4生產前更新Details資料庫失敗. " & M4tmpRow(i).Item("LotNo"))
                                         End If
                                     Next
 
@@ -7066,16 +7066,22 @@ Public Class Form1
 
         'RecipeService_WS_Baking.APMonitor(Process.GetCurrentProcess().MainModule.ModuleName, Environment.MachineName,
         '                                      My.Application.Info.DirectoryPath, Now, "", Me.Text)
+        Dim b As Boolean
+        Try
+            'DetailsDbPath = "\\192.9.178.54\gpline\Detail22.mdb"
+            DetailsDbPath = "D:\Detail.mdb"
+            ConnectAndInitialAccessDetailsDb()
+            ConnectToDetailDB()
 
+            InsertDataToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, txt_M1_InputPiece.Text, "Recipe1")
+            'InsertDataToDetailsAccess("99770", "ABF01", "ABF01#1", "CH99", "999", "Recipe1")
+            'UpdateEndTimeToDetailsAccess("99770", "ABF01", "ABFPRC3001", M1ReportCH)
+            'UpdateRecipeNameProducingTimeToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, "Recipe2", GetProducingTime(18000))
+            b = UpdateRecipeNameProducingTimeToDetailsAccess("211B7006-01-0059", "ABF05", "ABF01#1", "CH99", "Recipe1", "666")
+        Catch ex As Exception
+            Console.WriteLine(ex.ToString)
+        End Try
 
-        'DetailsDbPath = "\\192.9.178.54\gpline\Detail22.mdb"
-        DetailsDbPath = "D:\Detail.mdb"
-        ConnectAndInitialAccessDetailsDb()
-        ConnectToDetailDB()
-
-        'InsertDataToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, txt_M1_InputPiece.Text, "Recipe1")
-        UpdateEndTimeToDetailsAccess("99770", "ABF01", "ABFPRC3001", M1ReportCH)
-        'UpdateRecipeNameProducingTimeToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, "Recipe2", GetProducingTime(18000))
     End Sub
 
     Private Sub txt_M1_批號_Leave(sender As Object, e As EventArgs) Handles txt_M1_批號.Leave

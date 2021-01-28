@@ -5685,7 +5685,6 @@ Partial Class Form1
         Me.btn_DetailSQL.TabIndex = 19
         Me.btn_DetailSQL.Text = "DetailSQL"
         Me.btn_DetailSQL.UseVisualStyleBackColor = True
-        Me.btn_DetailSQL.Visible = False
         '
         'btn_RP_Test
         '
