@@ -45,6 +45,8 @@ Public Class Form1
     Dim inputPW As String '使用者輸入的dummy密碼    
     Dim ProducingDbPath As String
     Dim DetailsDbPath As String
+    Dim HFDS As String
+    Dim dtHFDS As DataTable
     Dim ProducingDb As New ProducingDbLoggerAdapter
     Dim DetailsDb As New DetailsDbLoggerAdapter
     Dim dtProducingDB As New DataTable
@@ -472,6 +474,13 @@ Public Class Form1
         dtDbPath = dsDefaultConfig.Tables("DbPath")
         ProducingDbPath = dtDbPath.Rows(0).Item("Path1").ToString
         DetailsDbPath = dtDbPath.Rows(0).Item("Path2").ToString
+
+        ''HF_datamation system
+        HFDS = dtDbPath.Rows(0).Item("Path3").ToString
+        dtHFDS = New DataTable
+        dtHFDS = csvToDataTable(HFDS + "\HF_datamation system.csv")
+        'QueryPartIDFromTmpTable()
+
         dtInputPiece = New DataTable
         dtInputPiece = dsDefaultConfig.Tables("DefaultInputPiece")
         myDefaultInputPiece = dtInputPiece.Rows(0).Item("Input")
@@ -6143,27 +6152,52 @@ Public Class Form1
 
 #Region "註解"
 
-    'Public Sub csvToDataTable()
+    Public Function csvToDataTable(ByVal csvPath As String) As DataTable
 
-    '    'Dim srCSV As StreamReader = New StreamReader("D:\BokaiFiles\專案\欣興\UMTC_GOL-814DPXS\RecipeSample.csv")
-    '    Dim line As String = srCSV.ReadLine()
-    '    Dim strAry As String() = line.Split(",")
-    '    'Dim dtCSV As DataTable = New DataTable()
-    '    Dim row As DataRow
+        ''Dim srCSV As StreamReader = New StreamReader("D:\BokaiFiles\專案\欣興\UMTC_GOL-814DPXS\RecipeSample.csv")
+        'Dim line As String = srCSV.ReadLine()
+        'Dim strAry As String() = line.Split(",")
+        ''Dim dtCSV As DataTable = New DataTable()
+        'Dim row As DataRow
 
-    '    For Each s As String In strAry
-    '        dtCSV.Columns.Add(New DataColumn(s))
-    '    Next
+        'For Each s As String In strAry
+        '    dtCSV.Columns.Add(New DataColumn(s))
+        'Next
 
-    '    Do
-    '        line = srCSV.ReadLine
-    '        row = dtCSV.NewRow()
-    '        row.ItemArray = line.Split(",")
-    '        dtCSV.Rows.Add(row)
-    '        DataGridView1.DataSource = dtCSV
-    '    Loop While Not line = String.Empty
+        'Do
+        '    line = srCSV.ReadLine
+        '    row = dtCSV.NewRow()
+        '    row.ItemArray = line.Split(",")
+        '    dtCSV.Rows.Add(row)
+        '    DataGridView1.DataSource = dtCSV
+        'Loop While Not line = String.Empty
 
-    'End Sub
+        Try
+            Dim dtCSV As DataTable = New DataTable()
+            Dim srCSV As StreamReader = New StreamReader(csvPath) 'HFDS + "\HF_datamation system.csv"
+
+            Dim line As String = srCSV.ReadLine()
+            Dim strAry As String() = line.Split(",")
+            'Dim dtCSV As DataTable = New DataTable()
+            Dim row As DataRow
+
+            For Each s As String In strAry
+                dtCSV.Columns.Add(New DataColumn(s))
+            Next
+
+            line = srCSV.ReadLine
+            Do
+                row = dtCSV.NewRow()
+                row.ItemArray = line.Split(",")
+                dtCSV.Rows.Add(row)
+                line = srCSV.ReadLine
+            Loop While Not line = String.Empty
+
+            Return dtCSV
+        Catch ex As Exception
+        End Try
+
+    End Function
 
 
     Private Function ReadCsvDataFromCsvTable_2(ByVal csvTable As DataTable) As String
@@ -7423,6 +7457,24 @@ Public Class Form1
                     Select dataRow
 
         Return query
+    End Function
+
+    Private Function QueryPartIDFromTmpTable(ByVal dt As DataTable, ByVal PartID As String) As String
+        Try
+            Dim query = From dataRow In dt
+                        Where dataRow.Item("PartID").ToString = PartID
+                        Select dataRow
+
+            If (query.Count > 0) Then
+                Dim result As String = query(0).Item("配方名稱")
+                Return result
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
+            Return ""
+        End Try
+
     End Function
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
