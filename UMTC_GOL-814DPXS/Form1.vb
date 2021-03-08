@@ -479,7 +479,7 @@ Public Class Form1
         HFDS = dtDbPath.Rows(0).Item("Path3").ToString
         dtHFDS = New DataTable
         dtHFDS = csvToDataTable(HFDS + "\HF_datamation system.csv")
-        'QueryPartIDFromTmpTable()
+        Dim dtHFDS_RecipeName = QueryPartIDFromTmpTable(dtHFDS, "5143F80T01")
 
         dtInputPiece = New DataTable
         dtInputPiece = dsDefaultConfig.Tables("DefaultInputPiece")
