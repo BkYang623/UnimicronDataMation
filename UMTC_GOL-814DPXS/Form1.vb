@@ -62,6 +62,16 @@ Public Class Form1
     Private myTextLogger As ILog = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod.DeclaringType)
     Dim myMultiOpen As Boolean = False
 
+    ''' <summary>
+    ''' 2020/07/21
+    ''' 讀機台內配方
+    ''' </summary>
+    Dim dsMachineRp As DataSet = New DataSet("MachineRp")
+    Dim tmpEqpRpList As New List(Of String)
+    Dim tmpEqpRpListResult As Short()
+    Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
+            , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort As Integer
+
     '==========================================================
 #Region "M1 Define"
 
@@ -479,7 +489,8 @@ Public Class Form1
         HFDS = dtDbPath.Rows(0).Item("Path3").ToString
         dtHFDS = New DataTable
         dtHFDS = csvToDataTable(HFDS + "\HF_datamation system.csv")
-        Dim dtHFDS_RecipeName = QueryPartIDFromTmpTable(dtHFDS, "5143F80T01")
+        'Dim dtHFDS_RecipeName = QueryPartIDFromTmpTable(dtHFDS, "5143F80T01")
+        InitEqpRecipeTable()
 
         dtInputPiece = New DataTable
         dtInputPiece = dsDefaultConfig.Tables("DefaultInputPiece")
@@ -879,6 +890,12 @@ Public Class Form1
     Private Sub btn_M1_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M1_cmd_Auth.Click
         btn_M1_cmd_Auth.Enabled = False
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        If ReadLoaclRecipe(myPLC_Mitsubishi_M1, txt_M1_料號.Text) <> 0 Then
+            lab_M1_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        End If
+
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
         ReDim M1RecipeEQstate(M1tmpRow.Count - 1)
@@ -1247,6 +1264,12 @@ Public Class Form1
 
     Private Sub btn_M2_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M2_cmd_Auth.Click
         btn_M2_cmd_Auth.Enabled = False
+
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        If ReadLoaclRecipe(myPLC_Mitsubishi_M2, txt_M2_料號.Text) <> 0 Then
+            lab_M2_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        End If
 
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M2tmpRow(M2tmpProducingTable.Rows.Count - 1)
@@ -1623,6 +1646,12 @@ Public Class Form1
     Private Sub btn_M3_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M3_cmd_Auth.Click
         btn_M3_cmd_Auth.Enabled = False
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        If ReadLoaclRecipe(myPLC_Mitsubishi_M3, txt_M3_料號.Text) <> 0 Then
+            lab_M3_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        End If
+
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M3tmpRow(M3tmpProducingTable.Rows.Count - 1)
         ReDim M3RecipeEQstate(M3tmpRow.Count - 1)
@@ -1997,6 +2026,12 @@ Public Class Form1
 
     Private Sub btn_M4_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M4_cmd_Auth.Click
         btn_M4_cmd_Auth.Enabled = False
+
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        If ReadLoaclRecipe(myPLC_Mitsubishi_M4, txt_M4_料號.Text) <> 0 Then
+            lab_M4_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        End If
 
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M4tmpRow(M4tmpProducingTable.Rows.Count - 1)
@@ -8612,12 +8647,193 @@ Public Class Form1
         Return result
     End Function
 
+    Private Function ReadEqRpname(ByVal plc As PLC_MITSUBISHI, ByVal RpIndex As Integer, ByVal RpNameMaxLength As Integer) As String
+        Dim tmpstring1, tmpstring2 As String
+        Dim result As String = ""
+        Dim tmp As Short
+        Dim readplc As Integer
+
+        For i = 0 To (RpNameMaxLength / 2) - 1
+            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 100) + i), tmp)
+            tmpstring1 = Conversion.Hex(readplc)
+            If tmpstring1.Length = 4 Then
+                tmpstring2 = ""
+                tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(2, 2))
+                tmpstring2 += HexStringToAsciiString(tmpstring1.Substring(0, 2))
+                result += tmpstring2
+            End If
+        Next
+
+        result = result.Trim
+        Return result
+    End Function
+
     Public Function HexStringToAsciiString(ByVal hexString As String) As String
         Dim array() As String = hexString.Split(New Char() {" "c}, StringSplitOptions.RemoveEmptyEntries)
         For idx As Integer = 0 To array.Length - 1
             array(idx) = Chr(CInt(String.Format("&h{0}", array(idx))))
         Next
         Return String.Join(String.Empty, array)
+    End Function
+
+    Private Sub InitEqpRecipeTable()
+
+        tmpEqpRpList.Clear()
+        dsMachineRp.Tables.Clear()
+        dsDefaultConfig.ReadXml(xmlDefaultConfig)
+        RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
+        RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
+        RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(2))
+        RpSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(3))
+        RpName = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(4))
+        SectionSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(5))
+        TargetTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(6))
+        ThermostaticTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(7))
+        ThermostaticTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(8))
+        ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(9))
+        UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(10))
+        RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(11))
+
+
+        'If RpTableSort = 0 Then
+        '    For i = 0 To RpCount - 1
+        '        tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
+        '        tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
+        '        tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
+
+        '        For j = 0 To RpSection - 1
+        '            tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing)))
+        '            tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing)))
+        '            tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + (j * SectionSpacing)))
+        '        Next
+        '    Next
+
+        '    For i = 0 To RpCount - 1
+        '        Dim _RpName As String = "GP" & 101 + i
+        '        Dim dt As DataTable = New DataTable(i + 1 & "-" & _RpName)
+        '        dt.Columns.Add("RpName")
+        '        dt.Columns.Add("ColdingTime")
+        '        dt.Columns.Add("UseSection")
+        '        dt.Columns.Add("TargetTemperature")
+        '        dt.Columns.Add("ThermostaticTemperature")
+        '        dt.Columns.Add("ThermostaticTime")
+
+        '        For j = 0 To RpSection - 1
+        '            Dim dr As DataRow = dt.NewRow
+        '            If j = 0 Then
+        '                dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+        '                dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
+        '                dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+        '            Else
+        '                dr("RpName") = ""
+        '                dr("ColdingTime") = ""
+        '                dr("UseSection") = ""
+        '            End If
+
+        '            dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 3))
+        '            dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
+        '            dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+
+        '            dt.Rows.Add(dr)
+        '        Next
+        '        dsMachineRp.Tables.Add(dt)
+        '    Next
+        'Else
+        '    For i = 0 To RpCount - 1
+        '        tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
+        '        tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
+        '        tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
+
+        '        For j = 0 To RpSection - 1
+        '            tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + j))
+        '        Next
+        '        For j = 0 To RpSection - 1
+        '            tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
+        '        Next
+        '        For j = 0 To RpSection - 1
+        '            tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
+        '        Next
+        '    Next
+
+        '    For i = 0 To RpCount - 1
+        '        Dim _RpName As String = "GP" & 101 + i
+        '        Dim dt As DataTable = New DataTable(i + 1 & "-" & _RpName)
+        '        dt.Columns.Add("RpName")
+        '        dt.Columns.Add("ColdingTime")
+        '        dt.Columns.Add("UseSection")
+        '        dt.Columns.Add("TargetTemperature")
+        '        dt.Columns.Add("ThermostaticTemperature")
+        '        dt.Columns.Add("ThermostaticTime")
+
+        '        For j = 0 To RpSection - 1
+        '            Dim dr As DataRow = dt.NewRow
+        '            If j = 0 Then
+        '                dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
+        '                dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
+        '                dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+        '            Else
+        '                dr("RpName") = ""
+        '                dr("ColdingTime") = ""
+        '                dr("UseSection") = ""
+        '            End If
+
+        '            dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+        '            dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection))
+        '            dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection + RpSection))
+
+        '            dt.Rows.Add(dr)
+        '        Next
+        '        dsMachineRp.Tables.Add(dt)
+        '    Next
+        'End If
+
+    End Sub
+
+    Private Function ReadLoaclRecipe(plc As PLC_MITSUBISHI, ByVal PartID As String) As Integer
+        Try
+            '客戶維護的CSV配方表中的名稱
+            Dim HFDS_RecipeName As String = QueryPartIDFromTmpTable(dtHFDS, PartID) '"5143F80T01"
+            tmpEqpRpList.Clear()
+
+            If HFDS_RecipeName <> "" Then
+                For i = 0 To RpCount - 1
+                    tmpEqpRpList.Add(ReadEqRpname(plc, i, RpNameMaxLength)) '讀PLC全部配方名稱
+                Next
+
+                Dim resultRpIndex As Integer = -1
+                If tmpEqpRpList.Count > 0 Then
+                    For i = 0 To tmpEqpRpList.Count - 1
+                        If HFDS_RecipeName = tmpEqpRpList(i) Then
+                            resultRpIndex = i + 1 '比對成功後取得配方組別, 加1是因為迴圈從0開始
+                        End If
+                    Next
+                End If
+
+                If resultRpIndex <> -1 Then
+                    '<!--PC -> PLC D4563 配方組別1~20-->
+                    '<!--PC -> PLC D4564 配方選定:OK-> 1, PLC負責歸零 -->
+                    plc.SetDevice("D4563", resultRpIndex) '設定配方組別
+                    plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                    plc.SetDevice("D4556", 1) 'PLC防呆0→1
+                    myTextLogger.Info("Function:ReadLoaclRecipe OK")
+                    Return 1
+                Else
+                    myTextLogger.Info("Function:ReadLoaclRecipe Have resultRpIndex Nothing")
+                    Return 0
+                End If
+            Else
+                '為了執行原流程, 需要將設定在第一組配方
+                plc.SetDevice("D4563", 1) '設定配方組別
+                plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                myTextLogger.Info("Function:ReadLoaclRecipe Have HFDS_RecipeName Nothing")
+                Return 0
+            End If
+        Catch ex As Exception
+            plc.SetDevice("D4563", 1) '設定配方組別
+            plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+            myTextLogger.Info("Function:ReadLoaclRecipe Have Exception")
+            Return 0
+        End Try
     End Function
 
 End Class
