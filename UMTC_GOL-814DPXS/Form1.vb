@@ -70,6 +70,8 @@ Public Class Form1
     Dim tmpEqpRpListResult As Short()
     Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort As Integer
+    Dim TemperatureMagnify, TimeMagnify As Double
+    Dim RpNumber, RpSelected As String
     '==========================================================
 #Region "M1 Define"
 
@@ -2712,7 +2714,7 @@ Public Class Form1
     Private Sub UpdateM1tmpAndSection()
 
         Dim M1nowSection As Short
-        M1nowTmp = M1resultValueStatus2(6)
+        M1nowTmp = (M1resultValueStatus2(6) * TemperatureMagnify)
         M1nowSection = M1resultValueStatus2(7)
         M1nowStatus = M1resultValueStatus2(0)
         lab_M1_nowTmpNowSection.Text = "目前溫度: " + (M1nowTmp).ToString + "  目前段數: " + (M1nowSection).ToString + " 使用段數: " + (M1useSection).ToString
@@ -3027,7 +3029,7 @@ Public Class Form1
     Private Sub M2nowTmpNowSection()
 
         myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameStatus2, M2resultValueStatus2)
-        M2nowTmp = M2resultValueStatus2(6)
+        M2nowTmp = (M2resultValueStatus2(6) * TemperatureMagnify)
         M2nowSection = M2resultValueStatus2(7)
         M2nowStatus = M2resultValueStatus2(0)
         lab_M2_nowTmpNowSection.Text = "目前溫度: " + (M2nowTmp).ToString + "  目前段數: " + (M2nowSection).ToString + " 使用段數: " + (M2useSection).ToString
@@ -3386,7 +3388,7 @@ Public Class Form1
     Private Sub M3nowTmpNowSection()
 
         myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameStatus2, M3resultValueStatus2)
-        M3nowTmp = M3resultValueStatus2(6)
+        M3nowTmp = (M3resultValueStatus2(6) * TemperatureMagnify)
         M3nowSection = M3resultValueStatus2(7)
         M3nowStatus = M3resultValueStatus2(0)
         lab_M3_nowTmpNowSection.Text = "目前溫度: " + (M3nowTmp).ToString + "  目前段數: " + (M3nowSection).ToString + " 使用段數: " + (M3useSection).ToString
@@ -3743,7 +3745,7 @@ Public Class Form1
     Private Sub M4nowTmpNowSection()
 
         myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameStatus2, M4resultValueStatus2)
-        M4nowTmp = M4resultValueStatus2(6)
+        M4nowTmp = (M4resultValueStatus2(6) * TemperatureMagnify)
         M4nowSection = M4resultValueStatus2(7)
         M4nowStatus = M4resultValueStatus2(0)
         lab_M4_nowTmpNowSection.Text = "目前溫度: " + (M4nowTmp).ToString + "  目前段數: " + (M4nowSection).ToString + " 使用段數: " + (M4useSection).ToString
@@ -8571,7 +8573,10 @@ Public Class Form1
         ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(9))
         UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(10))
         RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(11))
-
+        TemperatureMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(12))
+        TimeMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(13))
+        RpNumber = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(14)
+        RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
@@ -8721,7 +8726,7 @@ Public Class Form1
         Dim readplc As Integer
 
         For i = 0 To (RpNameMaxLength / 2) - 1
-            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 100) + i), tmp)
+            readplc = plc.GetDevice("D" & (RpName + (RpIndex * RpSpacing) + i), tmp) 'RpSpacing 100
             tmpstring1 = Conversion.Hex(readplc)
             If tmpstring1.Length = 4 Then
                 tmpstring2 = ""
@@ -8789,9 +8794,9 @@ Public Class Form1
         UseSection = CInt(WebRpTable.Rows(0).Item("段數").ToString)
         'Compare TargetTemperature
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> WebRpTable.Rows(0)(2 + 3 * i).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString() Then
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString
-                Dim tmp2 As String = WebRpTable.Rows(0)(2 + 3 * i).ToString()
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,目標溫度比對不合")
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
@@ -8799,9 +8804,9 @@ Public Class Form1
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToInt32(WebRpTable.Rows(0)(4 + 3 * i)) * 10).ToString Then '時間*10
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(4 + 3 * i)) / TimeMagnify).ToString Then '時間*10
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString
-                Dim tmp2 As String = (Convert.ToInt32(WebRpTable.Rows(0)(4 + 3 * i)) * 10).ToString
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(4 + 3 * i)) / TimeMagnify).ToString 'TimeMagnify:0.1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
@@ -8814,9 +8819,9 @@ Public Class Form1
             DefaultColdingTime = WebRpTable.Rows(0).Item("降溫時間").ToString
         End If
         'Compare ColdingTime
-        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString <> (Convert.ToInt32(DefaultColdingTime) * 10).ToString Then '時間*10
+        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString <> (Convert.ToDouble(DefaultColdingTime) / TimeMagnify).ToString Then '時間*10
             Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString
-            Dim tmp2 As String = (Convert.ToInt32(DefaultColdingTime) * 10).ToString
+            Dim tmp2 As String = (Convert.ToDouble(DefaultColdingTime) / TimeMagnify).ToString 'TimeMagnify:0.1
             myTextLogger.Info(tmp1 + "," + tmp2 + " ,降溫時間比對不合")
             Return -1
         End If
@@ -8852,8 +8857,8 @@ Public Class Form1
                 TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
 
                 If TmpRpIndex <> -1 Then
-                    plc.SetDevice("D4563", TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
-                    plc.SetDevice("D4564", 1)           'PC -> PLC D4564 配方選定:OK->1
+                    plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
+                    plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     plc.SetDevice("M50", 1) '手動切自動20150415
                     plc.SetDevice("M1", 1) '烤箱自動啟動
