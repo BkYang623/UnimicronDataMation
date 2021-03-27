@@ -8801,6 +8801,12 @@ Public Class Form1
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(3 + 3 * i)) / TemperatureMagnify).ToString() Then
+                Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(3 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
+                myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫溫度比對不合")
+                Return -1
+            End If
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
