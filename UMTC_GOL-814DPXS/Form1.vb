@@ -1083,6 +1083,7 @@ Public Class Form1
                                     RecordRecipeToLogfile(M1dtRecipe)
 
                                     If SetRecipe_SZ(M1recipeName, M1dtRecipe, M1nowTmp, myPLC_Mitsubishi_M1) Then
+                                        M1SetLabelValue(isVisualLotM1)
                                         MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
@@ -1466,6 +1467,7 @@ Public Class Form1
                                     RecordRecipeToLogfile(M2dtRecipe)
 
                                     If SetRecipe_SZ(M2recipeName, M2dtRecipe, M2nowTmp, myPLC_Mitsubishi_M2) Then
+                                        M2SetLabelValue(isVisualLotM2)
                                         MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
@@ -1849,6 +1851,7 @@ Public Class Form1
                                     RecordRecipeToLogfile(M3dtRecipe)
 
                                     If SetRecipe_SZ(M3recipeName, M3dtRecipe, M3nowTmp, myPLC_Mitsubishi_M3) Then
+                                        M3SetLabelValue(isVisualLotM3)
                                         MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
@@ -2232,6 +2235,7 @@ Public Class Form1
                                     RecordRecipeToLogfile(M4dtRecipe)
 
                                     If SetRecipe_SZ(M4recipeName, M4dtRecipe, M4nowTmp, myPLC_Mitsubishi_M4) Then
+                                        M4SetLabelValue(isVisualLotM4)
                                         MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
                                         MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
@@ -5093,7 +5097,120 @@ Public Class Form1
 
         Return True
     End Function
+    Private Sub M1SetLabelValue(ByVal isVisualLot As Boolean)
+        If isVisualLot Then
+            '收到VisualLot
+            'M1useSection = M1dtRecipe.Columns.Count / 2
+            myTextLogger.Info("M1SetRecipe " & isVisualLot & "虛擬批配方")
 
+            'IT給
+            For i = 0 To M1useSection - 1
+                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            'IT給
+            For i = 0 To M1useSection - 1
+                'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M1useSection - 1
+                M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            'IT給
+            For i = 0 To M1useSection - 1
+                M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M1useSection - 1
+                'M1thermostaticAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M1thermostaticAlarmTime(i) = CInt(M1thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            '內建給
+            'M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            'M1dropTempTime = CInt(5 * 10).ToString
+            myTextLogger.Info("使用IT虛擬批降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
+            M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+        Else
+            '收到完整配方
+            myTextLogger.Info("M1SetRecipe " & isVisualLot & "正常批配方")
+
+            For i = 0 To M1useSection - 1
+                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            For i = 0 To M1useSection - 1
+                'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M1useSection - 1
+                'M1heatingAlarmTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
+                M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            For i = 0 To M1useSection - 1
+                M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M1useSection - 1
+                'M1thermostaticAlarmTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M1thermostaticAlarmTime(i) = CInt(M1thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            If (M1dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
+                M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            Else
+                myTextLogger.Info("使用IT降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
+                M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            End If
+
+        End If
+
+        lab_M1targetTmp1_2.Text = M1targetTemperature(0)
+        lab_M1targetTmp2_2.Text = M1targetTemperature(1)
+        lab_M1targetTmp3_2.Text = M1targetTemperature(2)
+        lab_M1targetTmp4_2.Text = M1targetTemperature(3)
+        lab_M1targetTmp5_2.Text = M1targetTemperature(4)
+        lab_M1targetTmp6_2.Text = M1targetTemperature(5)
+
+        lab_M1heatingTime1_2.Text = (CInt(M1heatingTime(0)) / 10).ToString
+        lab_M1heatingTime2_2.Text = (CInt(M1heatingTime(1)) / 10).ToString
+        lab_M1heatingTime3_2.Text = (CInt(M1heatingTime(2)) / 10).ToString
+        lab_M1heatingTime4_2.Text = (CInt(M1heatingTime(3)) / 10).ToString
+        lab_M1heatingTime5_2.Text = (CInt(M1heatingTime(4)) / 10).ToString
+        lab_M1heatingTime6_2.Text = (CInt(M1heatingTime(5)) / 10).ToString
+
+        lab_M1heatingAlarmTime1_2.Text = (CInt(M1heatingAlarmTime(0)) / 10).ToString
+        lab_M1heatingAlarmTime2_2.Text = (CInt(M1heatingAlarmTime(1)) / 10).ToString
+        lab_M1heatingAlarmTime3_2.Text = (CInt(M1heatingAlarmTime(2)) / 10).ToString
+        lab_M1heatingAlarmTime4_2.Text = (CInt(M1heatingAlarmTime(3)) / 10).ToString
+        lab_M1heatingAlarmTime5_2.Text = (CInt(M1heatingAlarmTime(4)) / 10).ToString
+        lab_M1heatingAlarmTime6_2.Text = (CInt(M1heatingAlarmTime(5)) / 10).ToString
+
+        lab_M1thermostaticTime1_2.Text = (CInt(M1thermostaticTime(0)) / 10).ToString
+        lab_M1thermostaticTime2_2.Text = (CInt(M1thermostaticTime(1)) / 10).ToString
+        lab_M1thermostaticTime3_2.Text = (CInt(M1thermostaticTime(2)) / 10).ToString
+        lab_M1thermostaticTime4_2.Text = (CInt(M1thermostaticTime(3)) / 10).ToString
+        lab_M1thermostaticTime5_2.Text = (CInt(M1thermostaticTime(4)) / 10).ToString
+        lab_M1thermostaticTime6_2.Text = (CInt(M1thermostaticTime(5)) / 10).ToString
+
+        lab_M1thermostaticAlarmTime1_2.Text = (CInt(M1thermostaticAlarmTime(0)) / 10).ToString
+        lab_M1thermostaticAlarmTime2_2.Text = (CInt(M1thermostaticAlarmTime(1)) / 10).ToString
+        lab_M1thermostaticAlarmTime3_2.Text = (CInt(M1thermostaticAlarmTime(2)) / 10).ToString
+        lab_M1thermostaticAlarmTime4_2.Text = (CInt(M1thermostaticAlarmTime(3)) / 10).ToString
+        lab_M1thermostaticAlarmTime5_2.Text = (CInt(M1thermostaticAlarmTime(4)) / 10).ToString
+        lab_M1thermostaticAlarmTime6_2.Text = (CInt(M1thermostaticAlarmTime(5)) / 10).ToString
+
+        txt_M1_selectRecipeResult.Text = M1selectRecipeTempLimitUp + "℃預熱上限 " + M1selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M1dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M1useSection).ToString
+
+        lab_M1_resultRecipeName.Text = "RecipeName:" & M1recipeName
+    End Sub
     Private Function M2CheckRecipe(ByVal tmpRow As DataRow, ByVal tmpRowIndex As Integer,
                                    ByVal StringAry() As String,
                                    ByVal isVisualLot As Boolean) As Boolean
@@ -5401,6 +5518,120 @@ Public Class Form1
         End If
 
         Return True
+    End Function
+    Private Function M2SetLabelValue(ByVal isVisualLot As Boolean)
+        If isVisualLot Then
+            '收到VisualLot
+            'M2useSection = M2dtRecipe.Columns.Count / 2
+            myTextLogger.Info("M2SetRecipe " & isVisualLot & "虛擬批配方")
+
+            'IT給
+            For i = 0 To M2useSection - 1
+                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            'IT給
+            For i = 0 To M2useSection - 1
+                'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M2useSection - 1
+                M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            'IT給
+            For i = 0 To M2useSection - 1
+                M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M2useSection - 1
+                'M2thermostaticAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M2thermostaticAlarmTime(i) = CInt(M2thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            '內建給
+            'M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            'M2dropTempTime = CInt(5 * 10).ToString
+            myTextLogger.Info("使用IT虛擬批降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
+            M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+        Else
+            '收到完整配方
+            myTextLogger.Info("M2SetRecipe " & isVisualLot & "正常批配方")
+
+            For i = 0 To M2useSection - 1
+                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            For i = 0 To M2useSection - 1
+                'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M2useSection - 1
+                'M2heatingAlarmTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
+                M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            For i = 0 To M2useSection - 1
+                M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M2useSection - 1
+                'M2thermostaticAlarmTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M2thermostaticAlarmTime(i) = CInt(M2thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            If (M2dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
+                M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            Else
+                myTextLogger.Info("使用IT降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
+                M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            End If
+
+        End If
+
+        lab_M2targetTmp1_2.Text = M2targetTemperature(0)
+        lab_M2targetTmp2_2.Text = M2targetTemperature(1)
+        lab_M2targetTmp3_2.Text = M2targetTemperature(2)
+        lab_M2targetTmp4_2.Text = M2targetTemperature(3)
+        lab_M2targetTmp5_2.Text = M2targetTemperature(4)
+        lab_M2targetTmp6_2.Text = M2targetTemperature(5)
+
+        lab_M2heatingTime1_2.Text = (CInt(M2heatingTime(0)) / 10).ToString
+        lab_M2heatingTime2_2.Text = (CInt(M2heatingTime(1)) / 10).ToString
+        lab_M2heatingTime3_2.Text = (CInt(M2heatingTime(2)) / 10).ToString
+        lab_M2heatingTime4_2.Text = (CInt(M2heatingTime(3)) / 10).ToString
+        lab_M2heatingTime5_2.Text = (CInt(M2heatingTime(4)) / 10).ToString
+        lab_M2heatingTime6_2.Text = (CInt(M2heatingTime(5)) / 10).ToString
+
+        lab_M2heatingAlarmTime1_2.Text = (CInt(M2heatingAlarmTime(0)) / 10).ToString
+        lab_M2heatingAlarmTime2_2.Text = (CInt(M2heatingAlarmTime(1)) / 10).ToString
+        lab_M2heatingAlarmTime3_2.Text = (CInt(M2heatingAlarmTime(2)) / 10).ToString
+        lab_M2heatingAlarmTime4_2.Text = (CInt(M2heatingAlarmTime(3)) / 10).ToString
+        lab_M2heatingAlarmTime5_2.Text = (CInt(M2heatingAlarmTime(4)) / 10).ToString
+        lab_M2heatingAlarmTime6_2.Text = (CInt(M2heatingAlarmTime(5)) / 10).ToString
+
+        lab_M2thermostaticTime1_2.Text = (CInt(M2thermostaticTime(0)) / 10).ToString
+        lab_M2thermostaticTime2_2.Text = (CInt(M2thermostaticTime(1)) / 10).ToString
+        lab_M2thermostaticTime3_2.Text = (CInt(M2thermostaticTime(2)) / 10).ToString
+        lab_M2thermostaticTime4_2.Text = (CInt(M2thermostaticTime(3)) / 10).ToString
+        lab_M2thermostaticTime5_2.Text = (CInt(M2thermostaticTime(4)) / 10).ToString
+        lab_M2thermostaticTime6_2.Text = (CInt(M2thermostaticTime(5)) / 10).ToString
+
+        lab_M2thermostaticAlarmTime1_2.Text = (CInt(M2thermostaticAlarmTime(0)) / 10).ToString
+        lab_M2thermostaticAlarmTime2_2.Text = (CInt(M2thermostaticAlarmTime(1)) / 10).ToString
+        lab_M2thermostaticAlarmTime3_2.Text = (CInt(M2thermostaticAlarmTime(2)) / 10).ToString
+        lab_M2thermostaticAlarmTime4_2.Text = (CInt(M2thermostaticAlarmTime(3)) / 10).ToString
+        lab_M2thermostaticAlarmTime5_2.Text = (CInt(M2thermostaticAlarmTime(4)) / 10).ToString
+        lab_M2thermostaticAlarmTime6_2.Text = (CInt(M2thermostaticAlarmTime(5)) / 10).ToString
+
+        txt_M2_selectRecipeResult.Text = M2selectRecipeTempLimitUp + "℃預熱上限 " + M2selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M2dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M2useSection).ToString
+
+        lab_M2_resultRecipeName.Text = "RecipeName:" & M2recipeName
     End Function
 
     Private Sub RecordRecipeToLogfile(ByVal dtRecipe As DataTable)
@@ -5728,7 +5959,120 @@ Public Class Form1
 
         Return True
     End Function
+    Private Function M3SetLabelValue(ByVal isVisualLot As Boolean)
+        If isVisualLot Then
+            '收到VisualLot
+            'M3useSection = M3dtRecipe.Columns.Count / 2
+            myTextLogger.Info("M3SetRecipe " & isVisualLot & "虛擬批配方")
 
+            'IT給
+            For i = 0 To M3useSection - 1
+                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            'IT給
+            For i = 0 To M3useSection - 1
+                'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M3useSection - 1
+                M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            'IT給
+            For i = 0 To M3useSection - 1
+                M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M3useSection - 1
+                'M3thermostaticAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M3thermostaticAlarmTime(i) = CInt(M3thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            '內建給
+            'M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            'M3dropTempTime = CInt(5 * 10).ToString
+            myTextLogger.Info("使用IT虛擬批降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
+            M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+        Else
+            '收到完整配方
+            myTextLogger.Info("M3SetRecipe " & isVisualLot & "正常批配方")
+
+            For i = 0 To M3useSection - 1
+                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            For i = 0 To M3useSection - 1
+                'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M3useSection - 1
+                'M3heatingAlarmTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
+                M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            For i = 0 To M3useSection - 1
+                M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M3useSection - 1
+                'M3thermostaticAlarmTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M3thermostaticAlarmTime(i) = CInt(M3thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            If (M3dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
+                M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            Else
+                myTextLogger.Info("使用IT降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
+                M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            End If
+
+        End If
+
+        lab_M3targetTmp1_2.Text = M3targetTemperature(0)
+        lab_M3targetTmp2_2.Text = M3targetTemperature(1)
+        lab_M3targetTmp3_2.Text = M3targetTemperature(2)
+        lab_M3targetTmp4_2.Text = M3targetTemperature(3)
+        lab_M3targetTmp5_2.Text = M3targetTemperature(4)
+        lab_M3targetTmp6_2.Text = M3targetTemperature(5)
+
+        lab_M3heatingTime1_2.Text = (CInt(M3heatingTime(0)) / 10).ToString
+        lab_M3heatingTime2_2.Text = (CInt(M3heatingTime(1)) / 10).ToString
+        lab_M3heatingTime3_2.Text = (CInt(M3heatingTime(2)) / 10).ToString
+        lab_M3heatingTime4_2.Text = (CInt(M3heatingTime(3)) / 10).ToString
+        lab_M3heatingTime5_2.Text = (CInt(M3heatingTime(4)) / 10).ToString
+        lab_M3heatingTime6_2.Text = (CInt(M3heatingTime(5)) / 10).ToString
+
+        lab_M3heatingAlarmTime1_2.Text = (CInt(M3heatingAlarmTime(0)) / 10).ToString
+        lab_M3heatingAlarmTime2_2.Text = (CInt(M3heatingAlarmTime(1)) / 10).ToString
+        lab_M3heatingAlarmTime3_2.Text = (CInt(M3heatingAlarmTime(2)) / 10).ToString
+        lab_M3heatingAlarmTime4_2.Text = (CInt(M3heatingAlarmTime(3)) / 10).ToString
+        lab_M3heatingAlarmTime5_2.Text = (CInt(M3heatingAlarmTime(4)) / 10).ToString
+        lab_M3heatingAlarmTime6_2.Text = (CInt(M3heatingAlarmTime(5)) / 10).ToString
+
+        lab_M3thermostaticTime1_2.Text = (CInt(M3thermostaticTime(0)) / 10).ToString
+        lab_M3thermostaticTime2_2.Text = (CInt(M3thermostaticTime(1)) / 10).ToString
+        lab_M3thermostaticTime3_2.Text = (CInt(M3thermostaticTime(2)) / 10).ToString
+        lab_M3thermostaticTime4_2.Text = (CInt(M3thermostaticTime(3)) / 10).ToString
+        lab_M3thermostaticTime5_2.Text = (CInt(M3thermostaticTime(4)) / 10).ToString
+        lab_M3thermostaticTime6_2.Text = (CInt(M3thermostaticTime(5)) / 10).ToString
+
+        lab_M3thermostaticAlarmTime1_2.Text = (CInt(M3thermostaticAlarmTime(0)) / 10).ToString
+        lab_M3thermostaticAlarmTime2_2.Text = (CInt(M3thermostaticAlarmTime(1)) / 10).ToString
+        lab_M3thermostaticAlarmTime3_2.Text = (CInt(M3thermostaticAlarmTime(2)) / 10).ToString
+        lab_M3thermostaticAlarmTime4_2.Text = (CInt(M3thermostaticAlarmTime(3)) / 10).ToString
+        lab_M3thermostaticAlarmTime5_2.Text = (CInt(M3thermostaticAlarmTime(4)) / 10).ToString
+        lab_M3thermostaticAlarmTime6_2.Text = (CInt(M3thermostaticAlarmTime(5)) / 10).ToString
+
+        txt_M3_selectRecipeResult.Text = M3selectRecipeTempLimitUp + "℃預熱上限 " + M3selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M3dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M3useSection).ToString
+
+        lab_M3_resultRecipeName.Text = "RecipeName:" & M3recipeName
+    End Function
     Private Function M4CheckRecipe(ByVal tmpRow As DataRow, ByVal tmpRowIndex As Integer,
                                    ByVal StringAry() As String,
                                    ByVal isVisualLot As Boolean) As Boolean
@@ -6035,6 +6379,119 @@ Public Class Form1
         End If
 
         Return True
+    End Function
+    Private Function M4SetLabelValue(ByVal isVisualLot As Boolean)
+        If isVisualLot Then
+            '收到VisualLot
+            'M4useSection = M4dtRecipe.Columns.Count / 2
+            myTextLogger.Info("M4SetRecipe " & isVisualLot & "虛擬批配方")
+
+            'IT給
+            For i = 0 To M4useSection - 1
+                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            'IT給
+            For i = 0 To M4useSection - 1
+                'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M4useSection - 1
+                M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            'IT給
+            For i = 0 To M4useSection - 1
+                M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            '內建給
+            For i = 0 To M4useSection - 1
+                'M4thermostaticAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M4thermostaticAlarmTime(i) = CInt(M4thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            '內建給
+            'M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            myTextLogger.Info("使用IT虛擬批降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
+            M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+        Else
+            '收到完整配方
+            myTextLogger.Info("M4SetRecipe " & isVisualLot & "正常批配方")
+
+            For i = 0 To M4useSection - 1
+                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+            Next
+
+            For i = 0 To M4useSection - 1
+                'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
+                M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M4useSection - 1
+                'M4heatingAlarmTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
+                M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+            Next
+
+            For i = 0 To M4useSection - 1
+                M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+            Next
+
+            For i = 0 To M4useSection - 1
+                'M4thermostaticAlarmTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段恆溫警報時間")) * 10).ToString
+                M4thermostaticAlarmTime(i) = CInt(M4thermostaticTime(i) + 1).ToString '恆溫時間+1
+            Next
+
+            If (M4dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
+                M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            Else
+                myTextLogger.Info("使用IT降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
+                M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            End If
+
+        End If
+
+        lab_M4targetTmp1_2.Text = M4targetTemperature(0)
+        lab_M4targetTmp2_2.Text = M4targetTemperature(1)
+        lab_M4targetTmp3_2.Text = M4targetTemperature(2)
+        lab_M4targetTmp4_2.Text = M4targetTemperature(3)
+        lab_M4targetTmp5_2.Text = M4targetTemperature(4)
+        lab_M4targetTmp6_2.Text = M4targetTemperature(5)
+
+        lab_M4heatingTime1_2.Text = (CInt(M4heatingTime(0)) / 10).ToString
+        lab_M4heatingTime2_2.Text = (CInt(M4heatingTime(1)) / 10).ToString
+        lab_M4heatingTime3_2.Text = (CInt(M4heatingTime(2)) / 10).ToString
+        lab_M4heatingTime4_2.Text = (CInt(M4heatingTime(3)) / 10).ToString
+        lab_M4heatingTime5_2.Text = (CInt(M4heatingTime(4)) / 10).ToString
+        lab_M4heatingTime6_2.Text = (CInt(M4heatingTime(5)) / 10).ToString
+
+        lab_M4heatingAlarmTime1_2.Text = (CInt(M4heatingAlarmTime(0)) / 10).ToString
+        lab_M4heatingAlarmTime2_2.Text = (CInt(M4heatingAlarmTime(1)) / 10).ToString
+        lab_M4heatingAlarmTime3_2.Text = (CInt(M4heatingAlarmTime(2)) / 10).ToString
+        lab_M4heatingAlarmTime4_2.Text = (CInt(M4heatingAlarmTime(3)) / 10).ToString
+        lab_M4heatingAlarmTime5_2.Text = (CInt(M4heatingAlarmTime(4)) / 10).ToString
+        lab_M4heatingAlarmTime6_2.Text = (CInt(M4heatingAlarmTime(5)) / 10).ToString
+
+        lab_M4thermostaticTime1_2.Text = (CInt(M4thermostaticTime(0)) / 10).ToString
+        lab_M4thermostaticTime2_2.Text = (CInt(M4thermostaticTime(1)) / 10).ToString
+        lab_M4thermostaticTime3_2.Text = (CInt(M4thermostaticTime(2)) / 10).ToString
+        lab_M4thermostaticTime4_2.Text = (CInt(M4thermostaticTime(3)) / 10).ToString
+        lab_M4thermostaticTime5_2.Text = (CInt(M4thermostaticTime(4)) / 10).ToString
+        lab_M4thermostaticTime6_2.Text = (CInt(M4thermostaticTime(5)) / 10).ToString
+
+        lab_M4thermostaticAlarmTime1_2.Text = (CInt(M4thermostaticAlarmTime(0)) / 10).ToString
+        lab_M4thermostaticAlarmTime2_2.Text = (CInt(M4thermostaticAlarmTime(1)) / 10).ToString
+        lab_M4thermostaticAlarmTime3_2.Text = (CInt(M4thermostaticAlarmTime(2)) / 10).ToString
+        lab_M4thermostaticAlarmTime4_2.Text = (CInt(M4thermostaticAlarmTime(3)) / 10).ToString
+        lab_M4thermostaticAlarmTime5_2.Text = (CInt(M4thermostaticAlarmTime(4)) / 10).ToString
+        lab_M4thermostaticAlarmTime6_2.Text = (CInt(M4thermostaticAlarmTime(5)) / 10).ToString
+
+        txt_M4_selectRecipeResult.Text = M4selectRecipeTempLimitUp + "℃預熱上限 " + M4selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M4dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M4useSection).ToString
+
+        lab_M4_resultRecipeName.Text = "RecipeName:" & M4recipeName
     End Function
 
     Private Function DropTimeReCheck(ByVal plc As PLC_MITSUBISHI, ByVal DropTime As String, ByVal rp_tb As DataTable)
@@ -7453,15 +7910,16 @@ Public Class Form1
             '    result += tmpstring2
             'End If
 
-            InitEqpRecipeTable()
-            UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
+            'InitEqpRecipeTable()
+            'UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
-            Dim rp As String = "1,False,30,正常批,SMKPOS010,Postcure烤箱E_CH2,,PD_Run,14,AUS308/AUS320,,段數,34,,3,,1.00,3,,=,,AUS308/AUS320,,降溫時間,31,,30,,1.00,30,,=,,AUS308/AUS320,,第1段_目標溫度,10,,100,,1.00,100,,=,,AUS308/AUS320,,第1段_升溫時間,25,,10,,1.00,10,,=,,AUS308/AUS320,,第1段_恆溫時間,16,,10,,1.00,10,,=,,AUS308/AUS320,,第2段_目標溫度,33,,130,,1.00,130,,=,,AUS308/AUS320,,第2段_升溫時間,32,,10,,1.00,10,,=,,AUS308/AUS320,,第2段_恆溫時間,30,,20,,1.00,20,,=,,AUS308/AUS320,,第3段_目標溫度,40,,155,,1.00,155,,=,,AUS308/AUS320,,第3段_升溫時間,39,,10,,1.00,10,,=,,AUS308/AUS320,,第3段_恆溫時間,38,,60,,1.00,60,,=,,AUS308/AUS320,,預熱下限,37,,0,,1.00,0,,=,,AUS308/AUS320,,預熱上限,36,,0,,1.00,0,,=,,AUS308/AUS320,,模式,44,,1,,1.00,1,,=,"
+            Dim rp As String = "btn_M2_cmd_Auth_Click 1,False,24,正常批,SMKPOS012,C2A POS烤箱A_CH2,,SB_Idle,13,410,,段數,34,,3,,1.00,3,,=,,410,,降溫時間,31,,30,,1.00,30,,=,,410,,第1段_目標溫度,10,,100,,1.00,100,,=,,410,,第1段_升溫時間,25,,5,,1.00,5,,=,,410,,第1段_恆溫時間,16,,10,,1.00,10,,=,,410,,第2段_目標溫度,33,,130,,1.00,130,,=,,410,,第2段_升溫時間,32,,5,,1.00,5,,=,,410,,第2段_恆溫時間,30,,20,,1.00,20,,=,,410,,第3段_目標溫度,40,,155,,1.00,155,,=,,410,,第3段_升溫時間,39,,5,,1.00,5,,=,,410,,第3段_恆溫時間,38,,60,,1.00,60,,=,,410,,預熱下限,37,,0,,1.00,0,,=,,410,,預熱上限,36,,0,,1.00,0,,=,"
             Dim rp_ary() As String = Nothing
             Dim rp_dropTime As String = ""
             Dim s As Short
             M1recipeName = "1234"
             rp_ary = rp.Split(CChar(","))
+            M1recipeName = rp_ary(9)
             M1dtRecipe = GetRecipeTable(rp_ary)
 
             s = CompareRp(M1recipeName, M1dtRecipe, dsMachineRp)
@@ -8801,9 +9259,9 @@ Public Class Form1
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(3 + 3 * i)) / TemperatureMagnify).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString() Then
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString
-                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(3 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫溫度比對不合")
                 Return -1
             End If
