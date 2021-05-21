@@ -894,6 +894,9 @@ Public Class Form1
         If ReadLoaclRecipe(myPLC_Mitsubishi_M1, txt_M1_料號.Text) <> 0 Then
             lab_M1_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
             Exit Sub
+        Else
+            lab_M1_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Exit Sub
         End If
 
         Dim ARMS_MachinePrivilege As DataSet = Nothing
@@ -1268,6 +1271,9 @@ Public Class Form1
         '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
         If ReadLoaclRecipe(myPLC_Mitsubishi_M2, txt_M2_料號.Text) <> 0 Then
             lab_M2_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        Else
+            lab_M2_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
             Exit Sub
         End If
 
@@ -1650,6 +1656,9 @@ Public Class Form1
         If ReadLoaclRecipe(myPLC_Mitsubishi_M3, txt_M3_料號.Text) <> 0 Then
             lab_M3_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
             Exit Sub
+        Else
+            lab_M3_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Exit Sub
         End If
 
         Dim ARMS_MachinePrivilege As DataSet = Nothing
@@ -2030,6 +2039,9 @@ Public Class Form1
         '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
         If ReadLoaclRecipe(myPLC_Mitsubishi_M4, txt_M4_料號.Text) <> 0 Then
             lab_M4_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Exit Sub
+        Else
+            lab_M4_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
             Exit Sub
         End If
 
@@ -8654,7 +8666,7 @@ Public Class Form1
         Dim readplc As Integer
 
         For i = 0 To (RpNameMaxLength / 2) - 1
-            readplc = plc.GetDevice("D" & (RpName + (RpIndex * 100) + i), tmp)
+            readplc = plc.GetDevice("D" & (RpName + (RpIndex * RpSpacing) + i), tmp)
             tmpstring1 = Conversion.Hex(readplc)
             If tmpstring1.Length = 4 Then
                 tmpstring2 = ""
