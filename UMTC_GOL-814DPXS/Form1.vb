@@ -890,15 +890,6 @@ Public Class Form1
     Private Sub btn_M1_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M1_cmd_Auth.Click
         btn_M1_cmd_Auth.Enabled = False
 
-        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
-        If ReadLoaclRecipe(myPLC_Mitsubishi_M1, txt_M1_料號.Text) <> 0 Then
-            lab_M1_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
-            Exit Sub
-        Else
-            lab_M1_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
-            Exit Sub
-        End If
-
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
         ReDim M1RecipeEQstate(M1tmpRow.Count - 1)
@@ -906,6 +897,23 @@ Public Class Form1
             M1tmpRow(i) = M1tmpProducingTable.Rows(i)
         Next
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M1, M1tmpRow)
+        If _ReadLoaclRecipe = 2 Then '0:NG 1:配方不一致 2:OK
+            lab_M1_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Panel_M1_Auth.Visible = False
+            Exit Sub
+        ElseIf _ReadLoaclRecipe = 1 Then
+            lab_M1_CheckInResult.Text = "工單對應配方不一致, Function:Recipe Different"
+            Panel_M1_Auth.Visible = False
+            Exit Sub
+        Else
+            lab_M1_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Panel_M1_Auth.Visible = False
+            Exit Sub
+        End If
+
+        ''不繼續執行後面的流程
         If M1CheckInSW Then
 
             Try
@@ -1268,15 +1276,6 @@ Public Class Form1
     Private Sub btn_M2_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M2_cmd_Auth.Click
         btn_M2_cmd_Auth.Enabled = False
 
-        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
-        If ReadLoaclRecipe(myPLC_Mitsubishi_M2, txt_M2_料號.Text) <> 0 Then
-            lab_M2_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
-            Exit Sub
-        Else
-            lab_M2_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
-            Exit Sub
-        End If
-
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M2tmpRow(M2tmpProducingTable.Rows.Count - 1)
         ReDim M2RecipeEQstate(M2tmpRow.Count - 1)
@@ -1284,6 +1283,23 @@ Public Class Form1
             M2tmpRow(i) = M2tmpProducingTable.Rows(i)
         Next
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M2, M2tmpRow)
+        If _ReadLoaclRecipe = 2 Then '0:NG 1:配方不一致 2:OK
+            lab_M2_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Panel_M2_Auth.Visible = False
+            Exit Sub
+        ElseIf _ReadLoaclRecipe = 1 Then
+            lab_M2_CheckInResult.Text = "工單對應配方不一致, Function:Recipe Different"
+            Panel_M2_Auth.Visible = False
+            Exit Sub
+        Else
+            lab_M2_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Panel_M2_Auth.Visible = False
+            Exit Sub
+        End If
+
+        ''不繼續執行後面的流程
         If M2CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
             Dim WIPCurrPoc As String = Nothing
@@ -1652,15 +1668,6 @@ Public Class Form1
     Private Sub btn_M3_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M3_cmd_Auth.Click
         btn_M3_cmd_Auth.Enabled = False
 
-        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
-        If ReadLoaclRecipe(myPLC_Mitsubishi_M3, txt_M3_料號.Text) <> 0 Then
-            lab_M3_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
-            Exit Sub
-        Else
-            lab_M3_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
-            Exit Sub
-        End If
-
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M3tmpRow(M3tmpProducingTable.Rows.Count - 1)
         ReDim M3RecipeEQstate(M3tmpRow.Count - 1)
@@ -1668,6 +1675,23 @@ Public Class Form1
             M3tmpRow(i) = M3tmpProducingTable.Rows(i)
         Next
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M3, M3tmpRow)
+        If _ReadLoaclRecipe = 2 Then '0:NG 1:配方不一致 2:OK
+            lab_M3_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Panel_M3_Auth.Visible = False
+            Exit Sub
+        ElseIf _ReadLoaclRecipe = 1 Then
+            lab_M3_CheckInResult.Text = "工單對應配方不一致, Function:Recipe Different"
+            Panel_M3_Auth.Visible = False
+            Exit Sub
+        Else
+            lab_M3_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Panel_M3_Auth.Visible = False
+            Exit Sub
+        End If
+
+        ''不繼續執行後面的流程
         If M3CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
             Dim WIPCurrPoc As String = Nothing
@@ -2036,15 +2060,6 @@ Public Class Form1
     Private Sub btn_M4_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M4_cmd_Auth.Click
         btn_M4_cmd_Auth.Enabled = False
 
-        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
-        If ReadLoaclRecipe(myPLC_Mitsubishi_M4, txt_M4_料號.Text) <> 0 Then
-            lab_M4_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
-            Exit Sub
-        Else
-            lab_M4_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
-            Exit Sub
-        End If
-
         Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M4tmpRow(M4tmpProducingTable.Rows.Count - 1)
         ReDim M4RecipeEQstate(M4tmpRow.Count - 1)
@@ -2052,6 +2067,23 @@ Public Class Form1
             M4tmpRow(i) = M4tmpProducingTable.Rows(i)
         Next
 
+        '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
+        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M4, M4tmpRow)
+        If _ReadLoaclRecipe = 2 Then '0:NG 1:配方不一致 2:OK
+            lab_M4_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
+            Panel_M4_Auth.Visible = False
+            Exit Sub
+        ElseIf _ReadLoaclRecipe = 1 Then
+            lab_M4_CheckInResult.Text = "工單對應配方不一致, Function:Recipe Different"
+            Panel_M4_Auth.Visible = False
+            Exit Sub
+        Else
+            lab_M4_CheckInResult.Text = "機台內沒有本地資料庫對應配方, Function:Recipe Not Found"
+            Panel_M4_Auth.Visible = False
+            Exit Sub
+        End If
+
+        ''不繼續執行後面的流程
         If M4CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
             Dim WIPCurrPoc As String = Nothing
@@ -6516,7 +6548,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M2_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M2_AddDataToProductionList.Click
-        LimitInputPiece(txt_M2_批號, txt_M2_InputPiece, M2input)
+        'LimitInputPiece(txt_M2_批號, txt_M2_InputPiece, M2input)
 
         If M2tmpProducingTable.Rows.Count = 0 Then
             M2tmpProducingTable.Clear()
@@ -6563,28 +6595,28 @@ Public Class Form1
                     Exit Sub
                 End If
 
-                '取得Total片數
-                Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M2_批號.Text.Substring(0, 14)).ToString, CInt(txt_M2_批號.Text.Remove(0, 14))) '
-                If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
-                    Exit Sub
-                End If
+                ''取得Total片數
+                'Dim rtn_WIPinfo As DataSet
+                'rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M2_批號.Text.Substring(0, 14)).ToString, CInt(txt_M2_批號.Text.Remove(0, 14))) '
+                'If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
+                '    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                '    Exit Sub
+                'End If
 
-                Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
-                    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
-                    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
-                    M2EXEcurrProc = currProc
+                'Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
+                'If pop = "PNL   " Or pop = "Strip " Then
+                '    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
+                '    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
+                '    M2EXEcurrProc = currProc
 
-                    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
-                        Exit Sub
-                    End If
-                Else
-                    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
-                    Exit Sub
-                End If
+                '    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
+                '        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                '        Exit Sub
+                '    End If
+                'Else
+                '    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                '    Exit Sub
+                'End If
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M2tmpProducingTable, txt_M2_批號.Text)) Then
                     InsertNewDataToTmpTable(M2tmpProducingTable, txt_M2_machineNo.Text, currProc, txt_M2_料號.Text, txt_M2_批號.Text.ToUpper,
@@ -6604,7 +6636,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M3_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M3_AddDataToProductionList.Click
-        LimitInputPiece(txt_M3_批號, txt_M3_InputPiece, M3input)
+        'LimitInputPiece(txt_M3_批號, txt_M3_InputPiece, M3input)
 
         If M3tmpProducingTable.Rows.Count = 0 Then
             M3tmpProducingTable.Clear()
@@ -6651,28 +6683,28 @@ Public Class Form1
                     Exit Sub
                 End If
 
-                '取得Total片數
-                Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M3_批號.Text.Substring(0, 14)).ToString, CInt(txt_M3_批號.Text.Remove(0, 14))) '
-                If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
-                    Exit Sub
-                End If
+                ''取得Total片數
+                'Dim rtn_WIPinfo As DataSet
+                'rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M3_批號.Text.Substring(0, 14)).ToString, CInt(txt_M3_批號.Text.Remove(0, 14))) '
+                'If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
+                '    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                '    Exit Sub
+                'End If
 
-                Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
-                    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
-                    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
-                    M3EXEcurrProc = currProc
+                'Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
+                'If pop = "PNL   " Or pop = "Strip " Then
+                '    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
+                '    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
+                '    M3EXEcurrProc = currProc
 
-                    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
-                        Exit Sub
-                    End If
-                Else
-                    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
-                    Exit Sub
-                End If
+                '    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
+                '        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                '        Exit Sub
+                '    End If
+                'Else
+                '    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                '    Exit Sub
+                'End If
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M3tmpProducingTable, txt_M3_批號.Text)) Then
                     InsertNewDataToTmpTable(M3tmpProducingTable, txt_M3_machineNo.Text, currProc, txt_M3_料號.Text, txt_M3_批號.Text.ToUpper,
@@ -6692,7 +6724,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M4_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M4_AddDataToProductionList.Click
-        LimitInputPiece(txt_M4_批號, txt_M4_InputPiece, M4input)
+        'LimitInputPiece(txt_M4_批號, txt_M4_InputPiece, M4input)
 
         If M4tmpProducingTable.Rows.Count = 0 Then
             M4tmpProducingTable.Clear()
@@ -6739,28 +6771,28 @@ Public Class Form1
                     Exit Sub
                 End If
 
-                '取得Total片數
-                Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M4_批號.Text.Substring(0, 14)).ToString, CInt(txt_M4_批號.Text.Remove(0, 14))) '
-                If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
-                    Exit Sub
-                End If
+                ''取得Total片數
+                'Dim rtn_WIPinfo As DataSet
+                'rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M4_批號.Text.Substring(0, 14)).ToString, CInt(txt_M4_批號.Text.Remove(0, 14))) '
+                'If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
+                '    MsgBox("愉進Webservice:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                '    Exit Sub
+                'End If
 
-                Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
-                If pop = "PNL   " Or pop = "Strip " Then
-                    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
-                    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
-                    M4EXEcurrProc = currProc
+                'Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
+                'If pop = "PNL   " Or pop = "Strip " Then
+                '    totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
+                '    currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
+                '    M4EXEcurrProc = currProc
 
-                    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
-                        Exit Sub
-                    End If
-                Else
-                    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
-                    Exit Sub
-                End If
+                '    If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
+                '        MsgBox("愉進Webservice:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                '        Exit Sub
+                '    End If
+                'Else
+                '    MsgBox("愉進Webservice:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                '    Exit Sub
+                'End If
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M4tmpProducingTable, txt_M4_批號.Text)) Then
                     InsertNewDataToTmpTable(M4tmpProducingTable, txt_M4_machineNo.Text, currProc, txt_M4_料號.Text, txt_M4_批號.Text.ToUpper,
@@ -8828,7 +8860,66 @@ Public Class Form1
                     plc.SetDevice("D4564", 1) '配方組別設定完成0→1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("Function:ReadLoaclRecipe OK")
+                    Return 2
+                Else
+                    myTextLogger.Info("Function:ReadLoaclRecipe Have resultRpIndex Nothing")
+                    Return 0
+                End If
+            Else
+                '為了執行原流程, 需要將設定在第一組配方
+                plc.SetDevice("D4563", 1) '設定配方組別
+                plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                myTextLogger.Info("Function:ReadLoaclRecipe Have HFDS_RecipeName Nothing")
+                Return 0
+            End If
+        Catch ex As Exception
+            plc.SetDevice("D4563", 1) '設定配方組別
+            plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+            myTextLogger.Info("Function:ReadLoaclRecipe Have Exception")
+            Return 0
+        End Try
+    End Function
+
+    Private Function ReadLoaclRecipe(plc As PLC_MITSUBISHI, ByVal tmpRow As DataRow()) As Integer
+        Try
+            Dim HFDS_RecipeName As String = ""
+            Dim tmpRpName As String = ""
+            '客戶維護的CSV配方表中的名稱
+            For i = 0 To tmpRow.Count - 1
+                HFDS_RecipeName = QueryPartIDFromTmpTable(dtHFDS, tmpRow(i).Item("PartNo").ToString) '"5143F80T01"
+
+                If i = 0 Then
+                    tmpRpName = HFDS_RecipeName
+                ElseIf tmpRpName <> HFDS_RecipeName Then
+                    myTextLogger.Info("Function:Recipe Different")
                     Return 1
+                End If
+            Next
+
+            tmpEqpRpList.Clear()
+
+            If HFDS_RecipeName <> "" Then
+                For i = 0 To RpCount - 1
+                    tmpEqpRpList.Add(ReadEqRpname(plc, i, RpNameMaxLength)) '讀PLC全部配方名稱
+                Next
+
+                Dim resultRpIndex As Integer = -1
+                If tmpEqpRpList.Count > 0 Then
+                    For i = 0 To tmpEqpRpList.Count - 1
+                        If HFDS_RecipeName = tmpEqpRpList(i) Then
+                            resultRpIndex = i + 1 '比對成功後取得配方組別, 加1是因為迴圈從0開始
+                        End If
+                    Next
+                End If
+
+                If resultRpIndex <> -1 Then
+                    '<!--PC -> PLC D4563 配方組別1~20-->
+                    '<!--PC -> PLC D4564 配方選定:OK-> 1, PLC負責歸零 -->
+                    plc.SetDevice("D4563", resultRpIndex) '設定配方組別
+                    plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                    plc.SetDevice("D4556", 1) 'PLC防呆0→1
+                    myTextLogger.Info("Function:ReadLoaclRecipe OK")
+                    Return 2
                 Else
                     myTextLogger.Info("Function:ReadLoaclRecipe Have resultRpIndex Nothing")
                     Return 0
