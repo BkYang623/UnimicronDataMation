@@ -120,7 +120,7 @@ Public Class Form1
     Dim myFileOutput_M1 As New DataMationFileOutput
     Dim M1tmpProducingTable As New DataTable
     Dim M1tmpProducingTableBindingSource As New BindingSource
-    Dim M1tmpRow() As DataRow
+    Dim tmpRow() As DataRow
     Dim M1dummyCounter As Integer = 0
     Dim M1CheckInSW As Boolean = False
     Dim M1CheckOutSW As Boolean = False
@@ -891,14 +891,14 @@ Public Class Form1
         btn_M1_cmd_Auth.Enabled = False
 
         Dim ARMS_MachinePrivilege As DataSet = Nothing
-        ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
-        ReDim M1RecipeEQstate(M1tmpRow.Count - 1)
+        ReDim tmpRow(M1tmpProducingTable.Rows.Count - 1)
+        ReDim M1RecipeEQstate(tmpRow.Count - 1)
         For i = 0 To M1tmpProducingTable.Rows.Count - 1
-            M1tmpRow(i) = M1tmpProducingTable.Rows(i)
+            tmpRow(i) = M1tmpProducingTable.Rows(i)
         Next
 
         '如果本地配方有資料, 執行完就不繼續執行後面的流程 2021/03/09
-        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M1, M1tmpRow)
+        Dim _ReadLoaclRecipe As Integer = ReadLoaclRecipe(myPLC_Mitsubishi_M1, tmpRow)
         If _ReadLoaclRecipe = 2 Then '0:NG 1:配方不一致 2:OK
             lab_M1_CheckInResult.Text = "機台選擇本地生產配方OK, Function:ReadLoaclRecipe OK"
             Panel_M1_Auth.Visible = False
@@ -921,7 +921,7 @@ Public Class Form1
                 Dim WIPCurrPoc As String = Nothing
                 Dim RecipeSpec As String = Nothing
 
-                If M1tmpRow.Count > 0 Then
+                If tmpRow.Count > 0 Then
                     Dim tmpRecipeAry() As String = Nothing
 
                     ''檢查混批
@@ -937,13 +937,13 @@ Public Class Form1
                         Dim tmpFirstCurrPoc() As String
                         tmpFirstCurrPoc = txt_M1_procCode.Text.Split(CChar("'"))
 
-                        For i = 0 To M1tmpRow.Count - 1
+                        For i = 0 To tmpRow.Count - 1
                             '取得Recipe
                             Dim rtn_TypeName As String = Nothing
 
 
-                            RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        M1tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
+                            RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(tmpRow(i).Item("LotNo").Substring(0, 14),
+                                                        tmpRow(i).Item("LotNo").Remove(0, 14), tmpFirstCurrPoc(1),
                                                         dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
                                                         txt_M1_UID.Text, txt_M1_PWD.Text)
 
@@ -968,7 +968,7 @@ Public Class Form1
                                 Exit Sub
                             End If
 
-                            If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
+                            If Not M1CheckRecipe(tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
                                 Panel_M1_Auth.Visible = False
                                 Exit Sub
                             End If
@@ -977,16 +977,16 @@ Public Class Form1
                         M1checkOK = True
                     Else
                         isVisualLotM1 = False
-                        For i = 0 To M1tmpRow.Count - 1
+                        For i = 0 To tmpRow.Count - 1
                             Dim RecipeService_WS_XF As New ServiceReference_XF.EII_WebQueryForBarcodeSoapClient
                             Dim dt1, dt2 As DataTable
                             'Dim lot1 As String = "207V3090-02-000"
                             'Dim _sPart As String = "2165311D08"
-                            dt1 = RecipeService_WS_XF.QUERY_NiAu((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString) 'lot1
+                            dt1 = RecipeService_WS_XF.QUERY_NiAu((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString) 'lot1
 
                             If dt1.Rows.Count > 0 Then
                                 Dim _currProcName As String = dt1.Rows(0)(0).ToString
-                                dt2 = RecipeService_WS_XF.Query_CLSFLOW(M1tmpRow(i).Item("PartNo").ToString, _currProcName) '_sPart
+                                dt2 = RecipeService_WS_XF.Query_CLSFLOW(tmpRow(i).Item("PartNo").ToString, _currProcName) '_sPart
 
                                 If dt2.Rows.Count > 0 Then
                                     Dim _recipeName As String = dt2.Rows(0)(0).ToString
@@ -1020,30 +1020,30 @@ Public Class Form1
 
                         If defaultCheckIn = 1 Then
                             ''AutoCheckin
-                            For i = 0 To M1tmpRow.Count - 1
+                            For i = 0 To tmpRow.Count - 1
                                 rtn_checkInOK = Nothing
                                 Try
-                                    rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("LotNo"),
+                                    rtn_checkInOK = myUtmcWebService.webserviceCheckIn(tmpRow(i).Item("Operator"), tmpRow(i).Item("LotNo"),
                                                                     M1machimeName, M1ProcName) 'M1tmpRow(i).Item("CheckinMachineNo")
                                     If rtn_checkInOK = "OK" Then
-                                        If M1tmpRow(i).Item("Checkin").ToString = "" Then
-                                            M1tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
+                                        If tmpRow(i).Item("Checkin").ToString = "" Then
+                                            tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
                                         End If
 
-                                        myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
+                                        myTextLogger.Info(tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
                                         lab_M1_CheckInResult.Text = "AutoCheckIn OK, 機台當前生產配方選擇正確"
                                         myTextLogger.Info("AutoCheckIn OK, 機台當前生產配方選擇正確")
                                         myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
                                         'MessageBox.Show("AutoCheckIn OK, 機台當前生產配方選擇正確", "Webservice", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
-                                        lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
+                                        lab_M1_CheckInResult.Text = tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                         myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
                                         MsgBox("愉進Webservice:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     End If
                                 Catch ex As Exception
-                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
+                                    lab_M1_CheckInResult.Text = tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException."
                                     myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                     myTextLogger.Info(ex.ToString)
                                     Exit Sub
@@ -1133,22 +1133,22 @@ Public Class Form1
                 ARMS_MachinePrivilege = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M1_UID.Text, txt_M1_machineNo.Text) 'txt_M1_UID.Text
                 If ARMS_MachinePrivilege.Tables(0).Rows(0).Item(0).ToString = "OK" Then
                     ''AutoCheckout
-                    For i = 0 To M1tmpRow.Count - 1
+                    For i = 0 To tmpRow.Count - 1
                         rtn_checkOutOK = Nothing
                         Try
-                            rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
-                                                                      M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
+                            rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(tmpRow(i).Item("Operator"), tmpRow(i).Item("PartNo"), tmpRow(i).Item("LotNo"),
+                                                                      tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
                             If rtn_checkOutOK = "OK" Then
-                                If M1tmpRow(i).Item("Checkout").ToString = "" Then
-                                    M1tmpRow(i).Item("Checkout") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkout Time.
-                                    M1tmpRow(i).Delete()
+                                If tmpRow(i).Item("Checkout").ToString = "" Then
+                                    tmpRow(i).Item("Checkout") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkout Time.
+                                    tmpRow(i).Delete()
                                 End If
                             Else
-                                lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkOutOK
+                                lab_M1_CheckInResult.Text = tmpRow(i).Item("LotNo") & " " & rtn_checkOutOK
                                 Exit Sub
                             End If
                         Catch ex As Exception
-                            lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkOutOK
+                            lab_M1_CheckInResult.Text = tmpRow(i).Item("LotNo") & " " & rtn_checkOutOK
                             Exit Sub
                         End Try
                     Next
@@ -2491,7 +2491,7 @@ Public Class Form1
         ReplaceDateAndTimeToDataCsvTable(dtDataCsv)
         CheckDataCsvExistsToIncreaseIndex(dtDataCsv, myFileOutput_M1)
         'myFileOutput_M1.AppendToCsvFileTranspose(dtDataCsv)
-        SingleOrMultiOutputCsv(myFileOutput_M1, dtDataCsv, M1tmpRow, ProducingSW)
+        SingleOrMultiOutputCsv(myFileOutput_M1, dtDataCsv, tmpRow, ProducingSW)
 
     End Sub
 
@@ -2713,8 +2713,8 @@ Public Class Form1
             If M1IsEXE Then
                 M1IsEXE = False
                 ''ProcessStart 要多批
-                For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.StartProcess(M1tmpRow(i).Item("LotNo"), txt_M1_UID.Text, M1tmpRow(i).Item("CheckinMachineNo"),
+                For i = 0 To tmpRow.Count - 1
+                    RecipeService_WS_Baking.StartProcess(tmpRow(i).Item("LotNo"), txt_M1_UID.Text, tmpRow(i).Item("CheckinMachineNo"),
                             M1machimeName + "_" + M1ReportCH, M1recipeName, M1RecipeEQstate(i), Now)
                 Next
 
@@ -2732,9 +2732,9 @@ Public Class Form1
                 ResetTmpProduceFromXML(M1tmpProducingTable, M1dtTmpProduceData)
 
                 If M1tmpProducingTable.Rows.Count > 0 Then
-                    ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
+                    ReDim tmpRow(M1tmpProducingTable.Rows.Count - 1)
                     For i = 0 To M1tmpProducingTable.Rows.Count - 1
-                        M1tmpRow(i) = M1tmpProducingTable.Rows(i)
+                        tmpRow(i) = M1tmpProducingTable.Rows(i)
                     Next
                 End If
             End If
@@ -2801,10 +2801,10 @@ Public Class Form1
             Dim EndProcessLot As String
 
             Try
-                If M1tmpRow.Count > 0 Then
-                    For i = 0 To M1tmpRow.Count - 1
+                If tmpRow.Count > 0 Then
+                    For i = 0 To tmpRow.Count - 1
                         EndProcessLot = Nothing
-                        EndProcessLot = RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+                        EndProcessLot = RecipeService_WS_Baking.EndProcessLot(tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, tmpRow(i).Item("LotNo"), Now)
                         myTextLogger.Info(EndProcessLot & " EndProcessLot 生產結束")
 
                         'ConnectToDetailDB() '
@@ -2814,7 +2814,7 @@ Public Class Form1
                         '    myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " Not Update EndTime")
                         'End If
 
-                        If isVisualLot(M1tmpRow(i).Item("LotNo")) Then
+                        If isVisualLot(tmpRow(i).Item("LotNo")) Then
                             lab_M1_CheckInResult.Text = "Visual Lot Finish."
                             M1tmpProducingTable.Rows(i).Delete()
                             M1tmpProducingTable.AcceptChanges()
@@ -2863,18 +2863,18 @@ Public Class Form1
     Private Sub CheckBakeRunningStatus(ByVal MachineStatus As Short)
         If MachineStatus = 1 Then '機台逾時啟動
             'RecipeService_WS_Baking.EndProcess(txt_M1_machineNo.Text, M1ReportCH)
-            If M1tmpRow.Count > 0 Then
-                For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+            If tmpRow.Count > 0 Then
+                For i = 0 To tmpRow.Count - 1
+                    RecipeService_WS_Baking.EndProcessLot(tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, tmpRow(i).Item("LotNo"), Now)
                 Next
             End If
             myTextLogger.Info(txt_M1_machineNo.Text & M1ReportCH & " EndProcess 機台逾時啟動")
             myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2        
         ElseIf (MachineStatus = 2 AndAlso M1_M208 = 0) Then '生產結束前異常中斷
             'RecipeService_WS_Baking.EndProcess(txt_M1_machineNo.Text, M1ReportCH)
-            If M1tmpRow.Count > 0 Then
-                For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+            If tmpRow.Count > 0 Then
+                For i = 0 To tmpRow.Count - 1
+                    RecipeService_WS_Baking.EndProcessLot(tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, tmpRow(i).Item("LotNo"), Now)
                 Next
             End If
             myTextLogger.Info(txt_M1_machineNo.Text & M1ReportCH & " EndProcess 生產結束前異常中斷" & txt_M1_批號.Text)
@@ -6490,6 +6490,18 @@ Public Class Form1
                 Exit Sub
             End If
 
+            Dim iReuse As Integer = UseSameRecipeName(M1tmpProducingTable, txt_M1_料號.Text)
+            If iReuse = 1 Then
+                MsgBox("使用配方不同," & vbCrLf & "Recipe Different.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = 2 Then
+                MsgBox("查無配方名稱," & vbCrLf & "Recipe Name Empty.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = -1 Then
+                MsgBox("檢查異常出錯," & vbCrLf & "UseSameRecipeNameException.", 16, "警告")
+                Exit Sub
+            End If
+
             If isVisualLot(txt_M1_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M1tmpProducingTable, txt_M1_批號.Text)) Then
                     InsertNewDataToTmpTable(M1tmpProducingTable, txt_M1_machineNo.Text, currProc, txt_M1_料號.Text, txt_M1_批號.Text.ToUpper,
@@ -6575,6 +6587,18 @@ Public Class Form1
             If txt_M2_料號.Text = "dummy" Then
                 'M2dummyCounter += 1
                 MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Exit Sub
+            End If
+
+            Dim iReuse As Integer = UseSameRecipeName(M2tmpProducingTable, txt_M2_料號.Text)
+            If iReuse = 1 Then
+                MsgBox("使用配方不同," & vbCrLf & "Recipe Different.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = 2 Then
+                MsgBox("查無配方名稱," & vbCrLf & "Recipe Name Empty.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = -1 Then
+                MsgBox("檢查異常出錯," & vbCrLf & "UseSameRecipeNameException.", 16, "警告")
                 Exit Sub
             End If
 
@@ -6666,6 +6690,18 @@ Public Class Form1
                 Exit Sub
             End If
 
+            Dim iReuse As Integer = UseSameRecipeName(M3tmpProducingTable, txt_M3_料號.Text)
+            If iReuse = 1 Then
+                MsgBox("使用配方不同," & vbCrLf & "Recipe Different.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = 2 Then
+                MsgBox("查無配方名稱," & vbCrLf & "Recipe Name Empty.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = -1 Then
+                MsgBox("檢查異常出錯," & vbCrLf & "UseSameRecipeNameException.", 16, "警告")
+                Exit Sub
+            End If
+
             If isVisualLot(txt_M3_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M3tmpProducingTable, txt_M3_批號.Text)) Then
                     InsertNewDataToTmpTable(M3tmpProducingTable, txt_M3_machineNo.Text, currProc, txt_M3_料號.Text, txt_M3_批號.Text.ToUpper,
@@ -6751,6 +6787,18 @@ Public Class Form1
             If txt_M4_料號.Text = "dummy" Then
                 'M4dummyCounter += 1
                 MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Exit Sub
+            End If
+
+            Dim iReuse As Integer = UseSameRecipeName(M4tmpProducingTable, txt_M4_料號.Text)
+            If iReuse = 1 Then
+                MsgBox("使用配方不同," & vbCrLf & "Recipe Different.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = 2 Then
+                MsgBox("查無配方名稱," & vbCrLf & "Recipe Name Empty.", 16, "警告")
+                Exit Sub
+            ElseIf iReuse = -1 Then
+                MsgBox("檢查異常出錯," & vbCrLf & "UseSameRecipeNameException.", 16, "警告")
                 Exit Sub
             End If
 
@@ -7886,7 +7934,7 @@ Public Class Form1
                 If UpdateEndTimeToDetailsAccess(tmpRow(i).Item("LotNo"), tmpRow(i).Item("currProc"), LocalMachineNo, Channel) Then 'tmpRow(i).Item("CheckinMachineNo")
                     myTextLogger.Info(M1ReportCH & " UpdateEndTimeToDetailsAccess")
                 Else
-                    myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " Not Update EndTime")
+                    myTextLogger.Info(Me.tmpRow(i).Item("LotNo") & " Not Update EndTime")
                 End If
             Next
         Catch ex As Exception
@@ -8937,6 +8985,55 @@ Public Class Form1
             myTextLogger.Info("Function:ReadLoaclRecipe Have Exception")
             Return 0
         End Try
+    End Function
+
+    ''' <summary>
+    ''' 0=ok 1=RpNameDifferent 2=RpNameEmpty -1=Exception
+    ''' </summary>
+    ''' <param name="dt"></param>
+    ''' <param name="newPartNo"></param>
+    ''' <returns></returns>
+    Private Function UseSameRecipeName(ByVal dt As DataTable, ByVal newPartNo As String) As Integer
+        Try
+            Dim HFDS_RecipeName As String = ""
+            Dim tmpRpName As String = ""
+
+            If dt.Rows.Count > 0 Then
+                Dim checkRow As DataRow()
+                ReDim checkRow(dt.Rows.Count - 1)
+                For i = 0 To dt.Rows.Count - 1
+                    checkRow(i) = dt.Rows(i)
+                Next
+
+                '客戶維護的CSV配方表中的名稱
+                tmpRpName = QueryPartIDFromTmpTable(dtHFDS, newPartNo)
+                If tmpRpName = "" Then
+                    myTextLogger.Info(newPartNo + " Recipe Name Empty")
+                    Return 2
+                End If
+
+                For i = 0 To checkRow.Count - 1
+                    HFDS_RecipeName = QueryPartIDFromTmpTable(dtHFDS, checkRow(i).Item("PartNo").ToString) '"5143F80T01"
+
+                    If HFDS_RecipeName <> tmpRpName Then
+                        myTextLogger.Info(tmpRpName + " Function:Recipe Different")
+                        Return 1
+                    End If
+                Next
+            Else
+                tmpRpName = QueryPartIDFromTmpTable(dtHFDS, newPartNo)
+                If tmpRpName = "" Then
+                    myTextLogger.Info(newPartNo + " Recipe Name Empty")
+                    Return 2
+                End If
+            End If
+
+            Return 0
+        Catch ex As Exception
+            myTextLogger.Info(newPartNo + " UseSameRecipeNameException")
+            Return -1
+        End Try
+
     End Function
 
 End Class
