@@ -71,6 +71,8 @@ Public Class Form1
     Dim tmpEqpRpListResult As Short()
     Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort As Integer
+    Dim TemperatureMagnify, TimeMagnify As Double
+    Dim RpNumber, RpSelected As String
 
     '==========================================================
 #Region "M1 Define"
@@ -2764,7 +2766,7 @@ Public Class Form1
     Private Sub UpdateM1tmpAndSection()
 
         Dim M1nowSection As Short
-        M1nowTmp = M1resultValueStatus2(6)
+        M1nowTmp = (M1resultValueStatus2(6) * TemperatureMagnify)
         M1nowSection = M1resultValueStatus2(7)
         M1nowStatus = M1resultValueStatus2(0)
         M1ProcessStstus = M1resultValueStatus2(9)
@@ -3095,7 +3097,7 @@ Public Class Form1
     Private Sub M2nowTmpNowSection()
 
         myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameStatus2, M2resultValueStatus2)
-        M2nowTmp = M2resultValueStatus2(6)
+        M2nowTmp = (M2resultValueStatus2(6) * TemperatureMagnify)
         M2nowSection = M2resultValueStatus2(7)
         M2nowStatus = M2resultValueStatus2(0)
         M2ProcessStstus = M2resultValueStatus2(9)
@@ -3470,7 +3472,7 @@ Public Class Form1
     Private Sub M3nowTmpNowSection()
 
         myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameStatus2, M3resultValueStatus2)
-        M3nowTmp = M3resultValueStatus2(6)
+        M3nowTmp = (M3resultValueStatus2(6) * TemperatureMagnify)
         M3nowSection = M3resultValueStatus2(7)
         M3nowStatus = M3resultValueStatus2(0)
         M3ProcessStstus = M3resultValueStatus2(9)
@@ -3843,7 +3845,7 @@ Public Class Form1
     Private Sub M4nowTmpNowSection()
 
         myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameStatus2, M4resultValueStatus2)
-        M4nowTmp = M4resultValueStatus2(6)
+        M4nowTmp = (M4resultValueStatus2(6) * TemperatureMagnify)
         M4nowSection = M4resultValueStatus2(7)
         M4nowStatus = M4resultValueStatus2(0)
         M4ProcessStstus = M4resultValueStatus2(9)
@@ -8785,6 +8787,10 @@ Public Class Form1
         ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(9))
         UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(10))
         RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(11))
+        TemperatureMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(12))
+        TimeMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(13))
+        RpNumber = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(14)
+        RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
 
 
         'If RpTableSort = 0 Then
