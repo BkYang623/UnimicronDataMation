@@ -7595,7 +7595,7 @@ Public Class Form1
                         Select dataRow
 
             If (query.Count > 0) Then
-                Dim result As String = query(0).Item("配方名稱")
+                Dim result As String = query(0).Item(5) ''配方名稱
                 Return result
             Else
                 Return ""
