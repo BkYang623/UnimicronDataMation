@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="133698b7-a1f9-438a-bd6d-1ed917fd8869" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="133698b7-a1f9-438a-bd6d-1ed917fd8869" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,8 +22,8 @@
     <MetadataSource Address="http://10.30.40.80/ws_querysql/Service1.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="a60eeca5-938a-4b67-a53a-ba6709d8bb4c" SourceId="1" SourceUrl="http://10.30.40.80/ws_querysql/Service1.asmx?disco" />
     <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="a8947db6-44f4-4d84-8dac-1e3ca283d07f" SourceId="1" SourceUrl="http://10.30.40.80/ws_querysql/Service1.asmx?wsdl" />
+    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="a60eeca5-938a-4b67-a53a-ba6709d8bb4c" SourceId="1" SourceUrl="http://10.30.40.80/ws_querysql/Service1.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
