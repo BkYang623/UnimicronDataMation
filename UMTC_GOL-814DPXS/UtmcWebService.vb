@@ -194,6 +194,7 @@ Public Class UtmcWebService
         Dim xml_WS_Baking
         Dim rtn_read As DataSet
         Dim rtn_checkOUT As DataSet = Nothing
+        Dim rtn_moveOUT As DataSet = Nothing
         Dim rtn_WIPinfo As DataSet
         Dim MachineNO As String
         Dim iLayer As Integer
@@ -224,7 +225,6 @@ Public Class UtmcWebService
             If rtn_WIPinfo.Tables(0).Rows(0).Item("status") = "CheckIn" Then '做AutoCheckOUT
                 'rtn_read = xmlS.ARMS_CheckIn_Read("42379", "13CE7003-01-00", "")
                 rtn_read = xml_WS_QuerySql.ARMS_CheckOut_Read(OP, Lot, CInt(rtn_WIPinfo.Tables(0).Rows(0).Item("qnty"))) 'OP, Lot.Remove(0, 14), 48
-
                 If Not IsNothing(rtn_read) Then
                     If rtn_read.Tables(0).Rows.Count > 0 Then
                         If rtn_read.Tables(0).Rows(0).Item(4).ToString = "OK" Then
@@ -248,11 +248,21 @@ Public Class UtmcWebService
                                 myTextLogger.Info(ex.ToString)
                             End Try
 
+                            Dim rtn_out As String = Nothing
+                            Dim rtn_in As String = Nothing
                             Try
                                 rtn_checkOUT = xml_WS_QuerySql.ARMS_CheckOut(OP, Lot.Substring(0, 14),
                                                                     qnty, "0", 0, Now, 0, 0, "Process_Note",
                                                                      "", MachineNO, gGUID.ToString(),
                                                                      iLayer, currProcess, Curr_Location)
+
+                                '先做一個測試功能 現場測試用, 流程寫完
+                                rtn_out = webserviceMoveOut(Lot, OP, "7", gGUID, iLayer, pCurrPoc, qnty, -1)
+                                'lotrouteserial : 批號途程序號 wipqnty : 批號總數量
+                                If rtn_out <> Nothing Then
+                                    rtn_in = webserviceMoveIn(Lot, OP, "7", gGUID, iLayer, rtn_out, qnty)
+                                End If
+
                             Catch ex As Exception
                                 myTextLogger.Info("QuerySql.ARMS_CheckOut")
                                 myTextLogger.Info(ex.ToString)
@@ -263,6 +273,10 @@ Public Class UtmcWebService
                             If Not IsNothing(rtn_checkOUT) Then
                                 If rtn_checkOUT.Tables(0).Rows.Count > 0 Then
                                     rtn_checkOutOK = "愉進Webservice AutoCheckOut " & rtn_checkOUT.Tables(0).Rows(0).Item(4).ToString()
+                                    If rtn_in <> Nothing Then
+                                        rtn_checkOutOK = "愉進Webservice AutoCheckOut " & rtn_checkOUT.Tables(0).Rows(0).Item(4).ToString() & " AutoMoveOut&In OK"
+                                    End If
+
                                     myTextLogger.Info("rtn_checkOutOK GET.")
                                     myTextLogger.Info(rtn_checkOUT.Tables(0).Rows(0).Item(4).ToString())
                                     TableToLogfile(rtn_checkOUT.Tables(0))
@@ -342,6 +356,44 @@ Public Class UtmcWebService
         Return rtn_checkOutOK
     End Function
 
+    Public Function webserviceMoveIn(ByVal Lot As String, ByVal OP As String, ByVal lineID As String,
+                               ByVal gGUID As Guid, ByVal iLayer As String, ByVal procCode As String,
+                               ByVal qnty As Integer) As String
+        Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient ' ByVal dtInsertEPLAlertSpecLog As DataTable
+        Dim rtn_moveIN As DataSet = Nothing
+        Dim result As String = Nothing
+
+        rtn_moveIN = xml_WS_QuerySql.ARMS_MoveIn(Lot.Substring(0, 14), OP, lineID, gGUID.ToString(), iLayer, procCode, qnty)
+        If rtn_moveIN.Tables(0).Rows.Count > 0 Then
+            If rtn_moveIN.Tables(0).Rows(0).Item(0).ToString = "OK" Then
+                'NextProcCode(下製程代碼 )
+                result = rtn_moveIN.Tables(0).Rows(0).Item(0).ToString
+            End If
+        End If
+
+        Return ""
+    End Function
+
+    Public Function webserviceMoveOut(ByVal Lot As String, ByVal OP As String, ByVal lineID As String,
+                               ByVal gGUID As Guid, ByVal iLayer As String, ByVal procCode As String,
+                               ByVal qnty As Integer, ByVal lotrouteserial As Integer) As String
+        Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient ' ByVal dtInsertEPLAlertSpecLog As DataTable
+        Dim rtn_moveOUT As DataSet = Nothing
+        Dim rtn_read As DataSet = Nothing
+        Dim result As String = Nothing
+
+        'rtn_read = xml_WS_QuerySql.ARMS_CheckIn_Read(OP, Lot, "")
+        rtn_moveOUT = xml_WS_QuerySql.ARMS_MoveOut(Lot.Substring(0, 14), OP, lineID, gGUID.ToString(), iLayer, procCode, lotrouteserial, qnty) 'lotrouteserial : 批號途程序號 wipqnty : 批號總數量
+
+        If rtn_moveOUT.Tables(0).Rows.Count > 0 Then
+            If rtn_moveOUT.Tables(0).Rows(0).Item(2).ToString = "OK" Then
+                'NextProcCode(下製程代碼 )
+                result = rtn_moveOUT.Tables(0).Rows(0).Item(0).ToString
+            End If
+        End If
+
+        Return result
+    End Function
     Public Function CheckCurrProcess(ByVal TotalString As String, ByVal TargetString As String) As Integer
         Dim result As Integer = 0
 

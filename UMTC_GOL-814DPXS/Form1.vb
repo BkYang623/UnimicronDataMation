@@ -7231,9 +7231,16 @@ Public Class Form1
 
     Private Sub btn_TestCheckin_Click(sender As Object, e As EventArgs) Handles btn_TestCheckin.Click
 
-        Dim rtn_checkInOK As String = Nothing
-        rtn_checkInOK = myUtmcWebService.webserviceCheckIn("admin", "123", "198U9027-01-030",
-                                                                    "PSPNOV001", "氮氣壓烤烤箱#1（C2A）", M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
+        Dim gGUID As Guid = System.Guid.NewGuid()
+        Dim M1_lineID As String = dtMachineSetting.Rows(0).Item("LineID")
+        Dim OP As String = "77777"
+        Dim Lot As String = "221D7006-01-00134"
+        'Dim rtn_result As String = myUtmcWebService.webserviceMoveOut(Lot, OP, "7", gGUID, iLayer, pCurrPoc, qnty, "")
+        Dim rtn_result As String = myUtmcWebService.webserviceMoveOut(Lot, OP, M1_lineID, gGUID, Lot.Substring(14), "ABF04", "48", -1)
+        Dim rt As String = myUtmcWebService.webserviceMoveIn(Lot, OP, M1_lineID, gGUID, Lot.Substring(14), "ABF01", "48")
+        'Dim rtn_checkInOK As String = Nothing
+        'rtn_checkInOK = myUtmcWebService.webserviceCheckIn("admin", "123", "198U9027-01-030",
+        '                                                            "PSPNOV001", "氮氣壓烤烤箱#1（C2A）", M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
 
         'Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient
         'Dim rtn_WIPinfo As DataSet

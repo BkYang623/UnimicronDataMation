@@ -242,6 +242,104 @@ Namespace ServiceReference4
         
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/Get_Lot_ProcessNote", ReplyAction:="*")>  _
         Function Get_Lot_ProcessNoteAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_Query_LOT_test", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_Query_LOT_test(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_Query_LOT_test", ReplyAction:="*")>  _
+        Function MSMQ_Query_LOT_testAsync(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_Query_LOT", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_Query_LOT(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_Query_LOT", ReplyAction:="*")>  _
+        Function MSMQ_Query_LOTAsync(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_LOT_INFO_test", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_LOT_INFO_test(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_LOT_INFO_test", ReplyAction:="*")>  _
+        Function MSMQ_LOT_INFO_testAsync(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_LOT_INFO", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_LOT_INFO(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_LOT_INFO", ReplyAction:="*")>  _
+        Function MSMQ_LOT_INFOAsync(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_READ", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_IN_READ(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_READ", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_IN_READAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_READ_TEST", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_IN_READ_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_READ_TEST", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_IN_READ_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_IN(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_INAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_TEST", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_IN_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_IN_TEST", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_IN_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_OUT", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_OUT(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_OUT", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_OUTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_OUT_TEST", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function MSMQ_CHECK_OUT_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/MSMQ_CHECK_OUT_TEST", ReplyAction:="*")>  _
+        Function MSMQ_CHECK_OUT_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MoveOut", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function ARMS_MoveOut(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal lotrouteserial As Integer, ByVal wipqnty As Integer) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MoveOut", ReplyAction:="*")>  _
+        Function ARMS_MoveOutAsync(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal lotrouteserial As Integer, ByVal wipqnty As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MoveIn", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function ARMS_MoveIn(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal wipqnty As Integer) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MoveIn", ReplyAction:="*")>  _
+        Function ARMS_MoveInAsync(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal wipqnty As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_ChangeLocation", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function ARMS_ChangeLocation(ByVal lotnum As String, ByVal layer As Integer, ByVal nextlocation As String, ByVal op_id As String, ByVal GUID As String) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_ChangeLocation", ReplyAction:="*")>  _
+        Function ARMS_ChangeLocationAsync(ByVal lotnum As String, ByVal layer As Integer, ByVal nextlocation As String, ByVal op_id As String, ByVal GUID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_GetProcessLocation", ReplyAction:="*"),  _
+         System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
+        Function ARMS_GetProcessLocation(ByVal lotnum As String, ByVal layer As Integer, ByVal lineid As Integer) As System.Data.DataSet
+        
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_GetProcessLocation", ReplyAction:="*")>  _
+        Function ARMS_GetProcessLocationAsync(ByVal lotnum As String, ByVal layer As Integer, ByVal lineid As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet)
     End Interface
     
     <System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")>  _
@@ -529,6 +627,118 @@ Namespace ServiceReference4
         
         Public Function Get_Lot_ProcessNoteAsync(ByVal Lot_Number As String, ByVal Layer As Integer, ByVal Get_Process As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.Get_Lot_ProcessNoteAsync
             Return MyBase.Channel.Get_Lot_ProcessNoteAsync(Lot_Number, Layer, Get_Process)
+        End Function
+        
+        Public Function MSMQ_Query_LOT_test(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_Query_LOT_test
+            Return MyBase.Channel.MSMQ_Query_LOT_test(TID, MachineNo, port_id, carrierid)
+        End Function
+        
+        Public Function MSMQ_Query_LOT_testAsync(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_Query_LOT_testAsync
+            Return MyBase.Channel.MSMQ_Query_LOT_testAsync(TID, MachineNo, port_id, carrierid)
+        End Function
+        
+        Public Function MSMQ_Query_LOT(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_Query_LOT
+            Return MyBase.Channel.MSMQ_Query_LOT(TID, MachineNo, port_id, carrierid)
+        End Function
+        
+        Public Function MSMQ_Query_LOTAsync(ByVal TID As String, ByVal MachineNo As String, ByVal port_id As String, ByVal carrierid As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_Query_LOTAsync
+            Return MyBase.Channel.MSMQ_Query_LOTAsync(TID, MachineNo, port_id, carrierid)
+        End Function
+        
+        Public Function MSMQ_LOT_INFO_test(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_LOT_INFO_test
+            Return MyBase.Channel.MSMQ_LOT_INFO_test(TID, lot_id, vlot_id, op_id, machineno, CompID)
+        End Function
+        
+        Public Function MSMQ_LOT_INFO_testAsync(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_LOT_INFO_testAsync
+            Return MyBase.Channel.MSMQ_LOT_INFO_testAsync(TID, lot_id, vlot_id, op_id, machineno, CompID)
+        End Function
+        
+        Public Function MSMQ_LOT_INFO(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_LOT_INFO
+            Return MyBase.Channel.MSMQ_LOT_INFO(TID, lot_id, vlot_id, op_id, machineno, CompID)
+        End Function
+        
+        Public Function MSMQ_LOT_INFOAsync(ByVal TID As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal op_id As String, ByVal machineno As String, ByVal CompID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_LOT_INFOAsync
+            Return MyBase.Channel.MSMQ_LOT_INFOAsync(TID, lot_id, vlot_id, op_id, machineno, CompID)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_READ(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_READ
+            Return MyBase.Channel.MSMQ_CHECK_IN_READ(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_READAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_READAsync
+            Return MyBase.Channel.MSMQ_CHECK_IN_READAsync(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_READ_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_READ_TEST
+            Return MyBase.Channel.MSMQ_CHECK_IN_READ_TEST(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_READ_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_READ_TESTAsync
+            Return MyBase.Channel.MSMQ_CHECK_IN_READ_TESTAsync(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN
+            Return MyBase.Channel.MSMQ_CHECK_IN(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_INAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_INAsync
+            Return MyBase.Channel.MSMQ_CHECK_INAsync(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_TEST
+            Return MyBase.Channel.MSMQ_CHECK_IN_TEST(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_IN_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal location_id As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_IN_TESTAsync
+            Return MyBase.Channel.MSMQ_CHECK_IN_TESTAsync(TID, machineno, port_id, carrier_id, lot_id, vlot_id, layer, qnty, op_id, proccode, location_id)
+        End Function
+        
+        Public Function MSMQ_CHECK_OUT(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_OUT
+            Return MyBase.Channel.MSMQ_CHECK_OUT(TID, machineno, port_id, carrier_id, comps, lot_id, vlot_id, layer, qnty, op_id, proccode, IsSlotChg)
+        End Function
+        
+        Public Function MSMQ_CHECK_OUTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_OUTAsync
+            Return MyBase.Channel.MSMQ_CHECK_OUTAsync(TID, machineno, port_id, carrier_id, comps, lot_id, vlot_id, layer, qnty, op_id, proccode, IsSlotChg)
+        End Function
+        
+        Public Function MSMQ_CHECK_OUT_TEST(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Data.DataSet Implements ServiceReference4.Service1Soap.MSMQ_CHECK_OUT_TEST
+            Return MyBase.Channel.MSMQ_CHECK_OUT_TEST(TID, machineno, port_id, carrier_id, comps, lot_id, vlot_id, layer, qnty, op_id, proccode, IsSlotChg)
+        End Function
+        
+        Public Function MSMQ_CHECK_OUT_TESTAsync(ByVal TID As String, ByVal machineno As String, ByVal port_id As String, ByVal carrier_id As String, ByVal comps As String, ByVal lot_id As String, ByVal vlot_id As String, ByVal layer As Integer, ByVal qnty As Integer, ByVal op_id As String, ByVal proccode As String, ByVal IsSlotChg As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.MSMQ_CHECK_OUT_TESTAsync
+            Return MyBase.Channel.MSMQ_CHECK_OUT_TESTAsync(TID, machineno, port_id, carrier_id, comps, lot_id, vlot_id, layer, qnty, op_id, proccode, IsSlotChg)
+        End Function
+        
+        Public Function ARMS_MoveOut(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal lotrouteserial As Integer, ByVal wipqnty As Integer) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_MoveOut
+            Return MyBase.Channel.ARMS_MoveOut(lotnum, op_id, lineid, GUID, layer, proccode, lotrouteserial, wipqnty)
+        End Function
+        
+        Public Function ARMS_MoveOutAsync(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal lotrouteserial As Integer, ByVal wipqnty As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.ARMS_MoveOutAsync
+            Return MyBase.Channel.ARMS_MoveOutAsync(lotnum, op_id, lineid, GUID, layer, proccode, lotrouteserial, wipqnty)
+        End Function
+        
+        Public Function ARMS_MoveIn(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal wipqnty As Integer) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_MoveIn
+            Return MyBase.Channel.ARMS_MoveIn(lotnum, op_id, lineid, GUID, layer, proccode, wipqnty)
+        End Function
+        
+        Public Function ARMS_MoveInAsync(ByVal lotnum As String, ByVal op_id As String, ByVal lineid As Integer, ByVal GUID As String, ByVal layer As Integer, ByVal proccode As String, ByVal wipqnty As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.ARMS_MoveInAsync
+            Return MyBase.Channel.ARMS_MoveInAsync(lotnum, op_id, lineid, GUID, layer, proccode, wipqnty)
+        End Function
+        
+        Public Function ARMS_ChangeLocation(ByVal lotnum As String, ByVal layer As Integer, ByVal nextlocation As String, ByVal op_id As String, ByVal GUID As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_ChangeLocation
+            Return MyBase.Channel.ARMS_ChangeLocation(lotnum, layer, nextlocation, op_id, GUID)
+        End Function
+        
+        Public Function ARMS_ChangeLocationAsync(ByVal lotnum As String, ByVal layer As Integer, ByVal nextlocation As String, ByVal op_id As String, ByVal GUID As String) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.ARMS_ChangeLocationAsync
+            Return MyBase.Channel.ARMS_ChangeLocationAsync(lotnum, layer, nextlocation, op_id, GUID)
+        End Function
+        
+        Public Function ARMS_GetProcessLocation(ByVal lotnum As String, ByVal layer As Integer, ByVal lineid As Integer) As System.Data.DataSet Implements ServiceReference4.Service1Soap.ARMS_GetProcessLocation
+            Return MyBase.Channel.ARMS_GetProcessLocation(lotnum, layer, lineid)
+        End Function
+        
+        Public Function ARMS_GetProcessLocationAsync(ByVal lotnum As String, ByVal layer As Integer, ByVal lineid As Integer) As System.Threading.Tasks.Task(Of System.Data.DataSet) Implements ServiceReference4.Service1Soap.ARMS_GetProcessLocationAsync
+            Return MyBase.Channel.ARMS_GetProcessLocationAsync(lotnum, layer, lineid)
         End Function
     End Class
 End Namespace

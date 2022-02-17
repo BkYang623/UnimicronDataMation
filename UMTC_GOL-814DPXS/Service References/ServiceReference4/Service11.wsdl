@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -696,6 +696,397 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="MSMQ_Query_LOT_test">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrierid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_Query_LOT_testResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_Query_LOT_testResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_Query_LOT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrierid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_Query_LOTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_Query_LOTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_LOT_INFO_test">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CompID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_LOT_INFO_testResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_LOT_INFO_testResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_LOT_INFO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CompID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_LOT_INFOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_LOT_INFOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_READ">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="location_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_READResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_IN_READResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_READ_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="location_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_READ_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_IN_READ_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="location_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_INResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_INResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="location_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_IN_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_IN_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_OUT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comps" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IsSlotChg" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_OUTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_OUTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_OUT_TEST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="machineno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="port_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="carrier_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comps" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lot_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vlot_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="qnty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IsSlotChg" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MSMQ_CHECK_OUT_TESTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSMQ_CHECK_OUT_TESTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MoveOut">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotnum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="lineid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="lotrouteserial" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="wipqnty" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MoveOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_MoveOutResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MoveIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotnum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="lineid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="proccode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="wipqnty" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MoveInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_MoveInResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_ChangeLocation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotnum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nextlocation" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="op_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GUID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_ChangeLocationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_ChangeLocationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_GetProcessLocation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotnum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="layer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="lineid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_GetProcessLocationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_GetProcessLocationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
     </s:schema>
   </wsdl:types>
   <wsdl:message name="HelloWorldSoapIn">
@@ -890,6 +1281,90 @@
   <wsdl:message name="Get_Lot_ProcessNoteSoapOut">
     <wsdl:part name="parameters" element="tns:Get_Lot_ProcessNoteResponse" />
   </wsdl:message>
+  <wsdl:message name="MSMQ_Query_LOT_testSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_Query_LOT_test" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_Query_LOT_testSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_Query_LOT_testResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_Query_LOTSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_Query_LOT" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_Query_LOTSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_Query_LOTResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_LOT_INFO_testSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_LOT_INFO_test" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_LOT_INFO_testSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_LOT_INFO_testResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_LOT_INFOSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_LOT_INFO" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_LOT_INFOSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_LOT_INFOResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_READSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_READ" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_READSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_READResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_READ_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_READ_TEST" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_READ_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_READ_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_INSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_INSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_INResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_TEST" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_IN_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_IN_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_OUTSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_OUT" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_OUTSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_OUTResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_OUT_TESTSoapIn">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_OUT_TEST" />
+  </wsdl:message>
+  <wsdl:message name="MSMQ_CHECK_OUT_TESTSoapOut">
+    <wsdl:part name="parameters" element="tns:MSMQ_CHECK_OUT_TESTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MoveOutSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_MoveOut" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MoveOutSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_MoveOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MoveInSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_MoveIn" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MoveInSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_MoveInResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_ChangeLocationSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_ChangeLocation" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_ChangeLocationSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_ChangeLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_GetProcessLocationSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_GetProcessLocation" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_GetProcessLocationSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_GetProcessLocationResponse" />
+  </wsdl:message>
   <wsdl:portType name="Service1Soap">
     <wsdl:operation name="HelloWorld">
       <wsdl:input message="tns:HelloWorldSoapIn" />
@@ -1048,6 +1523,76 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Lot ProcessNote</wsdl:documentation>
       <wsdl:input message="tns:Get_Lot_ProcessNoteSoapIn" />
       <wsdl:output message="tns:Get_Lot_ProcessNoteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT_test">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Carrier)-測試</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_Query_LOT_testSoapIn" />
+      <wsdl:output message="tns:MSMQ_Query_LOT_testSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Carrier)</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_Query_LOTSoapIn" />
+      <wsdl:output message="tns:MSMQ_Query_LOTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO_test">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)-測試</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_LOT_INFO_testSoapIn" />
+      <wsdl:output message="tns:MSMQ_LOT_INFO_testSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_LOT_INFOSoapIn" />
+      <wsdl:output message="tns:MSMQ_LOT_INFOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_IN_READSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_IN_READSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)-測試</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_IN_READ_TESTSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_IN_READ_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_INSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_INSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)-測試</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_IN_TESTSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_IN_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_OUTSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_OUTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT_TEST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">載具資訊查詢(by Component)-測試</wsdl:documentation>
+      <wsdl:input message="tns:MSMQ_CHECK_OUT_TESTSoapIn" />
+      <wsdl:output message="tns:MSMQ_CHECK_OUT_TESTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveOut">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for MoveOut,自動過帳MOVE OUT</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_MoveOutSoapIn" />
+      <wsdl:output message="tns:ARMS_MoveOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveIn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for MoveIn,自動過帳MOVE IN，若現在位置與要過帳位置不同須轉換LOCATION(呼叫ARMS_ChangeLocation)，位置錯誤會無法Check In</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_MoveInSoapIn" />
+      <wsdl:output message="tns:ARMS_MoveInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ChangeLocation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Write DATA for Change Loaction,前後製程LOCATION不同須做變更LOCATION作業</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_ChangeLocationSoapIn" />
+      <wsdl:output message="tns:ARMS_ChangeLocationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_GetProcessLocation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS GetProcessLocation,抓取當站可選LOCATION</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_GetProcessLocationSoapIn" />
+      <wsdl:output message="tns:ARMS_GetProcessLocationSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="Service1Soap" type="tns:Service1Soap">
@@ -1333,6 +1878,132 @@
     </wsdl:operation>
     <wsdl:operation name="Get_Lot_ProcessNote">
       <soap:operation soapAction="http://tempuri.org/Get_Lot_ProcessNote" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT_test">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_Query_LOT_test" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_Query_LOT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO_test">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_LOT_INFO_test" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_LOT_INFO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_READ" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ_TEST">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_READ_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_TEST">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_OUT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT_TEST">
+      <soap:operation soapAction="http://tempuri.org/MSMQ_CHECK_OUT_TEST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveOut">
+      <soap:operation soapAction="http://tempuri.org/ARMS_MoveOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveIn">
+      <soap:operation soapAction="http://tempuri.org/ARMS_MoveIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ChangeLocation">
+      <soap:operation soapAction="http://tempuri.org/ARMS_ChangeLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_GetProcessLocation">
+      <soap:operation soapAction="http://tempuri.org/ARMS_GetProcessLocation" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1631,13 +2302,139 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT_test">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_Query_LOT_test" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_Query_LOT">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_Query_LOT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO_test">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_LOT_INFO_test" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_LOT_INFO">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_LOT_INFO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_READ" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_READ_TEST">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_READ_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_IN_TEST">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_IN_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_OUT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MSMQ_CHECK_OUT_TEST">
+      <soap12:operation soapAction="http://tempuri.org/MSMQ_CHECK_OUT_TEST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveOut">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_MoveOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_MoveIn">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_MoveIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_ChangeLocation">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_ChangeLocation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_GetProcessLocation">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_GetProcessLocation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="Service1">
     <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
-      <soap:address location="http://10.30.40.80/ws_querysql/Service1.asmx" />
+      <soap:address location="http://10.13.66.33/ws_querysql/Service1.asmx" />
     </wsdl:port>
     <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
-      <soap12:address location="http://10.30.40.80/ws_querysql/Service1.asmx" />
+      <soap12:address location="http://10.13.66.33/ws_querysql/Service1.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
