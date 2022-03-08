@@ -8910,8 +8910,8 @@ Public Class Form1
                 If resultRpIndex <> -1 Then
                     '<!--PC -> PLC D4563 配方組別1~20-->
                     '<!--PC -> PLC D4564 配方選定:OK-> 1, PLC負責歸零 -->
-                    plc.SetDevice("D4563", resultRpIndex) '設定配方組別
-                    plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                    plc.SetDevice(RpNumber, resultRpIndex) '設定配方組別
+                    plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("Function:ReadLoaclRecipe OK")
                     Return 2
@@ -8921,14 +8921,14 @@ Public Class Form1
                 End If
             Else
                 '為了執行原流程, 需要將設定在第一組配方
-                plc.SetDevice("D4563", 1) '設定配方組別
-                plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                plc.SetDevice(RpNumber, 1) '設定配方組別
+                plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
                 myTextLogger.Info("Function:ReadLoaclRecipe Have HFDS_RecipeName Nothing")
                 Return 0
             End If
         Catch ex As Exception
-            plc.SetDevice("D4563", 1) '設定配方組別
-            plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+            plc.SetDevice(RpNumber, 1) '設定配方組別
+            plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
             myTextLogger.Info("Function:ReadLoaclRecipe Have Exception")
             Return 0
         End Try
@@ -8969,8 +8969,8 @@ Public Class Form1
                 If resultRpIndex <> -1 Then
                     '<!--PC -> PLC D4563 配方組別1~20-->
                     '<!--PC -> PLC D4564 配方選定:OK-> 1, PLC負責歸零 -->
-                    plc.SetDevice("D4563", resultRpIndex) '設定配方組別
-                    plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                    plc.SetDevice(RpNumber, resultRpIndex) '設定配方組別
+                    plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("Function:ReadLoaclRecipe OK")
                     Return 2
@@ -8980,14 +8980,14 @@ Public Class Form1
                 End If
             Else
                 '為了執行原流程, 需要將設定在第一組配方
-                plc.SetDevice("D4563", 1) '設定配方組別
-                plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+                plc.SetDevice(RpNumber, 1) '設定配方組別
+                plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
                 myTextLogger.Info("Function:ReadLoaclRecipe Have HFDS_RecipeName Nothing")
                 Return 0
             End If
         Catch ex As Exception
-            plc.SetDevice("D4563", 1) '設定配方組別
-            plc.SetDevice("D4564", 1) '配方組別設定完成0→1
+            plc.SetDevice(RpNumber, 1) '設定配方組別
+            plc.SetDevice(RpSelected, 1) '配方組別設定完成0→1
             myTextLogger.Info("Function:ReadLoaclRecipe Have Exception")
             Return 0
         End Try
