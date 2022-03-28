@@ -4844,12 +4844,12 @@ Public Class Form1
                 'IT給
                 For i = 0 To M1useSection - 1
                     'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M1useSection - 1
-                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 'IT給
@@ -4883,7 +4883,7 @@ Public Class Form1
 
                 For i = 0 To M1useSection - 1
                     'M1heatingAlarmTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 For i = 0 To M1useSection - 1
@@ -5148,12 +5148,12 @@ Public Class Form1
                 'IT給
                 For i = 0 To M2useSection - 1
                     'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M2useSection - 1
-                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 'IT給
@@ -5187,7 +5187,7 @@ Public Class Form1
 
                 For i = 0 To M2useSection - 1
                     'M2heatingAlarmTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 For i = 0 To M2useSection - 1
@@ -5474,12 +5474,12 @@ Public Class Form1
                 'IT給
                 For i = 0 To M3useSection - 1
                     'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M3useSection - 1
-                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 'IT給
@@ -5508,12 +5508,12 @@ Public Class Form1
 
                 For i = 0 To M3useSection - 1
                     'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 For i = 0 To M3useSection - 1
                     'M3heatingAlarmTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 For i = 0 To M3useSection - 1
@@ -5783,12 +5783,12 @@ Public Class Form1
                 'IT給
                 For i = 0 To M4useSection - 1
                     'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M4useSection - 1
-                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 'IT給
@@ -5816,12 +5816,12 @@ Public Class Form1
 
                 For i = 0 To M4useSection - 1
                     'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 For i = 0 To M4useSection - 1
                     'M4heatingAlarmTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段昇溫警報時間")) * 10).ToString
                 Next
 
                 For i = 0 To M4useSection - 1
@@ -6040,7 +6040,7 @@ Public Class Form1
                 result = result + CInt(dt.Rows(0).Item(i).ToString)
             End If
 
-            If (dt.Columns(i).ColumnName.IndexOf("升溫時間")) > 0 Then
+            If (dt.Columns(i).ColumnName.IndexOf("昇溫時間")) > 0 Then
                 If dt.Rows(0).Item(i).ToString = "0" Then
                     result = result + 5
                 End If

@@ -257,14 +257,21 @@ Public Class UtmcWebService
                                                                      iLayer, currProcess, Curr_Location)
 
                                 '先做一個測試功能 現場測試用, 流程寫完
-                                rtn_out = webserviceMoveOut(Lot, OP, "7", gGUID, iLayer, pCurrPoc, qnty, -1)
+                                Dim rtn_pCurrPoc As String = rtn_checkOUT.Tables(0).Rows(0).Item(0).ToString()
+                                myTextLogger.Info("DO ARMS_MoveOut." & " Lot:" & Lot & " iLayer:" & iLayer & " pCurrPoc:" & rtn_pCurrPoc & " qnty:" & qnty)
+                                rtn_out = webserviceMoveOut(Lot, OP, "7", gGUID, iLayer, rtn_pCurrPoc, qnty, -1)
+                                myTextLogger.Info("rtn_MoveOut = " & rtn_out)
+                                myTextLogger.Info("END ARMS_MoveOut.")
                                 'lotrouteserial : 批號途程序號 wipqnty : 批號總數量
                                 If rtn_out <> Nothing Then
+                                    myTextLogger.Info("DO ARMS_MoveIn." & " Lot:" & Lot & " iLayer:" & iLayer & " pCurrPoc:" & rtn_pCurrPoc & " qnty:" & qnty)
                                     rtn_in = webserviceMoveIn(Lot, OP, "7", gGUID, iLayer, rtn_out, qnty)
+                                    myTextLogger.Info("rtn_MoveIn = " + rtn_in)
+                                    myTextLogger.Info("END ARMS_MoveIn.")
                                 End If
 
                             Catch ex As Exception
-                                myTextLogger.Info("QuerySql.ARMS_CheckOut")
+                                myTextLogger.Info("Exception.ARMS_CheckOut")
                                 myTextLogger.Info(ex.ToString)
                             End Try
 

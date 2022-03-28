@@ -5707,6 +5707,7 @@ Partial Class Form1
         Me.btn_TestCheckin.TabIndex = 21
         Me.btn_TestCheckin.Text = "Checkin"
         Me.btn_TestCheckin.UseVisualStyleBackColor = True
+        Me.btn_TestCheckin.Visible = False
         '
         'Form1
         '
