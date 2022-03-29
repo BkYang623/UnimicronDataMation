@@ -4878,7 +4878,7 @@ Public Class Form1
 
                 For i = 0 To M1useSection - 1
                     'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 For i = 0 To M1useSection - 1
@@ -5182,7 +5182,7 @@ Public Class Form1
 
                 For i = 0 To M2useSection - 1
                     'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_昇溫時間")) * 10).ToString
                 Next
 
                 For i = 0 To M2useSection - 1
