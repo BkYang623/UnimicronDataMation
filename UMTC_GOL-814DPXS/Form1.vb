@@ -843,6 +843,7 @@ Public Class Form1
         Try
             If isConnectWithPLC(myPLC_Mitsubishi_M1) Then
                 M1writeDataCsv()
+                myPLC_Mitsubishi_M1.SetDevice("D4502", 1) '人機顯示PC連線中
             Else
                 myTextLogger.Info("M1連線異常,不產出Data資料.")
             End If
@@ -1247,6 +1248,7 @@ Public Class Form1
         Try
             If isConnectWithPLC(myPLC_Mitsubishi_M2) Then
                 M2writeDataCsv()
+                myPLC_Mitsubishi_M2.SetDevice("D4502", 1) '人機顯示PC連線中
             Else
                 myTextLogger.Info("M2連線異常,不產出Data資料.")
             End If
@@ -1628,8 +1630,9 @@ Public Class Form1
         Try
             If isConnectWithPLC(myPLC_Mitsubishi_M3) Then
                 M3writeDataCsv()
+                myPLC_Mitsubishi_M3.SetDevice("D4502", 1) '人機顯示PC連線中
             Else
-                myTextLogger.Info("M1連線異常,不產出Data資料.")
+                myTextLogger.Info("M3連線異常,不產出Data資料.")
             End If
         Catch ex As Exception
             myTextLogger.Info("TimerM3-2")
@@ -2020,8 +2023,9 @@ Public Class Form1
         Try
             If isConnectWithPLC(myPLC_Mitsubishi_M4) Then
                 M4writeDataCsv()
+                myPLC_Mitsubishi_M4.SetDevice("D4502", 1) '人機顯示PC連線中
             Else
-                myTextLogger.Info("M1連線異常,不產出Data資料.")
+                myTextLogger.Info("M4連線異常,不產出Data資料.")
             End If
         Catch ex As Exception
             myTextLogger.Info("TimerM4-2")
