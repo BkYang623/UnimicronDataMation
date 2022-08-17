@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -222,6 +222,44 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="WMSCallBack">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="reqCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reqTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RequestID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Data" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WMSCallBackResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WMSCallBackResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StockerAlarm">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="reqCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reqTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AlarmID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RequestID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MotionType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StockerAlarmResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StockerAlarmResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="APMonitor">
         <s:complexType>
           <s:sequence>
@@ -238,6 +276,41 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="APMonitorResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRecipeSpecPLG">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PartNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRecipeSpecPLGResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRecipeSpecPLGResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRecordPLGSPC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Time" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PartNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="JobNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BarcodeNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="viscosity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Model" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRecordPLGSPCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRecordPLGSPCResult" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -329,11 +402,35 @@
   <wsdl:message name="StartProcessSoapOut">
     <wsdl:part name="parameters" element="tns:StartProcessResponse" />
   </wsdl:message>
+  <wsdl:message name="WMSCallBackSoapIn">
+    <wsdl:part name="parameters" element="tns:WMSCallBack" />
+  </wsdl:message>
+  <wsdl:message name="WMSCallBackSoapOut">
+    <wsdl:part name="parameters" element="tns:WMSCallBackResponse" />
+  </wsdl:message>
+  <wsdl:message name="StockerAlarmSoapIn">
+    <wsdl:part name="parameters" element="tns:StockerAlarm" />
+  </wsdl:message>
+  <wsdl:message name="StockerAlarmSoapOut">
+    <wsdl:part name="parameters" element="tns:StockerAlarmResponse" />
+  </wsdl:message>
   <wsdl:message name="APMonitorSoapIn">
     <wsdl:part name="parameters" element="tns:APMonitor" />
   </wsdl:message>
   <wsdl:message name="APMonitorSoapOut">
     <wsdl:part name="parameters" element="tns:APMonitorResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRecipeSpecPLGSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRecipeSpecPLG" />
+  </wsdl:message>
+  <wsdl:message name="CheckRecipeSpecPLGSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRecipeSpecPLGResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRecordPLGSPCSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRecordPLGSPC" />
+  </wsdl:message>
+  <wsdl:message name="CheckRecordPLGSPCSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRecordPLGSPCResponse" />
   </wsdl:message>
   <wsdl:message name="ASK_ASS_DC_DATASoapIn">
     <wsdl:part name="parameters" element="tns:ASK_ASS_DC_DATA" />
@@ -401,10 +498,30 @@
       <wsdl:input message="tns:StartProcessSoapIn" />
       <wsdl:output message="tns:StartProcessSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="WMSCallBack">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CallBack</wsdl:documentation>
+      <wsdl:input message="tns:WMSCallBackSoapIn" />
+      <wsdl:output message="tns:WMSCallBackSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StockerAlarm">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">StockerAlarm</wsdl:documentation>
+      <wsdl:input message="tns:StockerAlarmSoapIn" />
+      <wsdl:output message="tns:StockerAlarmSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="APMonitor">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">APMonitor</wsdl:documentation>
       <wsdl:input message="tns:APMonitorSoapIn" />
       <wsdl:output message="tns:APMonitorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecipeSpecPLG">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckRecipeSpecPLG</wsdl:documentation>
+      <wsdl:input message="tns:CheckRecipeSpecPLGSoapIn" />
+      <wsdl:output message="tns:CheckRecipeSpecPLGSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecordPLGSPC">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">CheckRecordPLGSPC</wsdl:documentation>
+      <wsdl:input message="tns:CheckRecordPLGSPCSoapIn" />
+      <wsdl:output message="tns:CheckRecordPLGSPCSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="ASK_ASS_DC_DATA">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ASK_ASS_DC_DATA</wsdl:documentation>
@@ -522,8 +639,44 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="WMSCallBack">
+      <soap:operation soapAction="http://tempuri.org/WMSCallBack" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StockerAlarm">
+      <soap:operation soapAction="http://tempuri.org/StockerAlarm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="APMonitor">
       <soap:operation soapAction="http://tempuri.org/APMonitor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecipeSpecPLG">
+      <soap:operation soapAction="http://tempuri.org/CheckRecipeSpecPLG" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecordPLGSPC">
+      <soap:operation soapAction="http://tempuri.org/CheckRecordPLGSPC" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -651,8 +804,44 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="WMSCallBack">
+      <soap12:operation soapAction="http://tempuri.org/WMSCallBack" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StockerAlarm">
+      <soap12:operation soapAction="http://tempuri.org/StockerAlarm" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="APMonitor">
       <soap12:operation soapAction="http://tempuri.org/APMonitor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecipeSpecPLG">
+      <soap12:operation soapAction="http://tempuri.org/CheckRecipeSpecPLG" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecordPLGSPC">
+      <soap12:operation soapAction="http://tempuri.org/CheckRecordPLGSPC" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

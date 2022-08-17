@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d675b09a-51b4-4d87-b581-c1e398112033" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="d675b09a-51b4-4d87-b581-c1e398112033" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,8 +22,8 @@
     <MetadataSource Address="http://10.112.65.111/WS_RMS/Ws_Baking.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Ws_Baking1.disco" MetadataType="Disco" ID="ad308d8e-442e-4a60-8fa6-3aba9f436fe7" SourceId="1" SourceUrl="http://10.112.65.111/WS_RMS/Ws_Baking.asmx?disco" />
     <MetadataFile FileName="Ws_Baking1.wsdl" MetadataType="Wsdl" ID="b7f5e07d-d734-48e3-810a-f75a12682844" SourceId="1" SourceUrl="http://10.112.65.111/WS_RMS/Ws_Baking.asmx?wsdl" />
+    <MetadataFile FileName="Ws_Baking1.disco" MetadataType="Disco" ID="ad308d8e-442e-4a60-8fa6-3aba9f436fe7" SourceId="1" SourceUrl="http://10.112.65.111/WS_RMS/Ws_Baking.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

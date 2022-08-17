@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -437,6 +437,27 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="ARMS_Lotinfo_ABFPOS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_Lotinfo_ABFPOSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_Lotinfo_ABFPOSResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="ARMS_WIPinfo">
         <s:complexType>
           <s:sequence>
@@ -636,6 +657,27 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="Get_QueryQntyNGOK">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Layer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Current_Process" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="First_Article" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="Qnty" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="QntyERP" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_QueryQntyNGOKResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_QueryQntyNGOKResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="Query_NCN">
         <s:complexType>
           <s:sequence>
@@ -772,6 +814,12 @@
   <wsdl:message name="ARMS_CheckOut_RejectSoapOut">
     <wsdl:part name="parameters" element="tns:ARMS_CheckOut_RejectResponse" />
   </wsdl:message>
+  <wsdl:message name="ARMS_Lotinfo_ABFPOSSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_Lotinfo_ABFPOS" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Lotinfo_ABFPOSSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_Lotinfo_ABFPOSResponse" />
+  </wsdl:message>
   <wsdl:message name="ARMS_WIPinfoSoapIn">
     <wsdl:part name="parameters" element="tns:ARMS_WIPinfo" />
   </wsdl:message>
@@ -825,6 +873,12 @@
   </wsdl:message>
   <wsdl:message name="ARMS_MachinePrivilegeSoapOut">
     <wsdl:part name="parameters" element="tns:ARMS_MachinePrivilegeResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_QueryQntyNGOKSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_QueryQntyNGOK" />
+  </wsdl:message>
+  <wsdl:message name="Get_QueryQntyNGOKSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_QueryQntyNGOKResponse" />
   </wsdl:message>
   <wsdl:message name="Query_NCNSoapIn">
     <wsdl:part name="parameters" element="tns:Query_NCN" />
@@ -931,6 +985,11 @@
       <wsdl:input message="tns:ARMS_CheckOut_RejectSoapIn" />
       <wsdl:output message="tns:ARMS_CheckOut_RejectSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPOS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Get Lot Infomation</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_Lotinfo_ABFPOSSoapIn" />
+      <wsdl:output message="tns:ARMS_Lotinfo_ABFPOSSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Get WIP Infomation</wsdl:documentation>
       <wsdl:input message="tns:ARMS_WIPinfoSoapIn" />
@@ -975,6 +1034,11 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Check Machine Privilege</wsdl:documentation>
       <wsdl:input message="tns:ARMS_MachinePrivilegeSoapIn" />
       <wsdl:output message="tns:ARMS_MachinePrivilegeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_QueryQntyNGOK">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get_QueryQntyNGOK</wsdl:documentation>
+      <wsdl:input message="tns:Get_QueryQntyNGOKSoapIn" />
+      <wsdl:output message="tns:Get_QueryQntyNGOKSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="Query_NCN">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check NCN Data; Y=have ncn no,N= NO ncn no</wsdl:documentation>
@@ -1164,6 +1228,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPOS">
+      <soap:operation soapAction="http://tempuri.org/ARMS_Lotinfo_ABFPOS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <soap:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
       <wsdl:input>
@@ -1238,6 +1311,15 @@
     </wsdl:operation>
     <wsdl:operation name="ARMS_MachinePrivilege">
       <soap:operation soapAction="http://tempuri.org/ARMS_MachinePrivilege" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_QueryQntyNGOK">
+      <soap:operation soapAction="http://tempuri.org/Get_QueryQntyNGOK" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1437,6 +1519,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPOS">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_Lotinfo_ABFPOS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <soap12:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
       <wsdl:input>
@@ -1511,6 +1602,15 @@
     </wsdl:operation>
     <wsdl:operation name="ARMS_MachinePrivilege">
       <soap12:operation soapAction="http://tempuri.org/ARMS_MachinePrivilege" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_QueryQntyNGOK">
+      <soap12:operation soapAction="http://tempuri.org/Get_QueryQntyNGOK" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

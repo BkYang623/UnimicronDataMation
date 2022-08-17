@@ -69,7 +69,7 @@ Public Class Form1
     Dim tmpEqpRpList As New List(Of String)
     Dim tmpEqpRpListResult As Short()
     Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
-            , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort As Integer
+            , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
     Dim TemperatureMagnify, TimeMagnify As Double
     Dim RpNumber, RpSelected As String
     '==========================================================
@@ -956,6 +956,10 @@ Public Class Form1
                             rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
                             WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                             WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
+
+
+
+
 
                             '取得Recipe
                             Dim rtn_TypeName As String = Nothing
@@ -7869,7 +7873,7 @@ Public Class Form1
     End Function
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
-        Dim TestInt As Integer = 1
+        Dim TestInt As Integer = 3
 
         If TestInt = 0 Then
 #Region "TestInt = 0"
@@ -7900,7 +7904,7 @@ Public Class Form1
             End Try
 #End Region
         ElseIf TestInt = 1 Then
-
+#Region "TestInt = 1"
             'Dim tmp As Integer = 21825
             'Dim tmpstring1, tmpstring2, result As String
             'tmpstring1 = Conversion.Hex(tmp)
@@ -7927,8 +7931,9 @@ Public Class Form1
             Else
 
             End If
+#End Region
         ElseIf TestInt = 2 Then
-
+#Region "TestInt = 2"
             For i = 0 To dsMachineRp.Tables.Count - 1
                 Dim tmp As String = ""
                 Dim jr As Integer = 0
@@ -7946,6 +7951,12 @@ Public Class Form1
                     Exit For
                 End If
             Next
+#End Region
+        ElseIf TestInt = 3 Then
+
+            Dim resule As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK("lot", "layer", "cProcess", "machineNo", "MachineName", False, 99, 99)
+
+
 
         End If
     End Sub
@@ -8232,7 +8243,7 @@ Public Class Form1
                     Catch ex As Exception
                         myTextLogger.Info(ex.ToString)
                         'System.Threading.Thread.Sleep(1000)
-                        System.Threading.Thread.SpinWait(100000000)
+                        Threading.SpinWait.SpinUntil(Function() False, 1000)
                     End Try
                 Loop
 
@@ -9035,12 +9046,14 @@ Public Class Form1
         TimeMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(13))
         RpNumber = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(14)
         RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
+        N2Mode = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(16)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
                 tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
                 tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
                 tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
+                tmpEqpRpList.Add("D" & N2Mode + (i * RpSpacing))
 
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing)))
@@ -9055,6 +9068,7 @@ Public Class Form1
                 dt.Columns.Add("RpName")
                 dt.Columns.Add("ColdingTime")
                 dt.Columns.Add("UseSection")
+                dt.Columns.Add("N2Mode")
                 dt.Columns.Add("TargetTemperature")
                 dt.Columns.Add("ThermostaticTemperature")
                 dt.Columns.Add("ThermostaticTime")
@@ -9065,15 +9079,16 @@ Public Class Form1
                         dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dr("N2Mode") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 3))
-                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
-                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
+                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 6))
 
                     dt.Rows.Add(dr)
                 Next
@@ -9084,6 +9099,7 @@ Public Class Form1
                 tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
                 tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
                 tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
+                tmpEqpRpList.Add("D" & N2Mode + (i * RpSpacing))
 
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + j))
@@ -9102,6 +9118,7 @@ Public Class Form1
                 dt.Columns.Add("RpName")
                 dt.Columns.Add("ColdingTime")
                 dt.Columns.Add("UseSection")
+                dt.Columns.Add("N2Mode")
                 dt.Columns.Add("TargetTemperature")
                 dt.Columns.Add("ThermostaticTemperature")
                 dt.Columns.Add("ThermostaticTime")
@@ -9112,15 +9129,16 @@ Public Class Form1
                         dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dr("N2Mode") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
-                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection))
-                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection + RpSection))
+                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4))
+                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection))
+                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection + RpSection))
 
                     dt.Rows.Add(dr)
                 Next
@@ -9240,6 +9258,16 @@ Public Class Form1
             Return -1
         End If
 
+        ''Compare N2Mode
+        'If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString = "1" Then
+        '    If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
+        '        myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
+        '                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+        '                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
+        '        Return -1
+        '    End If
+        'End If
+
         'Compare UseSection
         If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString <> WebRpTable.Rows(0).Item("段數").ToString Then
             myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("段數").ToString + " " +
@@ -9324,6 +9352,9 @@ Public Class Form1
                     plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
                     plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
+                    myTextLogger.Info("D4564, 配方選定:OK")
+                    Threading.SpinWait.SpinUntil(Function() False, 2000)
+                    myTextLogger.Info("PC等待2sec.")
                     plc.SetDevice("M50", 1) '手動切自動20150415
                     plc.SetDevice("M1", 1) '烤箱自動啟動
                     plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag

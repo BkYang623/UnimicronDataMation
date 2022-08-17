@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -255,6 +255,20 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="getPartNumByLotNum">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lotnum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getPartNumByLotNumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getPartNumByLotNumResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
     </s:schema>
   </wsdl:types>
   <wsdl:message name="HelloWorldSoapIn">
@@ -341,6 +355,12 @@
   <wsdl:message name="ASK_ASS_DC_DATASoapOut">
     <wsdl:part name="parameters" element="tns:ASK_ASS_DC_DATAResponse" />
   </wsdl:message>
+  <wsdl:message name="getPartNumByLotNumSoapIn">
+    <wsdl:part name="parameters" element="tns:getPartNumByLotNum" />
+  </wsdl:message>
+  <wsdl:message name="getPartNumByLotNumSoapOut">
+    <wsdl:part name="parameters" element="tns:getPartNumByLotNumResponse" />
+  </wsdl:message>
   <wsdl:portType name="WS_BakingSoap">
     <wsdl:operation name="HelloWorld">
       <wsdl:input message="tns:HelloWorldSoapIn" />
@@ -410,6 +430,11 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ASK_ASS_DC_DATA</wsdl:documentation>
       <wsdl:input message="tns:ASK_ASS_DC_DATASoapIn" />
       <wsdl:output message="tns:ASK_ASS_DC_DATASoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumByLotNum">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">getPartNumByLotNum</wsdl:documentation>
+      <wsdl:input message="tns:getPartNumByLotNumSoapIn" />
+      <wsdl:output message="tns:getPartNumByLotNumSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WS_BakingSoap" type="tns:WS_BakingSoap">
@@ -540,6 +565,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="getPartNumByLotNum">
+      <soap:operation soapAction="http://tempuri.org/getPartNumByLotNum" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="WS_BakingSoap12" type="tns:WS_BakingSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
@@ -662,6 +696,15 @@
     </wsdl:operation>
     <wsdl:operation name="ASK_ASS_DC_DATA">
       <soap12:operation soapAction="http://tempuri.org/ASK_ASS_DC_DATA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumByLotNum">
+      <soap12:operation soapAction="http://tempuri.org/getPartNumByLotNum" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
