@@ -71,7 +71,7 @@ Public Class Form1
     Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
     Dim TemperatureMagnify, TimeMagnify As Double
-    Dim RpNumber, RpSelected As String
+    Dim RpNumber, RpSelected, PlcSelected As String
     '==========================================================
 #Region "M1 Define"
 
@@ -2745,6 +2745,14 @@ Public Class Form1
             If M1_M718 = 1 Then
                 myTextLogger.Info("M1 M718 ON." & "D4556=" & StartBakeAllowed)
             End If
+
+            Dim M1_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M1, PlcSelected)
+            If StartBakeAllowed = 1 Then
+                If M1_D4565 = 1 Then
+                    WaitAutoRun(myPLC_Mitsubishi_M1) '自動啟動烤箱
+                End If
+            End If
+
         Catch ex As Exception
             myTextLogger.Info(ex.ToString)
         End Try
@@ -3059,6 +3067,13 @@ Public Class Form1
 
             If M2_M718 = 1 Then
                 myTextLogger.Info("M2 M718 ON." & "D4556=" & M2_D4556)
+            End If
+
+            Dim M2_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M2, PlcSelected)
+            If M2_D4556 = 1 Then
+                If M2_D4565 = 1 Then
+                    WaitAutoRun(myPLC_Mitsubishi_M2) '自動啟動烤箱
+                End If
             End If
 
         Catch ex As Exception
@@ -3421,6 +3436,13 @@ Public Class Form1
                 myTextLogger.Info("M3 M718 ON." & "D4556=" & M3_D4556)
             End If
 
+            Dim M3_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M3, PlcSelected)
+            If M3_D4556 = 1 Then
+                If M3_D4565 = 1 Then
+                    WaitAutoRun(myPLC_Mitsubishi_M3) '自動啟動烤箱
+                End If
+            End If
+
         Catch ex As Exception
             myTextLogger.Info(ex.ToString)
         End Try
@@ -3776,6 +3798,13 @@ Public Class Form1
 
             If M4_M718 = 1 Then
                 myTextLogger.Info("M4 M718 ON." & "D4556=" & M4_D4556)
+            End If
+
+            Dim M4_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M4, PlcSelected)
+            If M4_D4556 = 1 Then
+                If M4_D4565 = 1 Then
+                    WaitAutoRun(myPLC_Mitsubishi_M4) '自動啟動烤箱
+                End If
             End If
 
         Catch ex As Exception
@@ -7873,7 +7902,7 @@ Public Class Form1
     End Function
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
-        Dim TestInt As Integer = 3
+        Dim TestInt As Integer = 1
 
         If TestInt = 0 Then
 #Region "TestInt = 0"
@@ -7914,8 +7943,8 @@ Public Class Form1
             '    result += tmpstring2
             'End If
 
-            'InitEqpRecipeTable()
-            'UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
+            InitEqpRecipeTable()
+            UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
             Dim rp As String = "btn_M2_cmd_Auth_Click 1,False,24,正常批,SMKPOS012,C2A POS烤箱A_CH2,,SB_Idle,13,410,,段數,34,,3,,1.00,3,,=,,410,,降溫時間,31,,30,,1.00,30,,=,,410,,第1段_目標溫度,10,,100,,1.00,100,,=,,410,,第1段_升溫時間,25,,5,,1.00,5,,=,,410,,第1段_恆溫時間,16,,10,,1.00,10,,=,,410,,第2段_目標溫度,33,,130,,1.00,130,,=,,410,,第2段_升溫時間,32,,5,,1.00,5,,=,,410,,第2段_恆溫時間,30,,20,,1.00,20,,=,,410,,第3段_目標溫度,40,,155,,1.00,155,,=,,410,,第3段_升溫時間,39,,5,,1.00,5,,=,,410,,第3段_恆溫時間,38,,60,,1.00,60,,=,,410,,預熱下限,37,,0,,1.00,0,,=,,410,,預熱上限,36,,0,,1.00,0,,=,"
             Dim rp_ary() As String = Nothing
@@ -9046,7 +9075,8 @@ Public Class Form1
         TimeMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(13))
         RpNumber = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(14)
         RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
-        N2Mode = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(16)
+        PlcSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(16)
+        N2Mode = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(17)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
@@ -9160,15 +9190,17 @@ Public Class Form1
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 3))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 6))
                 Next
             Next
 
@@ -9181,15 +9213,17 @@ Public Class Form1
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3 + RpSection + RpSection))
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection + RpSection))
                 Next
             Next
         End If
@@ -9239,7 +9273,7 @@ Public Class Form1
 
         'Compare RecipeName
         For i = 0 To MachineRp.Tables.Count - 1
-            myTextLogger.Info(tmpEqpRpList(i * 21) & ":" & MachineRp.Tables(i).Rows(0).Item("RpName").ToString)
+            myTextLogger.Info(tmpEqpRpList(i * 22) & ":" & MachineRp.Tables(i).Rows(0).Item("RpName").ToString) '(i * 22) 一組配方用22個點
             If MachineRp.Tables(i).Rows(0).Item("RpName").ToString = WebRpName Then
                 MatchRpTableIndex = i
                 BoolRpName = True
@@ -9353,10 +9387,10 @@ Public Class Form1
                     plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("D4564, 配方選定:OK")
-                    Threading.SpinWait.SpinUntil(Function() False, 2000)
-                    myTextLogger.Info("PC等待2sec.")
-                    plc.SetDevice("M50", 1) '手動切自動20150415
-                    plc.SetDevice("M1", 1) '烤箱自動啟動
+                    'Threading.SpinWait.SpinUntil(Function() False, 2000)
+                    'myTextLogger.Info("PC等待2sec.")
+                    'plc.SetDevice("M50", 1) '手動切自動20150415
+                    'plc.SetDevice("M1", 1) '烤箱自動啟動
                     plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                     'myTextLogger.Info("PLC" + plc.StationNumber.ToString() + " START M7500 OFF.")
                     'myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
@@ -9370,6 +9404,16 @@ Public Class Form1
         End Try
 
         Return result
+    End Function
+
+    Private Function WaitAutoRun(ByVal plc As PLC_MITSUBISHI) As Boolean
+
+        myTextLogger.Info("D4565, 配方選定:OK")
+        plc.SetDevice("M50", 1) '手動切自動20150415
+        plc.SetDevice("M1", 1) '烤箱自動啟動
+        plc.SetDevice(PlcSelected, 0) 'RST D4565
+
+        Return True
     End Function
 
 End Class
