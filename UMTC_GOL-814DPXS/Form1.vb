@@ -68,10 +68,13 @@ Public Class Form1
     Dim dsMachineRp As DataSet = New DataSet("MachineRp")
     Dim tmpEqpRpList As New List(Of String)
     Dim tmpEqpRpListResult As Short()
+    Dim D700RpList As New List(Of String)
+    Dim D700RpListResult As Short()
     Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
     Dim TemperatureMagnify, TimeMagnify As Double
     Dim RpNumber, RpSelected, PlcSelected As String
+    Dim TmpRpIndex As Short
     '==========================================================
 #Region "M1 Define"
 
@@ -897,6 +900,14 @@ Public Class Form1
                 If M1tmpRow.Count > 0 Then
                     Dim tmpRecipeAry() As String = Nothing
 
+                    Dim Check72 As Integer
+                    Check72 = CheckMax72(M1tmpRow)
+                    If Check72 <> 0 Then
+                        MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Panel_M1_Auth.Visible = False
+                        Exit Sub
+                    End If
+
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
                         MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -1008,9 +1019,29 @@ Public Class Form1
                             End If
                         Next
 
+                        ''2022/09/05
+                        Dim iGet As Integer
+                        TmpRpIndex = CompareRpBeforeCheckin(M1recipeName, M1dtRecipe, myPLC_Mitsubishi_M1)
+                        If TmpRpIndex = -1 Then
+                            MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                            Exit Sub
+                        Else
+                            'iGet = Get_QueryQntyNGOK(M1tmpRow, M1machimeName)
+                            'If iGet = -1 Then '1 checkin, 2 not checkin
+                            '    Exit Sub
+                            'End If
+                        End If
+
                         If defaultCheckIn = 1 Then
+                            myTextLogger.Info("AutoCheckin")
                             ''AutoCheckin
                             For i = 0 To M1tmpRow.Count - 1
+                                iGet = Get_QueryQntyNGOK(M1tmpRow(i), M1machimeName)
+                                If iGet <> 1 Then '1 checkin, 2 not checkin
+                                    myTextLogger.Info("AutoCheckin Continue For. " + M1tmpRow(i).Item("LotNo"))
+                                    Continue For
+                                End If
+
                                 rtn_checkInOK = Nothing
                                 Try
                                     rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
@@ -1286,6 +1317,14 @@ Public Class Form1
             If M2tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
+                Dim Check72 As Integer
+                Check72 = CheckMax72(M2tmpRow)
+                If Check72 <> 0 Then
+                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    Panel_M2_Auth.Visible = False
+                    Exit Sub
+                End If
+
                 ''檢查混批
                 If isCrossLot(M2tmpProducingTable) Then
                     MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -1391,9 +1430,29 @@ Public Class Form1
                         End If
                     Next
 
+                    ''2022/09/05
+                    Dim iGet As Integer
+                    TmpRpIndex = CompareRpBeforeCheckin(M2recipeName, M2dtRecipe, myPLC_Mitsubishi_M2)
+                    If TmpRpIndex = -1 Then
+                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Exit Sub
+                    Else
+                        'iGet = Get_QueryQntyNGOK(M2tmpRow, M2machimeName)
+                        'If iGet = -1 Then '1 checkin, 2 not checkin
+                        '    Exit Sub
+                        'End If
+                    End If
+
                     If defaultCheckIn = 1 Then
+                        myTextLogger.Info("AutoCheckin")
                         ''AutoCheckin
                         For i = 0 To M2tmpRow.Count - 1
+                            iGet = Get_QueryQntyNGOK(M2tmpRow(i), M2machimeName)
+                            If iGet <> 1 Then '1 checkin, 2 not checkin
+                                myTextLogger.Info("AutoCheckin Continue For." + M2tmpRow(i).Item("LotNo"))
+                                Continue For
+                            End If
+
                             rtn_checkInOK = Nothing
                             Try
                                 rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M2tmpRow(i).Item("Operator"), M2tmpRow(i).Item("PartNo"), M2tmpRow(i).Item("LotNo"),
@@ -1670,6 +1729,14 @@ Public Class Form1
             If M3tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
+                Dim Check72 As Integer
+                Check72 = CheckMax72(M3tmpRow)
+                If Check72 <> 0 Then
+                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    Panel_M3_Auth.Visible = False
+                    Exit Sub
+                End If
+
                 ''檢查混批
                 If isCrossLot(M3tmpProducingTable) Then
                     MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -1775,9 +1842,29 @@ Public Class Form1
                         End If
                     Next
 
+                    ''2022/09/05
+                    Dim iGet As Integer
+                    TmpRpIndex = CompareRpBeforeCheckin(M3recipeName, M3dtRecipe, myPLC_Mitsubishi_M3)
+                    If TmpRpIndex = -1 Then
+                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Exit Sub
+                    Else
+                        'iGet = Get_QueryQntyNGOK(M3tmpRow, M3machimeName)
+                        'If iGet = -1 Then '1 checkin, 2 not checkin
+                        '    Exit Sub
+                        'End If
+                    End If
+
                     If defaultCheckIn = 1 Then
+                        myTextLogger.Info("AutoCheckin")
                         ''AutoCheckin
                         For i = 0 To M3tmpRow.Count - 1
+                            iGet = Get_QueryQntyNGOK(M3tmpRow(i), M3machimeName)
+                            If iGet <> 1 Then '1 checkin, 2 not checkin
+                                myTextLogger.Info("AutoCheckin Continue For." + M3tmpRow(i).Item("LotNo"))
+                                Continue For
+                            End If
+
                             rtn_checkInOK = Nothing
                             Try
                                 rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M3tmpRow(i).Item("Operator"), M3tmpRow(i).Item("PartNo"), M3tmpRow(i).Item("LotNo"),
@@ -2054,6 +2141,14 @@ Public Class Form1
             If M4tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
+                Dim Check72 As Integer
+                Check72 = CheckMax72(M4tmpRow)
+                If Check72 <> 0 Then
+                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    Panel_M4_Auth.Visible = False
+                    Exit Sub
+                End If
+
                 ''檢查混批
                 If isCrossLot(M4tmpProducingTable) Then
                     MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -2159,9 +2254,29 @@ Public Class Form1
                         End If
                     Next
 
+                    ''2022/09/05
+                    Dim iGet As Integer
+                    TmpRpIndex = CompareRpBeforeCheckin(M4recipeName, M4dtRecipe, myPLC_Mitsubishi_M4)
+                    If TmpRpIndex = -1 Then
+                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Exit Sub
+                    Else
+                        'iGet = Get_QueryQntyNGOK(M4tmpRow, M4machimeName)
+                        'If iGet = -1 Then '1 checkin, 2 not checkin
+                        '    Exit Sub
+                        'End If
+                    End If
+
                     If defaultCheckIn = 1 Then
+                        myTextLogger.Info("AutoCheckin")
                         ''AutoCheckin
                         For i = 0 To M4tmpRow.Count - 1
+                            iGet = Get_QueryQntyNGOK(M4tmpRow(i), M4machimeName)
+                            If iGet <> 1 Then '1 checkin, 2 not checkin
+                                myTextLogger.Info("AutoCheckin Continue For." + M4tmpRow(i).Item("LotNo"))
+                                Continue For
+                            End If
+
                             rtn_checkInOK = Nothing
                             Try
                                 rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M4tmpRow(i).Item("Operator"), M4tmpRow(i).Item("PartNo"), M4tmpRow(i).Item("LotNo"),
@@ -2749,7 +2864,13 @@ Public Class Form1
             Dim M1_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M1, PlcSelected)
             If StartBakeAllowed = 1 Then
                 If M1_D4565 = 1 Then
-                    WaitAutoRun(myPLC_Mitsubishi_M1) '自動啟動烤箱
+                    InitD700List()
+                    Dim i = CompareD700(M1dtRecipe, myPLC_Mitsubishi_M1, D700RpList)
+                    If i = 0 Then
+                        WaitAutoRun(myPLC_Mitsubishi_M1) '自動啟動烤箱
+                    Else
+                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End If
                 End If
             End If
 
@@ -3072,7 +3193,13 @@ Public Class Form1
             Dim M2_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M2, PlcSelected)
             If M2_D4556 = 1 Then
                 If M2_D4565 = 1 Then
-                    WaitAutoRun(myPLC_Mitsubishi_M2) '自動啟動烤箱
+                    InitD700List()
+                    Dim i = CompareD700(M2dtRecipe, myPLC_Mitsubishi_M2, D700RpList)
+                    If i = 0 Then
+                        WaitAutoRun(myPLC_Mitsubishi_M2) '自動啟動烤箱
+                    Else
+                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End If
                 End If
             End If
 
@@ -3439,7 +3566,13 @@ Public Class Form1
             Dim M3_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M3, PlcSelected)
             If M3_D4556 = 1 Then
                 If M3_D4565 = 1 Then
-                    WaitAutoRun(myPLC_Mitsubishi_M3) '自動啟動烤箱
+                    InitD700List()
+                    Dim i = CompareD700(M3dtRecipe, myPLC_Mitsubishi_M3, D700RpList)
+                    If i = 0 Then
+                        WaitAutoRun(myPLC_Mitsubishi_M3) '自動啟動烤箱
+                    Else
+                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End If
                 End If
             End If
 
@@ -3803,7 +3936,13 @@ Public Class Form1
             Dim M4_D4565 As Integer = Get_DM_Value(myPLC_Mitsubishi_M4, PlcSelected)
             If M4_D4556 = 1 Then
                 If M4_D4565 = 1 Then
-                    WaitAutoRun(myPLC_Mitsubishi_M4) '自動啟動烤箱
+                    InitD700List()
+                    Dim i = CompareD700(M4dtRecipe, myPLC_Mitsubishi_M4, D700RpList)
+                    If i = 0 Then
+                        WaitAutoRun(myPLC_Mitsubishi_M4) '自動啟動烤箱
+                    Else
+                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End If
                 End If
             End If
 
@@ -6833,6 +6972,13 @@ Public Class Form1
                                   My.Application.Info.DirectoryPath & "\M1\tmpProduceData.xml")
         End If
 
+        Dim Check72 As Integer
+        Check72 = CheckMax72(M1tmpProducingTable)
+        If Check72 <> 0 Then
+            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Exit Sub
+        End If
+
         If M1resultValueStatus2(4) = 1 Then 'M1resultValueStatus2(4) = 1
             Dim totalPiece As String = "0"
             Dim currProc As String = ""
@@ -6919,6 +7065,13 @@ Public Class Form1
 
             RemoveTmpProduceFromXML(M2dsTmpProduceData, M2dtTmpProduceData,
                                   My.Application.Info.DirectoryPath & "\M2\tmpProduceData.xml")
+        End If
+
+        Dim Check72 As Integer
+        Check72 = CheckMax72(M2tmpProducingTable)
+        If Check72 <> 0 Then
+            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Exit Sub
         End If
 
         If M2resultValueStatus2(4) = 1 Then
@@ -7009,6 +7162,13 @@ Public Class Form1
                                   My.Application.Info.DirectoryPath & "\M3\tmpProduceData.xml")
         End If
 
+        Dim Check72 As Integer
+        Check72 = CheckMax72(M3tmpProducingTable)
+        If Check72 <> 0 Then
+            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Exit Sub
+        End If
+
         If M3resultValueStatus2(4) = 1 Then
             Dim totalPiece As String = "0"
             Dim currProc As String = ""
@@ -7095,6 +7255,13 @@ Public Class Form1
 
             RemoveTmpProduceFromXML(M4dsTmpProduceData, M4dtTmpProduceData,
                                   My.Application.Info.DirectoryPath & "\M4\tmpProduceData.xml")
+        End If
+
+        Dim Check72 As Integer
+        Check72 = CheckMax72(M4tmpProducingTable)
+        If Check72 <> 0 Then
+            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Exit Sub
         End If
 
         If M4resultValueStatus2(4) = 1 Then
@@ -7983,7 +8150,7 @@ Public Class Form1
 #End Region
         ElseIf TestInt = 3 Then
 
-            Dim resule As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK("lot", "layer", "cProcess", "machineNo", "MachineName", False, 99, 99)
+            Dim resule As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK("lot", "layer", "cProcess", "machineNo", "MachineName", False, 99, 0)
 
 
 
@@ -9177,6 +9344,7 @@ Public Class Form1
         End If
 
     End Sub
+
     Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
 
         ReDim tmpEqpRpListResult(_tmpEqpRpList.Count - 1)
@@ -9228,7 +9396,30 @@ Public Class Form1
             Next
         End If
     End Sub
+    Private Sub InitD700List()
+        D700RpList.Clear()
+        D700RpList.Add("D775") '段數
+        D700RpList.Add("D776") '降溫
+        D700RpList.Add("D789") '模式778 889
 
+        D700RpList.Add("D700") '溫度1
+        D700RpList.Add("D701") '溫度2
+        D700RpList.Add("D702") '溫度3
+        'D700RpList.Add("D703") '溫度4
+        'D700RpList.Add("D704") '溫度5
+        'D700RpList.Add("D705") '溫度6
+
+        D700RpList.Add("D715") '時間1
+        D700RpList.Add("D716") '時間2
+        D700RpList.Add("D717") '時間3
+        'D700RpList.Add("D718") '時間4
+        'D700RpList.Add("D719") '時間5
+        'D700RpList.Add("D720") '時間6
+    End Sub
+    Private Sub UpdateD700RpListValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
+        ReDim D700RpListResult(_tmpEqpRpList.Count - 1)
+        plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, D700RpListResult)
+    End Sub
     Private Function ReadEqRpname(ByVal plc As PLC_MITSUBISHI, ByVal RpIndex As Integer, ByVal RpNameMaxLength As Integer) As String
         Dim tmpstring1, tmpstring2 As String
         Dim result As String = ""
@@ -9292,14 +9483,14 @@ Public Class Form1
             Return -1
         End If
 
-        ''Compare N2Mode
+        'Compare N2Mode
+        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
+            myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
+                                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+                                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
+            Return -1
+        End If
         'If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString = "1" Then
-        '    If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
-        '        myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
-        '                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
-        '                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
-        '        Return -1
-        '    End If
         'End If
 
         'Compare UseSection
@@ -9355,6 +9546,93 @@ Public Class Form1
         Return MatchRpTableIndex + 1 '人機配方從1開始
     End Function
 
+    ''' <summary>
+    ''' CompareRp
+    ''' </summary>
+    ''' <param name="WebRpName"></param>
+    ''' <param name="WebRecipe"></param>
+    ''' <param name="CurrentTemperature"></param>
+    ''' <param name="plc"></param>
+    ''' <returns></returns>
+    Private Function CompareRpBeforeCheckin(ByVal WebRpName As String, ByVal WebRpTable As DataTable, ByVal plc As PLC_MITSUBISHI) As Short
+        '更新
+        UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
+        '比對
+        Dim tmpIndex As Short
+        tmpIndex = CompareRp(WebRpName, WebRpTable, dsMachineRp)
+
+        Return tmpIndex
+    End Function
+
+    Private Function CompareD700(ByVal WebRpTable As DataTable, ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String)) As Short
+
+        'D700RpList.Clear()
+        'D700RpList.Add("D775") '段數
+        'D700RpList.Add("D776") '降溫
+        'D700RpList.Add("D778") '模式
+
+        'D700RpList.Add("D700") '溫度1
+        'D700RpList.Add("D701") '溫度2
+        'D700RpList.Add("D702") '溫度3
+
+
+        'D700RpList.Add("D715") '時間1
+        'D700RpList.Add("D716") '時間2
+        'D700RpList.Add("D717") '時間3
+
+        UpdateD700RpListValue(plc, _tmpEqpRpList)
+
+        'Compare UseSection
+        If D700RpListResult(0).ToString <> WebRpTable.Rows(0).Item("段數").ToString Then
+            'myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("段數").ToString + " " +
+            '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+            '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString + " ,段數比對不合")
+            'MessageBox.Show(WebRpName + " ,段數比對不合", "配方比對異常", MessageBoxButtons.OK)
+            myTextLogger.Info("段數比對不合:" + D700RpListResult(0).ToString + " ," + WebRpTable.Rows(0).Item("段數").ToString)
+            Return -1
+        End If
+
+        If D700RpListResult(1).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify) Then
+            myTextLogger.Info("降溫時間比對不合:" + D700RpListResult(1).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify))
+            Return -1
+        End If
+
+        If D700RpListResult(2).ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
+            myTextLogger.Info("模式比對不合:" + D700RpListResult(2).ToString + " ," + WebRpTable.Rows(0).Item("模式").ToString)
+            Return -1
+        End If
+
+        If D700RpListResult(3).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify) Then
+            myTextLogger.Info("第1段_目標溫度比對不合:" + D700RpListResult(3).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+        If D700RpListResult(4).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify) Then
+            myTextLogger.Info("第2段_目標溫度比對不合:" + D700RpListResult(4).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+        If D700RpListResult(5).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify) Then
+            myTextLogger.Info("第3段_目標溫度比對不合:" + D700RpListResult(5).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+
+
+        If D700RpListResult(6).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TimeMagnify) Then
+            myTextLogger.Info("第1段_恆溫時間比對不合:" + D700RpListResult(6).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+        If D700RpListResult(7).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TimeMagnify) Then
+            myTextLogger.Info("第2段_恆溫時間比對不合:" + D700RpListResult(7).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+        If D700RpListResult(8).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TimeMagnify) Then
+            myTextLogger.Info("第3段_恆溫時間比對不合:" + D700RpListResult(8).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TemperatureMagnify))
+            Return -1
+        End If
+
+
+        Return 0
+    End Function
+
     Private Function SetRecipe_SZ(ByVal WebRpName As String, ByVal WebRecipe As DataTable, ByVal CurrentTemperature As Short, ByVal plc As PLC_MITSUBISHI) As Boolean
         Dim LimitUp, LimitDown As String
         Dim result As Boolean = False
@@ -9377,16 +9655,16 @@ Public Class Form1
                 MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return False
             Else
-                UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
+                'UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
 
-                Dim TmpRpIndex As Short
-                TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
+                'Dim TmpRpIndex As Short
+                'TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
 
                 If TmpRpIndex <> -1 Then
                     plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
                     plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
                     plc.SetDevice("D4556", 1) 'PLC防呆0→1
-                    myTextLogger.Info("D4564, 配方選定:OK")
+                    myTextLogger.Info("D4564, 配方選定:" + TmpRpIndex.ToString + " ,OK")
                     'Threading.SpinWait.SpinUntil(Function() False, 2000)
                     'myTextLogger.Info("PC等待2sec.")
                     'plc.SetDevice("M50", 1) '手動切自動20150415
@@ -9396,10 +9674,12 @@ Public Class Form1
                     'myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
                     result = True
                 Else
+                    myTextLogger.Info("TmpRpIndex:" + TmpRpIndex.ToString)
                     result = False
                 End If
             End If
         Catch ex As Exception
+            myTextLogger.Info("SetRecipe_SZ Exception:" + ex.Message)
             result = False
         End Try
 
@@ -9408,12 +9688,119 @@ Public Class Form1
 
     Private Function WaitAutoRun(ByVal plc As PLC_MITSUBISHI) As Boolean
 
-        myTextLogger.Info("D4565, 配方選定:OK")
+        myTextLogger.Info(PlcSelected + ", 配方選定:OK") 'D4565
         plc.SetDevice("M50", 1) '手動切自動20150415
         plc.SetDevice("M1", 1) '烤箱自動啟動
         plc.SetDevice(PlcSelected, 0) 'RST D4565
 
+        '比對D700和web
+
         Return True
+    End Function
+
+    Private Function Get_QueryQntyNGOK(ByVal tmpRow As DataRow(), ByVal machimeName As String) As Integer
+        Try
+            Dim checkinResult As Integer
+            For i = 0 To tmpRow.Count - 1
+                myTextLogger.Info("Get_QueryQntyNGOK. For i = " + i.ToString + " ,LotNo:" + (tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
+                Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+                Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                Dim InputPiece As Integer = CInt(tmpRow(i).Item("InputPiece"))
+                myTextLogger.Info("Get_QueryQntyNGOK. currProc = " + WIPCurrPoc + " ,InputPiece:" + InputPiece.ToString)
+                Dim result As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK(tmpRow(i).Item("LotNo").Substring(0, 14),
+                                   0, WIPCurrPoc, dtMachineSetting.Rows(0).Item("MachineNo"),
+                                   machimeName, False, InputPiece, 0)
+                Dim result2 As String() = result.Split(",")
+
+                myTextLogger.Info("Get_QueryQntyNGOK:" + result)
+                If result2(0) = "NG" Then
+                    MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    Return -1
+                End If
+                checkinResult = CInt(result2(1)) '1 checkin, 2 not checkin
+            Next
+
+            Return checkinResult
+        Catch ex As Exception
+            myTextLogger.Info("Get_QueryQntyNGOK:" + ex.ToString)
+            MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Return -1
+        End Try
+    End Function
+
+    Private Function Get_QueryQntyNGOK(ByVal tmpRow As DataRow, ByVal machimeName As String) As Integer
+        Try
+            Dim checkinResult As Integer
+
+            'myTextLogger.Info("Get_QueryQntyNGOK. For i = " + i.ToString + " ,LotNo:" + (tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
+            Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow.Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+            Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+            Dim InputPiece As Integer = CInt(tmpRow.Item("InputPiece"))
+            'myTextLogger.Info("Get_QueryQntyNGOK. currProc = " + WIPCurrPoc + " ,InputPiece:" + InputPiece.ToString)
+            Dim result As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK(tmpRow.Item("LotNo").Substring(0, 14),
+                               0, WIPCurrPoc, dtMachineSetting.Rows(0).Item("MachineNo"),
+                               machimeName, False, InputPiece, 0)
+            Dim result2 As String() = result.Split(",")
+
+            myTextLogger.Info("Get_QueryQntyNGOK:" + result)
+            If result2(0) = "NG" Then
+                MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                Return -1
+            End If
+            checkinResult = CInt(result2(1)) '1 checkin, 2 not checkin
+
+            Return checkinResult
+        Catch ex As Exception
+            myTextLogger.Info("Get_QueryQntyNGOK:" + ex.ToString)
+            MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Return -1
+        End Try
+    End Function
+
+    Private Function CheckMax72(ByVal tmpRow As DataRow()) As Integer
+        Dim o As Integer = 0
+        Dim sum As Integer = 0
+
+        Try
+            For i = 0 To tmpRow.Count - 1
+                sum = sum + Convert.ToInt32(tmpRow(i).Item("InputPiece").ToString)
+            Next
+
+            If sum > 72 Then
+                o = -1
+            End If
+            myTextLogger.Info("CheckMax72:" + sum)
+        Catch ex As Exception
+            o = -1
+            MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+
+        Return o
+    End Function
+    Private Function CheckMax72(ByVal dt As DataTable) As Integer
+        Dim o As Integer = 0
+        Dim sum As Integer = 0
+
+        Try
+            If dt.Rows.Count = 0 Then
+                o = 9
+                Return o
+            End If
+
+            For i = 0 To dt.Rows.Count - 1
+                sum = sum + Convert.ToInt32(dt.Rows(i).Item("InputPiece").ToString)
+            Next
+
+            If sum > 72 Then
+                o = -1
+            End If
+            myTextLogger.Info("CheckMax72:" + sum)
+        Catch ex As Exception
+            o = -1
+            MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+
+        Return o
     End Function
 
 End Class
