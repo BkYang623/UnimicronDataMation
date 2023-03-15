@@ -1,8 +1,7 @@
 ﻿Imports System.IO
-Imports System.Text
 Imports System.Math
+Imports System.Text
 Imports log4net
-Imports System.Web.Services.Protocols
 
 Public Class Form1
 
@@ -13,315 +12,315 @@ Public Class Form1
     'http://10.112.65.111/WS_RMS/Ws_Baking.asmx
 
     Private myAutoRecipe As AutoRecipe
-    Private myUtmcWebService As New UtmcWebService
+    Private ReadOnly myUtmcWebService As New UtmcWebService
     Private myPLC_Mitsubishi_M1 As PLC_MITSUBISHI
     Private myPLC_Mitsubishi_M2 As PLC_MITSUBISHI
     Private myPLC_Mitsubishi_M3 As PLC_MITSUBISHI
     Private myPLC_Mitsubishi_M4 As PLC_MITSUBISHI
 
     '內建配方
-    Dim xmlDefaultRecipe As String = "DefaultRecipe.xml"
-    Dim dsDefaultRecipe As DataSet = New DataSet("DefaultTable")
-    Dim dtDefaultRecipe As DataTable
+    Private ReadOnly xmlDefaultRecipe As String = "DefaultRecipe.xml"
+    Private ReadOnly dsDefaultRecipe As New DataSet("DefaultTable")
+    Private dtDefaultRecipe As DataTable
     '內建帳密, CheckIn, 機台設定
-    Dim xmlDefaultConfig As String = "DefaultConfig.xml"
-    Dim dsDefaultConfig As DataSet = New DataSet("DefaultConfig")
-    Dim dtAccountPassword As DataTable
-    Dim dtAutoCheckIn As DataTable
-    Dim dtMachineSetting As DataTable
-    Dim dtCH As DataTable
-    Dim dtChEnable As DataTable
-    Dim dtPLCStationNo As DataTable
-    Dim dtFormName As DataTable
-    Dim dtDbPath As DataTable
-    Dim dtInputPiece As DataTable
-    Dim dtLocal As DataTable
+    Private ReadOnly xmlDefaultConfig As String = "DefaultConfig.xml"
+    Private ReadOnly dsDefaultConfig As New DataSet("DefaultConfig")
+    Private dtAccountPassword As DataTable
+    Private dtAutoCheckIn As DataTable
+    Private dtMachineSetting As DataTable
+    Private dtCH As DataTable
+    Private dtChEnable As DataTable
+    Private dtPLCStationNo As DataTable
+    Private dtFormName As DataTable
+    Private dtDbPath As DataTable
+    Private dtInputPiece As DataTable
+    Private dtLocal As DataTable
     '內建查表Table
-    Dim dtNumTable As DataTable
+    Private dtNumTable As DataTable
     'Dim dtUnimicronInsertEPLAlertSpecLog As DataTable
 
-    Dim defaultPW, defaultPW2 As String '內建dummy密碼
-    Dim defaultCheckIn As String '內建是否使用CheckIn功能 '0:不啟用 1:啟用
-    Dim inputPW As String '使用者輸入的dummy密碼    
-    Dim ProducingDbPath As String
-    Dim DetailsDbPath As String
-    Dim ProducingDb As New ProducingDbLoggerAdapter
-    Dim DetailsDb As New DetailsDbLoggerAdapter
-    Dim dtProducingDB As New DataTable
-    Dim dtDetailsDB As New DataTable
-    Dim FirstLotRecipeTableCompare As New DataTable
-    Dim RecipeService_WS_Baking 'As New ServiceReference1.WS_BakingSoapClient
-    Dim RecipeService_WS_QuerySql As New ServiceReference4.Service1SoapClient
-    Dim pEPL_State_CH1 As Short
-    Dim pEPL_State_CH2 As Short
-    Dim pEPL_State_CH3 As Short
-    Dim pEPL_State_CH4 As Short
-    Dim myDefaultInputPiece As String
-    Private myTextLogger As ILog = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod.DeclaringType)
-    Dim myMultiOpen As Boolean = False
+    Private defaultPW, defaultPW2 As String '內建dummy密碼
+    Private defaultCheckIn As String '內建是否使用CheckIn功能 '0:不啟用 1:啟用
+    Private ReadOnly inputPW As String '使用者輸入的dummy密碼    
+    Private ProducingDbPath As String
+    Private DetailsDbPath As String
+    Private ReadOnly ProducingDb As New ProducingDbLoggerAdapter
+    Private ReadOnly DetailsDb As New DetailsDbLoggerAdapter
+    Private ReadOnly dtProducingDB As New DataTable
+    Private ReadOnly dtDetailsDB As New DataTable
+    Private FirstLotRecipeTableCompare As New DataTable
+    Private RecipeService_WS_Baking 'As New ServiceReference1.WS_BakingSoapClient
+    Private ReadOnly RecipeService_WS_QuerySql As New ServiceReference4.Service1SoapClient
+    Private pEPL_State_CH1 As Short
+    Private pEPL_State_CH2 As Short
+    Private pEPL_State_CH3 As Short
+    Private pEPL_State_CH4 As Short
+    Private myDefaultInputPiece As String
+    Private ReadOnly myTextLogger As ILog = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod.DeclaringType)
+    Private myMultiOpen As Boolean = False
 
 
     ''' <summary>
     ''' 2020/07/21
     ''' 讀機台內配方
     ''' </summary>
-    Dim dsMachineRp As DataSet = New DataSet("MachineRp")
-    Dim tmpEqpRpList As New List(Of String)
-    Dim tmpEqpRpListResult As Short()
-    Dim D700RpList As New List(Of String)
-    Dim D700RpListResult As Short()
-    Dim RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
+    Private ReadOnly dsMachineRp As New DataSet("MachineRp")
+    Private ReadOnly tmpEqpRpList As New List(Of String)
+    Private tmpEqpRpListResult As Short()
+    Private ReadOnly D700RpList As New List(Of String)
+    Private D700RpListResult As Short()
+    Private RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
-    Dim TemperatureMagnify, TimeMagnify As Double
-    Dim RpNumber, RpSelected, PlcSelected As String
-    Dim TmpRpIndex As Short
+    Private TemperatureMagnify, TimeMagnify As Double
+    Private RpNumber, RpSelected, PlcSelected As String
+    Private TmpRpIndex As Short
     '==========================================================
 #Region "M1 Define"
 
-    Dim M1dsDataCsv As DataSet = New DataSet("Datamation")
-    Dim M1dsEventCsv As DataSet = New DataSet("Datamation")
-    Dim M1dsStatusCsv As DataSet = New DataSet("Status")
-    Dim M1dsAlarmCsv As DataSet = New DataSet("Alarm")
+    Private ReadOnly M1dsDataCsv As New DataSet("Datamation")
+    Private ReadOnly M1dsEventCsv As New DataSet("Datamation")
+    Private ReadOnly M1dsStatusCsv As New DataSet("Status")
+    Private ReadOnly M1dsAlarmCsv As New DataSet("Alarm")
 
-    Dim M1xmlPathStatus2 As String = "M1\StatusSample2.xml"
-    Dim M1dsStatus2 As DataSet = New DataSet("Status2")
-    Dim M1szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-    Dim M1resultValueStatus2() As Short = Nothing    'PLC回傳值
-    Dim M1dtStatus2 As DataTable = New DataTable
+    Private ReadOnly M1xmlPathStatus2 As String = "M1\StatusSample2.xml"
+    Private ReadOnly M1dsStatus2 As New DataSet("Status2")
+    Private M1szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
+    Private M1resultValueStatus2() As Short = Nothing    'PLC回傳值
+    Private M1dtStatus2 As New DataTable
 
-    Dim M1dsTmpProduceData As DataSet = New DataSet("DocumentElement")
-    Dim M1dtTmpProduceData As New DataTable
+    Private ReadOnly M1dsTmpProduceData As New DataSet("DocumentElement")
+    Private M1dtTmpProduceData As New DataTable
 
     '判斷後要輸入PLC的Recipe
     'Dim M1selectRecipeID As String
-    Dim M1selectRecipeTemperature As String
-    Dim M1selectRecipeSetTime As String
-    Dim M1dropTempTime As String '降溫時間
-    Dim M1selectRecipeTempLimitUp, M1selectRecipeTempLimitDown As String '預熱Check
+    Private ReadOnly M1selectRecipeTemperature As String
+    Private ReadOnly M1selectRecipeSetTime As String
+    Private M1dropTempTime As String '降溫時間
+    Private M1selectRecipeTempLimitUp, M1selectRecipeTempLimitDown As String '預熱Check
 
     '機台名稱, 配方名稱, 目標溫度, 升溫時間, 升溫警報時間, 恆溫時間, 恆溫警報時間
-    Dim M1machimeNo, M1recipeName As String 'machimeNo,recipeName
-    Dim M1targetTemperature(5) As String
-    Dim M1heatingTime(5) As String
-    Dim M1heatingAlarmTime(5) As String
-    Dim M1thermostaticTime(5) As String
-    Dim M1thermostaticAlarmTime(5) As String
+    Private M1machimeNo, M1recipeName As String 'machimeNo,recipeName
+    Private ReadOnly M1targetTemperature(5) As String
+    Private ReadOnly M1heatingTime(5) As String
+    Private ReadOnly M1heatingAlarmTime(5) As String
+    Private ReadOnly M1thermostaticTime(5) As String
+    Private ReadOnly M1thermostaticAlarmTime(5) As String
     'Dim M1dsRecipe As DataSet '從webservice收到的配方dataset
-    Dim M1dtRecipe As New DataTable
-    Dim isVisualLotM1 As Boolean = False
-    Dim isByPassM1 As Boolean = False
-    Dim M1checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
-    Dim M1_M719, M1_M718, M1_M208 As Integer
+    Private M1dtRecipe As New DataTable
+    Private isVisualLotM1 As Boolean = False
+    Private isByPassM1 As Boolean = False
+    Private M1checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
+    Private M1_M719, M1_M718, M1_M208 As Integer
 
 
     '目前溫度,段數,設備狀態;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M1nowTmp, M1useSection, M1nowStatus As Short 'M1nowStatus=D4500
+    Private M1nowTmp, M1useSection, M1nowStatus As Short 'M1nowStatus=D4500
     'M1_D531:Recipe組數
-    Dim M1SelectRecipeNumber As Short
+    Private M1SelectRecipeNumber As Short
 
-    Dim myFileOutput_M1 As New DataMationFileOutput
-    Dim M1tmpProducingTable As New DataTable
-    Dim M1tmpProducingTableBindingSource As New BindingSource
-    Dim M1tmpRow() As DataRow
-    Dim M1dummyCounter As Integer = 0
-    Dim M1CheckInSW As Boolean = False
-    Dim M1CheckOutSW As Boolean = False
-    Dim M1CheckProcessEnd As Boolean = False
-    Dim M1IsEXE As Boolean = False
-    Dim M1IsReStart As Boolean = False
-    Dim M1CanRemoveData As Boolean = False
-    Dim M1ReportCH As String
-    Dim M1ProcName As String
-    Dim M1RecipeEQstate() As String
-    Dim M1input As String = Nothing '剩餘片數
-    Dim M1machimeName As String
-    Dim M1EXEcurrProc As String
+    Private ReadOnly myFileOutput_M1 As New DataMationFileOutput
+    Private M1tmpProducingTable As New DataTable
+    Private ReadOnly M1tmpProducingTableBindingSource As New BindingSource
+    Private M1tmpRow() As DataRow
+    Private ReadOnly M1dummyCounter As Integer = 0
+    Private M1CheckInSW As Boolean = False
+    Private M1CheckOutSW As Boolean = False
+    Private M1CheckProcessEnd As Boolean = False
+    Private M1IsEXE As Boolean = False
+    Private M1IsReStart As Boolean = False
+    Private M1CanRemoveData As Boolean = False
+    Private M1ReportCH As String
+    Private M1ProcName As String
+    Private M1RecipeEQstate() As String
+    Private M1input As String = Nothing '剩餘片數
+    Private M1machimeName As String
+    Private M1EXEcurrProc As String
 
 #End Region
 
 #Region "M2 Define"
 
-    Dim M2dsDataCsv As DataSet = New DataSet("Datamation")
-    Dim M2dsEventCsv As DataSet = New DataSet("Datamation")
-    Dim M2dsAlarmCsv As DataSet = New DataSet("Alarm")
-    Dim M2dsStatusCsv As DataSet = New DataSet("Status")
+    Private ReadOnly M2dsDataCsv As New DataSet("Datamation")
+    Private ReadOnly M2dsEventCsv As New DataSet("Datamation")
+    Private ReadOnly M2dsAlarmCsv As New DataSet("Alarm")
+    Private ReadOnly M2dsStatusCsv As New DataSet("Status")
 
-    Dim M2xmlPathStatus2 As String = "M2\StatusSample2.xml"
-    Dim M2dsStatus2 As DataSet = New DataSet("Status2")
-    Dim M2szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-    Dim M2resultValueStatus2() As Short = Nothing    'PLC回傳值
-    Dim M2dtStatus2 As DataTable = New DataTable
+    Private ReadOnly M2xmlPathStatus2 As String = "M2\StatusSample2.xml"
+    Private ReadOnly M2dsStatus2 As New DataSet("Status2")
+    Private M2szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
+    Private M2resultValueStatus2() As Short = Nothing    'PLC回傳值
+    Private M2dtStatus2 As New DataTable
 
-    Dim M2dsTmpProduceData As DataSet = New DataSet("DocumentElement")
-    Dim M2dtTmpProduceData As New DataTable
+    Private ReadOnly M2dsTmpProduceData As New DataSet("DocumentElement")
+    Private M2dtTmpProduceData As New DataTable
 
     '判斷後要輸入PLC的Recipe
     'Dim M2selectRecipeID As String
-    Dim M2selectRecipeTemperature As String
-    Dim M2selectRecipeSetTime As String
-    Dim M2dropTempTime As String '降溫時間
-    Dim M2selectRecipeTempLimitUp, M2selectRecipeTempLimitDown As String '預熱Check
+    Private ReadOnly M2selectRecipeTemperature As String
+    Private ReadOnly M2selectRecipeSetTime As String
+    Private M2dropTempTime As String '降溫時間
+    Private M2selectRecipeTempLimitUp, M2selectRecipeTempLimitDown As String '預熱Check
 
     '機台名稱, 配方名稱, 目標溫度, 升溫時間, 升溫警報時間, 恆溫時間, 恆溫警報時間
-    Dim M2machimeNo, M2recipeName As String 'machimeNo,recipeName
-    Dim M2targetTemperature(5) As String
-    Dim M2heatingTime(5) As String
-    Dim M2heatingAlarmTime(5) As String
-    Dim M2thermostaticTime(5) As String
-    Dim M2thermostaticAlarmTime(5) As String
+    Private M2machimeNo, M2recipeName As String 'machimeNo,recipeName
+    Private ReadOnly M2targetTemperature(5) As String
+    Private ReadOnly M2heatingTime(5) As String
+    Private ReadOnly M2heatingAlarmTime(5) As String
+    Private ReadOnly M2thermostaticTime(5) As String
+    Private ReadOnly M2thermostaticAlarmTime(5) As String
     'Dim M2dsRecipe As DataSet '從webservice收到的配方dataset
-    Dim M2dtRecipe As New DataTable
-    Dim isVisualLotM2 As Boolean = False
-    Dim isByPassM2 As Boolean = False
-    Dim M2checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
+    Private M2dtRecipe As New DataTable
+    Private isVisualLotM2 As Boolean = False
+    Private isByPassM2 As Boolean = False
+    Private M2checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M2nowTmp, M2nowSection, M2useSection, M2nowStatus As Short 'M2nowStatus=D4500
-    Dim M2_D4556, M2_D4557, M2_D4558, M2_D4559, M2_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
-    Dim M2_M719, M2_M718, M2_M208 As Integer
+    Private M2nowTmp, M2nowSection, M2useSection, M2nowStatus As Short 'M2nowStatus=D4500
+    Private M2_D4556, M2_D4557, M2_D4558, M2_D4559, M2_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
+    Private M2_M719, M2_M718, M2_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M2_D531:Recipe組數
 
-    Dim myFileOutput_M2 As New DataMationFileOutput
-    Dim M2tmpProducingTable As New DataTable
-    Dim M2tmpProducingTableBindingSource As New BindingSource
-    Dim M2tmpRow() As DataRow
-    Dim M2dummyCounter As Integer = 0
-    Dim M2CheckInSW As Boolean = False
-    Dim M2CheckOutSW As Boolean = False
-    Dim M2CheckProcessEnd As Boolean = False
-    Dim M2IsEXE As Boolean = False
-    Dim M2IsReStart As Boolean = False
-    Dim M2CanRemoveData As Boolean = False
-    Dim M2ReportCH As String
-    Dim M2ProcName As String
-    Dim M2RecipeEQstate() As String
-    Dim M2input As String
-    Dim M2machimeName As String
-    Dim M2EXEcurrProc As String
+    Private ReadOnly myFileOutput_M2 As New DataMationFileOutput
+    Private M2tmpProducingTable As New DataTable
+    Private ReadOnly M2tmpProducingTableBindingSource As New BindingSource
+    Private M2tmpRow() As DataRow
+    Private ReadOnly M2dummyCounter As Integer = 0
+    Private M2CheckInSW As Boolean = False
+    Private M2CheckOutSW As Boolean = False
+    Private M2CheckProcessEnd As Boolean = False
+    Private M2IsEXE As Boolean = False
+    Private M2IsReStart As Boolean = False
+    Private M2CanRemoveData As Boolean = False
+    Private M2ReportCH As String
+    Private M2ProcName As String
+    Private M2RecipeEQstate() As String
+    Private M2input As String
+    Private M2machimeName As String
+    Private M2EXEcurrProc As String
 
 #End Region
 
 #Region "M3 Define"
 
-    Dim M3dsDataCsv As DataSet = New DataSet("Datamation")
-    Dim M3dsEventCsv As DataSet = New DataSet("Datamation")
-    Dim M3dsAlarmCsv As DataSet = New DataSet("Alarm")
-    Dim M3dsStatusCsv As DataSet = New DataSet("Status")
+    Private ReadOnly M3dsDataCsv As New DataSet("Datamation")
+    Private ReadOnly M3dsEventCsv As New DataSet("Datamation")
+    Private ReadOnly M3dsAlarmCsv As New DataSet("Alarm")
+    Private ReadOnly M3dsStatusCsv As New DataSet("Status")
 
-    Dim M3xmlPathStatus2 As String = "M3\StatusSample2.xml"
-    Dim M3dsStatus2 As DataSet = New DataSet("Status2")
-    Dim M3szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-    Dim M3resultValueStatus2() As Short = Nothing    'PLC回傳值
-    Dim M3dtStatus2 As DataTable = New DataTable
+    Private ReadOnly M3xmlPathStatus2 As String = "M3\StatusSample2.xml"
+    Private ReadOnly M3dsStatus2 As New DataSet("Status2")
+    Private M3szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
+    Private M3resultValueStatus2() As Short = Nothing    'PLC回傳值
+    Private M3dtStatus2 As New DataTable
 
-    Dim M3dsTmpProduceData As DataSet = New DataSet("DocumentElement")
-    Dim M3dtTmpProduceData As New DataTable
+    Private ReadOnly M3dsTmpProduceData As New DataSet("DocumentElement")
+    Private M3dtTmpProduceData As New DataTable
 
     '判斷後要輸入PLC的Recipe
     'Dim M3selectRecipeID As String
-    Dim M3selectRecipeTemperature As String
-    Dim M3selectRecipeSetTime As String
-    Dim M3dropTempTime As String '降溫時間
-    Dim M3selectRecipeTempLimitUp, M3selectRecipeTempLimitDown As String '預熱Check
+    Private ReadOnly M3selectRecipeTemperature As String
+    Private ReadOnly M3selectRecipeSetTime As String
+    Private M3dropTempTime As String '降溫時間
+    Private M3selectRecipeTempLimitUp, M3selectRecipeTempLimitDown As String '預熱Check
 
     '機台名稱, 配方名稱, 目標溫度, 升溫時間, 升溫警報時間, 恆溫時間, 恆溫警報時間
-    Dim M3machimeNo, M3recipeName As String 'machimeNo,recipeName
-    Dim M3targetTemperature(5) As String
-    Dim M3heatingTime(5) As String
-    Dim M3heatingAlarmTime(5) As String
-    Dim M3thermostaticTime(5) As String
-    Dim M3thermostaticAlarmTime(5) As String
+    Private M3machimeNo, M3recipeName As String 'machimeNo,recipeName
+    Private ReadOnly M3targetTemperature(5) As String
+    Private ReadOnly M3heatingTime(5) As String
+    Private ReadOnly M3heatingAlarmTime(5) As String
+    Private ReadOnly M3thermostaticTime(5) As String
+    Private ReadOnly M3thermostaticAlarmTime(5) As String
     'Dim M3dsRecipe As DataSet '從webservice收到的配方dataset
-    Dim M3dtRecipe As New DataTable
-    Dim isVisualLotM3 As Boolean = False
-    Dim isByPassM3 As Boolean = False
-    Dim M3checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
+    Private M3dtRecipe As New DataTable
+    Private isVisualLotM3 As Boolean = False
+    Private isByPassM3 As Boolean = False
+    Private M3checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M3nowTmp, M3nowSection, M3useSection, M3nowStatus As Short 'M3nowStatus=D4500
-    Dim M3_D4556, M3_D4557, M3_D4558, M3_D4559, M3_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
-    Dim M3_M719, M3_M718, M3_M208 As Integer
+    Private M3nowTmp, M3nowSection, M3useSection, M3nowStatus As Short 'M3nowStatus=D4500
+    Private M3_D4556, M3_D4557, M3_D4558, M3_D4559, M3_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
+    Private M3_M719, M3_M718, M3_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M3_D531:Recipe組數
 
-    Dim myFileOutput_M3 As New DataMationFileOutput
-    Dim M3tmpProducingTable As New DataTable
-    Dim M3tmpProducingTableBindingSource As New BindingSource
-    Dim M3tmpRow() As DataRow
-    Dim M3dummyCounter As Integer = 0
-    Dim M3CheckInSW As Boolean = False
-    Dim M3CheckOutSW As Boolean = False
-    Dim M3CheckProcessEnd As Boolean = False
-    Dim M3IsEXE As Boolean = False
-    Dim M3IsReStart As Boolean = False
-    Dim M3CanRemoveData As Boolean = False
-    Dim M3ReportCH As String
-    Dim M3ProcName As String
-    Dim M3RecipeEQstate() As String
-    Dim M3input As String
-    Dim M3machimeName As String
-    Dim M3EXEcurrProc As String
+    Private ReadOnly myFileOutput_M3 As New DataMationFileOutput
+    Private M3tmpProducingTable As New DataTable
+    Private ReadOnly M3tmpProducingTableBindingSource As New BindingSource
+    Private M3tmpRow() As DataRow
+    Private ReadOnly M3dummyCounter As Integer = 0
+    Private M3CheckInSW As Boolean = False
+    Private M3CheckOutSW As Boolean = False
+    Private M3CheckProcessEnd As Boolean = False
+    Private M3IsEXE As Boolean = False
+    Private M3IsReStart As Boolean = False
+    Private M3CanRemoveData As Boolean = False
+    Private M3ReportCH As String
+    Private M3ProcName As String
+    Private M3RecipeEQstate() As String
+    Private M3input As String
+    Private M3machimeName As String
+    Private M3EXEcurrProc As String
 
 #End Region
 
 #Region "M4 Define"
 
-    Dim M4dsDataCsv As DataSet = New DataSet("Datamation")
-    Dim M4dsEventCsv As DataSet = New DataSet("Datamation")
-    Dim M4dsAlarmCsv As DataSet = New DataSet("Alarm")
-    Dim M4dsStatusCsv As DataSet = New DataSet("Status")
+    Private ReadOnly M4dsDataCsv As New DataSet("Datamation")
+    Private ReadOnly M4dsEventCsv As New DataSet("Datamation")
+    Private ReadOnly M4dsAlarmCsv As New DataSet("Alarm")
+    Private ReadOnly M4dsStatusCsv As New DataSet("Status")
 
-    Dim M4xmlPathStatus2 As String = "M4\StatusSample2.xml"
-    Dim M4dsStatus2 As DataSet = New DataSet("Status2")
-    Dim M4szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-    Dim M4resultValueStatus2() As Short = Nothing    'PLC回傳值
-    Dim M4dtStatus2 As DataTable = New DataTable
+    Private ReadOnly M4xmlPathStatus2 As String = "M4\StatusSample2.xml"
+    Private ReadOnly M4dsStatus2 As New DataSet("Status2")
+    Private M4szDeviceNameStatus2() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
+    Private M4resultValueStatus2() As Short = Nothing    'PLC回傳值
+    Private M4dtStatus2 As New DataTable
 
-    Dim M4dsTmpProduceData As DataSet = New DataSet("DocumentElement")
-    Dim M4dtTmpProduceData As New DataTable
+    Private ReadOnly M4dsTmpProduceData As New DataSet("DocumentElement")
+    Private M4dtTmpProduceData As New DataTable
 
     '判斷後要輸入PLC的Recipe
     'Dim M4selectRecipeID As String
-    Dim M4selectRecipeTemperature As String
-    Dim M4selectRecipeSetTime As String
-    Dim M4dropTempTime As String '降溫時間
-    Dim M4selectRecipeTempLimitUp, M4selectRecipeTempLimitDown As String '預熱Check
+    Private ReadOnly M4selectRecipeTemperature As String
+    Private ReadOnly M4selectRecipeSetTime As String
+    Private M4dropTempTime As String '降溫時間
+    Private M4selectRecipeTempLimitUp, M4selectRecipeTempLimitDown As String '預熱Check
 
     '機台名稱, 配方名稱, 目標溫度, 升溫時間, 升溫警報時間, 恆溫時間, 恆溫警報時間
-    Dim M4machimeNo, M4recipeName As String 'machimeNo,recipeName
-    Dim M4targetTemperature(5) As String
-    Dim M4heatingTime(5) As String
-    Dim M4heatingAlarmTime(5) As String
-    Dim M4thermostaticTime(5) As String
-    Dim M4thermostaticAlarmTime(5) As String
+    Private M4machimeNo, M4recipeName As String 'machimeNo,recipeName
+    Private ReadOnly M4targetTemperature(5) As String
+    Private ReadOnly M4heatingTime(5) As String
+    Private ReadOnly M4heatingAlarmTime(5) As String
+    Private ReadOnly M4thermostaticTime(5) As String
+    Private ReadOnly M4thermostaticAlarmTime(5) As String
     'Dim M4dsRecipe As DataSet '從webservice收到的配方dataset
-    Dim M4dtRecipe As New DataTable
-    Dim isVisualLotM4 As Boolean = False
-    Dim isByPassM4 As Boolean = False
-    Dim M4checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
+    Private M4dtRecipe As New DataTable
+    Private isVisualLotM4 As Boolean = False
+    Private isByPassM4 As Boolean = False
+    Private M4checkOK As Boolean = False '確認機台可以啟動 D4556 set 1
 
     '目前溫度,段數;Status也有溫度和段數的資料,但是是隨著data更新所以不用,考慮可以從Status刪掉
-    Dim M4nowTmp, M4nowSection, M4useSection, M4nowStatus As Short 'M4nowStatus=D4500
-    Dim M4_D4556, M4_D4557, M4_D4558, M4_D4559, M4_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
-    Dim M4_M719, M4_M718, M4_M208 As Integer
+    Private M4nowTmp, M4nowSection, M4useSection, M4nowStatus As Short 'M4nowStatus=D4500
+    Private M4_D4556, M4_D4557, M4_D4558, M4_D4559, M4_D531 As Short 'D4556:PC防呆機制,確認條件OK 可以啟動;1:可以啟動 2:不可啟動
+    Private M4_M719, M4_M718, M4_M208 As Integer
     'D4557:PLC程式結束0→1       D4558:卡控判斷,0:正常 1:啟動逾時 2:生產中異常中斷    M4_D531:Recipe組數
 
-    Dim myFileOutput_M4 As New DataMationFileOutput
-    Dim M4tmpProducingTable As New DataTable
-    Dim M4tmpProducingTableBindingSource As New BindingSource
-    Dim M4tmpRow() As DataRow
-    Dim M4dummyCounter As Integer = 0
-    Dim M4CheckInSW As Boolean = False
-    Dim M4CheckOutSW As Boolean = False
-    Dim M4CheckProcessEnd As Boolean = False
-    Dim M4IsEXE As Boolean = False
-    Dim M4IsReStart As Boolean = False
-    Dim M4CanRemoveData As Boolean = False
-    Dim M4ReportCH As String
-    Dim M4ProcName As String
-    Dim M4RecipeEQstate() As String
-    Dim M4input As String
-    Dim M4machimeName As String
-    Dim M4EXEcurrProc As String
+    Private ReadOnly myFileOutput_M4 As New DataMationFileOutput
+    Private M4tmpProducingTable As New DataTable
+    Private ReadOnly M4tmpProducingTableBindingSource As New BindingSource
+    Private M4tmpRow() As DataRow
+    Private ReadOnly M4dummyCounter As Integer = 0
+    Private M4CheckInSW As Boolean = False
+    Private M4CheckOutSW As Boolean = False
+    Private M4CheckProcessEnd As Boolean = False
+    Private M4IsEXE As Boolean = False
+    Private M4IsReStart As Boolean = False
+    Private M4CanRemoveData As Boolean = False
+    Private M4ReportCH As String
+    Private M4ProcName As String
+    Private M4RecipeEQstate() As String
+    Private M4input As String
+    Private M4machimeName As String
+    Private M4EXEcurrProc As String
 
 #End Region
 
@@ -349,7 +348,7 @@ Public Class Form1
         myAutoRecipe = New AutoRecipe
 
         'DbLink
-        System.Diagnostics.Process.Start(My.Application.Info.DirectoryPath & "\DbLink.bat")
+        Dim unused20 = System.Diagnostics.Process.Start(My.Application.Info.DirectoryPath & "\DbLink.bat")
 
         pEPL_State_CH1 = 0
         pEPL_State_CH2 = 0
@@ -380,19 +379,19 @@ Public Class Form1
         txt_M4_scanSec.Text = My.Settings.M4_ScanSec
         txt_M4_dataPath.Text = My.Settings.M4_DatamationPtah
 
-        myFileOutput_M1.OutputPath = txt_M1_dataPath.Text + "\" & "Data"
-        myFileOutput_M2.OutputPath = txt_M2_dataPath.Text + "\" & "Data"
-        myFileOutput_M3.OutputPath = txt_M3_dataPath.Text + "\" & "Data"
-        myFileOutput_M4.OutputPath = txt_M4_dataPath.Text + "\" & "Data"
+        myFileOutput_M1.OutputPath = (txt_M1_dataPath.Text + "\") & "Data"
+        myFileOutput_M2.OutputPath = (txt_M2_dataPath.Text + "\") & "Data"
+        myFileOutput_M3.OutputPath = (txt_M3_dataPath.Text + "\") & "Data"
+        myFileOutput_M4.OutputPath = (txt_M4_dataPath.Text + "\") & "Data"
 
         dtNumTable = New DataTable
-        dtNumTable.Columns.Add("Num")
-        dtNumTable.Rows.Add("一")
-        dtNumTable.Rows.Add("二")
-        dtNumTable.Rows.Add("三")
-        dtNumTable.Rows.Add("四")
-        dtNumTable.Rows.Add("五")
-        dtNumTable.Rows.Add("六")
+        Dim unused19 = dtNumTable.Columns.Add("Num")
+        Dim unused18 = dtNumTable.Rows.Add("一")
+        Dim unused17 = dtNumTable.Rows.Add("二")
+        Dim unused16 = dtNumTable.Rows.Add("三")
+        Dim unused15 = dtNumTable.Rows.Add("四")
+        Dim unused14 = dtNumTable.Rows.Add("五")
+        Dim unused13 = dtNumTable.Rows.Add("六")
 
         'dtUnimicronInsertEPLAlertSpecLog = New DataTable
         'dtUnimicronInsertEPLAlertSpecLog.Columns.Add("RecipeName")
@@ -404,11 +403,11 @@ Public Class Form1
         'dtUnimicronInsertEPLAlertSpecLog.Columns.Add("LCL")
 
         '內建配方
-        dsDefaultRecipe.ReadXml(xmlDefaultRecipe)
+        Dim unused12 = dsDefaultRecipe.ReadXml(xmlDefaultRecipe)
         dtDefaultRecipe = New DataTable
         dtDefaultRecipe = dsDefaultRecipe.Tables("DefaultRecipe")
         '內建帳密, CheckIn
-        dsDefaultConfig.ReadXml(xmlDefaultConfig)
+        Dim unused11 = dsDefaultConfig.ReadXml(xmlDefaultConfig)
         dtAccountPassword = New DataTable
         dtAccountPassword = dsDefaultConfig.Tables("AccountPassword")
         defaultPW = dtAccountPassword.Rows(0).Item("Password")
@@ -478,7 +477,7 @@ Public Class Form1
         Combo_M4_StationNo.Text = dtPLCStationNo.Rows(0).Item("CH4")
         dtFormName = New DataTable
         dtFormName = dsDefaultConfig.Tables("FormName")
-        Me.Text = dtFormName.Rows(0).Item("SetName")
+        Text = dtFormName.Rows(0).Item("SetName")
         dtDbPath = New DataTable
         dtDbPath = dsDefaultConfig.Tables("DbPath")
         ProducingDbPath = dtDbPath.Rows(0).Item("Path1").ToString
@@ -490,11 +489,7 @@ Public Class Form1
         dtLocal = New DataTable
         dtLocal = dsDefaultConfig.Tables("Local")
 
-        If dtLocal.Rows(0).Item("C2B") = "1" Then
-            RecipeService_WS_Baking = New ServiceReference1_C2B.WS_BakingSoapClient
-        Else
-            RecipeService_WS_Baking = New ServiceReference1.WS_BakingSoapClient
-        End If
+        RecipeService_WS_Baking = If(dtLocal.Rows(0).Item("C2B") = "1", New ServiceReference1_C2B.WS_BakingSoapClient, New ServiceReference1.WS_BakingSoapClient)
 
         'Load MachineSetting
         txt_M1_machineNo.Text = dtMachineSetting.Rows(0).Item("MachineNo")
@@ -524,7 +519,7 @@ Public Class Form1
         M4ProcName = dtMachineSetting.Rows(3).Item("ProcName")
 
         ''M1Status2
-        M1dsStatus2.ReadXml(M1xmlPathStatus2)
+        Dim unused10 = M1dsStatus2.ReadXml(M1xmlPathStatus2)
         M1dtStatus2 = M1dsStatus2.Tables("StatusTable2")
         ReDim M1szDeviceNameStatus2(M1dtStatus2.Rows.Count - 1)
 
@@ -534,7 +529,7 @@ Public Class Form1
         Next
 
         ''M2Status2
-        M2dsStatus2.ReadXml(M2xmlPathStatus2)
+        Dim unused9 = M2dsStatus2.ReadXml(M2xmlPathStatus2)
         M2dtStatus2 = M2dsStatus2.Tables("StatusTable2")
         ReDim M2szDeviceNameStatus2(M2dtStatus2.Rows.Count - 1)
 
@@ -544,7 +539,7 @@ Public Class Form1
         Next
 
         ''M3Status2
-        M3dsStatus2.ReadXml(M3xmlPathStatus2)
+        Dim unused8 = M3dsStatus2.ReadXml(M3xmlPathStatus2)
         M3dtStatus2 = M3dsStatus2.Tables("StatusTable2")
         ReDim M3szDeviceNameStatus2(M3dtStatus2.Rows.Count - 1)
 
@@ -554,7 +549,7 @@ Public Class Form1
         Next
 
         ''M4Status2
-        M4dsStatus2.ReadXml(M4xmlPathStatus2)
+        Dim unused7 = M4dsStatus2.ReadXml(M4xmlPathStatus2)
         M4dtStatus2 = M4dsStatus2.Tables("StatusTable2")
         ReDim M4szDeviceNameStatus2(M4dtStatus2.Rows.Count - 1)
 
@@ -563,10 +558,10 @@ Public Class Form1
             M4szDeviceNameStatus2(i) = M4dtStatus2.Rows(i).Item("DeviceName")
         Next
 
-        M1dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M1\tmpProduceData.xml")
-        M2dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M2\tmpProduceData.xml")
-        M3dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M3\tmpProduceData.xml")
-        M4dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M4\tmpProduceData.xml")
+        Dim unused6 = M1dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M1\tmpProduceData.xml")
+        Dim unused5 = M2dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M2\tmpProduceData.xml")
+        Dim unused4 = M3dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M3\tmpProduceData.xml")
+        Dim unused3 = M4dsTmpProduceData.ReadXml(My.Application.Info.DirectoryPath & "\M4\tmpProduceData.xml")
         M1dtTmpProduceData = M1dsTmpProduceData.Tables("tmpData")
         M2dtTmpProduceData = M2dsTmpProduceData.Tables("tmpData")
         M3dtTmpProduceData = M3dsTmpProduceData.Tables("tmpData")
@@ -611,7 +606,7 @@ Public Class Form1
             ConnectAndInitialAccessDetailsDb()
 
             Try
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
+                Dim unused2 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
             Catch ex As Exception
 
             End Try
@@ -622,32 +617,32 @@ Public Class Form1
             ConnectAndInitialAccessDetailsDb()
 
             Try
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
+                Dim unused1 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S1", "EPL Start")
             Catch ex As Exception
 
             End Try
         End If
 
-        log4net.Config.XmlConfigurator.ConfigureAndWatch(New IO.FileInfo("log4net.config"))
-        myTextLogger.Info(Me.Text & " Process Open.")
+        Dim unused = log4net.Config.XmlConfigurator.ConfigureAndWatch(New IO.FileInfo("log4net.config"))
+        myTextLogger.Info(Text & " Process Open.")
 
     End Sub
     Private Sub CheckConnectionFromPLC()
 
         If dtChEnable.Rows(0).Item("CH1") = "1" Then
-            myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(CInt(Combo_M1_StationNo.Text))
+            myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
             M1_connectPLC()
         End If
         If dtChEnable.Rows(0).Item("CH2") = "1" Then
-            myPLC_Mitsubishi_M2 = New PLC_MITSUBISHI(CInt(Combo_M2_StationNo.Text))
+            myPLC_Mitsubishi_M2 = New PLC_MITSUBISHI(Combo_M2_StationNo.Text)
             M2_connectPLC()
         End If
         If dtChEnable.Rows(0).Item("CH3") = "1" Then
-            myPLC_Mitsubishi_M3 = New PLC_MITSUBISHI(CInt(Combo_M3_StationNo.Text))
+            myPLC_Mitsubishi_M3 = New PLC_MITSUBISHI(Combo_M3_StationNo.Text)
             M3_connectPLC()
         End If
         If dtChEnable.Rows(0).Item("CH4") = "1" Then
-            myPLC_Mitsubishi_M4 = New PLC_MITSUBISHI(CInt(Combo_M4_StationNo.Text))
+            myPLC_Mitsubishi_M4 = New PLC_MITSUBISHI(Combo_M4_StationNo.Text)
             M4_connectPLC()
         End If
     End Sub
@@ -663,11 +658,10 @@ Public Class Form1
             Dim sw As Integer = 0
 
             For i = 0 To myProcess.Count - 1
-                Dim tmpPath As String = Nothing
-                tmpPath = myProcess(i).MainModule.FileName
+                Dim tmpPath As String = myProcess(i).MainModule.FileName
 
                 If tmpPath = myPath Then
-                    sw = sw + 1
+                    sw += 1
 
                     If sw = 2 Then
                         result = True
@@ -757,13 +751,14 @@ Public Class Form1
     End Function
 
     Private Sub Setup_dv_ProductionList(ByVal dv As DataGridView)
-        Dim btnColumn As New DataGridViewButtonColumn()
-        btnColumn.Name = "colDelete"
-        btnColumn.HeaderText = ""
-        btnColumn.Text = "Delete"
-        btnColumn.UseColumnTextForButtonValue = True
-        btnColumn.Width = 130
-        dv.Columns.Add(btnColumn)
+        Dim btnColumn As New DataGridViewButtonColumn With {
+            .Name = "colDelete",
+            .HeaderText = "",
+            .Text = "Delete",
+            .UseColumnTextForButtonValue = True,
+            .Width = 130
+        }
+        Dim unused = dv.Columns.Add(btnColumn)
     End Sub
 #End Region
 
@@ -792,7 +787,7 @@ Public Class Form1
 
     Private Sub btn_M1_Disconnect_Click(sender As Object, e As EventArgs) Handles btn_M1_Disconnect.Click
         Try
-            myPLC_Mitsubishi_M1.Disconnect()
+            Dim unused = myPLC_Mitsubishi_M1.Disconnect()
         Catch ex As Exception
 
         End Try
@@ -843,8 +838,8 @@ Public Class Form1
         End Try
 
         Try
-            RecipeService_WS_Baking.APMonitor(Process.GetCurrentProcess().MainModule.ModuleName, Environment.MachineName,
-                                              My.Application.Info.DirectoryPath, Now, "", Me.Text)
+            Dim unused = RecipeService_WS_Baking.APMonitor(Process.GetCurrentProcess().MainModule.ModuleName, Environment.MachineName,
+                                              My.Application.Info.DirectoryPath, Now, "", Text)
         Catch ex As Exception
             myTextLogger.Info(ex.ToString)
         End Try
@@ -882,8 +877,6 @@ Public Class Form1
 
     Private Sub btn_M1_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M1_cmd_Auth.Click
         btn_M1_cmd_Auth.Enabled = False
-
-        Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
         ReDim M1RecipeEQstate(M1tmpRow.Count - 1)
         For i = 0 To M1tmpProducingTable.Rows.Count - 1
@@ -900,17 +893,17 @@ Public Class Form1
                 If M1tmpRow.Count > 0 Then
                     Dim tmpRecipeAry() As String = Nothing
 
-                    Dim Check72 As Integer
-                    Check72 = CheckMax72(M1tmpRow)
-                    If Check72 <> 0 Then
-                        MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                        Panel_M1_Auth.Visible = False
-                        Exit Sub
-                    End If
+                    'Dim Check72 As Integer
+                    'Check72 = CheckMax72(M1tmpRow)
+                    'If Check72 <> 0 Then
+                    '    Dim unused19 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    '    Panel_M1_Auth.Visible = False
+                    '    Exit Sub
+                    'End If
 
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
-                        MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
+                        Dim unused18 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
                         Panel_M1_Auth.Visible = False
                         Exit Sub
                     End If
@@ -919,7 +912,7 @@ Public Class Form1
                     If isVisualLot(txt_M1_批號.Text) Then '虛擬批字串裡沒有"-"
                         isVisualLotM1 = True
                         Dim tmpFirstCurrPoc() As String
-                        tmpFirstCurrPoc = txt_M1_procCode.Text.Split(CChar("'"))
+                        tmpFirstCurrPoc = txt_M1_procCode.Text.Split("'")
 
                         For i = 0 To M1tmpRow.Count - 1
                             '取得Recipe
@@ -933,19 +926,15 @@ Public Class Form1
 
                             myTextLogger.Info(RecipeSpec)
                             tmpRecipeAry = Nothing
-                            tmpRecipeAry = RecipeSpec.Split(CChar(","))
+                            tmpRecipeAry = RecipeSpec.Split(",")
                             rtn_TypeName = tmpRecipeAry(3)
                             M1RecipeEQstate(i) = tmpRecipeAry(7)
 
-                            If tmpRecipeAry(1) = "False" Then
-                                isByPassM1 = False
-                            Else
-                                isByPassM1 = True
-                            End If
+                            isByPassM1 = tmpRecipeAry(1) <> "False"
 
                             Dim errorMessage = tmpRecipeAry(6)
                             If errorMessage <> "" Then
-                                MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "網頁服務器訊息:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                                Dim unused17 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "網頁服務器訊息:" & tmpRecipeAry(6), 16, "警告_Webservice")
                                 lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                                 Panel_M1_Auth.Visible = False
                                 myTextLogger.Info("Webservice:" & errorMessage)
@@ -964,7 +953,7 @@ Public Class Form1
                         For i = 0 To M1tmpRow.Count - 1
                             '取得CurrProc
                             Dim rtn_WIPinfo As DataSet
-                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M1tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M1tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
                             WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                             WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
@@ -981,32 +970,28 @@ Public Class Form1
 
                             myTextLogger.Info(RecipeSpec)
                             tmpRecipeAry = Nothing
-                            tmpRecipeAry = RecipeSpec.Split(CChar(","))
+                            tmpRecipeAry = RecipeSpec.Split(",")
                             rtn_TypeName = tmpRecipeAry(3)
 
-                            If tmpRecipeAry(1) = "False" Then
-                                isByPassM1 = False
-                            Else
-                                isByPassM1 = True
-                            End If
+                            isByPassM1 = tmpRecipeAry(1) <> "False"
 
                             '1:正常生產 2:虛擬批 3:NG
                             If tmpRecipeAry(0) <> "1" Then
-                                MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                                Dim unused16 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
                                 Panel_M1_Auth.Visible = False
                                 Exit Sub
                             End If
 
                             '比對站點
                             If Not isOkProcName(txt_M1_procCode.Text, WIPCurrPoc) Then
-                                MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                                Dim unused15 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
                                 Panel_M1_Auth.Visible = False
                                 Exit Sub
                             End If
 
                             Dim errorMessage = tmpRecipeAry(6)
                             If errorMessage <> "" Then
-                                MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                                Dim unused14 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                                 lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                                 Panel_M1_Auth.Visible = False
                                 myTextLogger.Info("Webservice:" & errorMessage)
@@ -1023,7 +1008,7 @@ Public Class Form1
                         Dim iGet As Integer
                         TmpRpIndex = CompareRpBeforeCheckin(M1recipeName, M1dtRecipe, myPLC_Mitsubishi_M1)
                         If TmpRpIndex = -1 Then
-                            MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                            Dim unused13 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                             Exit Sub
                         Else
                             'iGet = Get_QueryQntyNGOK(M1tmpRow, M1machimeName)
@@ -1037,6 +1022,9 @@ Public Class Form1
                             ''AutoCheckin
                             For i = 0 To M1tmpRow.Count - 1
                                 iGet = Get_QueryQntyNGOK(M1tmpRow(i), M1machimeName)
+                                If iGet < 0 Then
+                                    Exit Sub
+                                End If
                                 If iGet <> 1 Then '1 checkin, 2 not checkin
                                     myTextLogger.Info("AutoCheckin Continue For. " + M1tmpRow(i).Item("LotNo"))
                                     Continue For
@@ -1056,12 +1044,12 @@ Public Class Form1
                                     Else
                                         lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                         myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
-                                        MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
+                                        Dim unused12 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     End If
                                 Catch ex As Exception
-                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
+                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
                                     myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                     myTextLogger.Info(ex.ToString)
                                     Exit Sub
@@ -1081,14 +1069,14 @@ Public Class Form1
 
                             'Connect to PLC
                             'myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
-                            myPLC_Mitsubishi_M1.Disconnect()
-                            myPLC_Mitsubishi_M1.Connect()
+                            Dim unused11 = myPLC_Mitsubishi_M1.Disconnect()
+                            Dim unused10 = myPLC_Mitsubishi_M1.Connect()
 
                             If myPLC_Mitsubishi_M1.CommLineOpen = True Then
                                 If M1nowStatus = 5 Then
-                                    MsgBox("機台生產中不可設定配方.", 16, "警告")
+                                    Dim unused9 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M1nowStatus <> 8 Then
-                                    MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M1tmpRow.Count - 1
@@ -1119,9 +1107,9 @@ Public Class Form1
 
                                     If SetRecipe_SZ(M1recipeName, M1dtRecipe, M1nowTmp, myPLC_Mitsubishi_M1) Then
                                         M1SetLabelValue(isVisualLotM1)
-                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                        Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
-                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                        Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M1_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -1130,37 +1118,36 @@ Public Class Form1
                                     M1IsEXE = True
                                 End If
                             Else
-                                MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                                Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
                             End If
                         Else
-                            MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
+                            Dim unused4 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
                         End If
                     Else
-                        myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-                        MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 64, "訊息")
+                        Dim unused3 = myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
+                        Dim unused2 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 64, "訊息")
                     End If
                 Else
-                    MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
+                    Dim unused1 = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
                     Exit Sub
                 End If
 
             Catch ex As Exception
                 myTextLogger.Info(ex.ToString)
-                MsgBox(ex.ToString, 16, "訊息")
+                Dim unused = MsgBox(ex.ToString, 16, "訊息")
             End Try
 
             Panel_M1_Auth.Visible = False
 
         ElseIf M1CheckOutSW Then
-            Dim rtn_checkOutOK As String = Nothing
 
             ''檢查op權限
             If RecipeService_WS_Baking.CheckPassword(txt_M1_UID.Text, txt_M1_PWD.Text) Then 'txt_M1_UID.Text, txt_M1_PWD.Text
-                ARMS_MachinePrivilege = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M1_UID.Text, txt_M1_machineNo.Text) 'txt_M1_UID.Text
+                Dim ARMS_MachinePrivilege As DataSet = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M1_UID.Text, txt_M1_machineNo.Text)
                 If ARMS_MachinePrivilege.Tables(0).Rows(0).Item(0).ToString = "OK" Then
                     ''AutoCheckout
                     For i = 0 To M1tmpRow.Count - 1
-                        rtn_checkOutOK = Nothing
+                        Dim rtn_checkOutOK As String = Nothing
                         Try
                             rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
                                                                       M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
@@ -1220,7 +1207,7 @@ Public Class Form1
 
     Private Sub btn_M2_Disconnect_Click(sender As Object, e As EventArgs) Handles btn_M2_Disconnect.Click
         Try
-            myPLC_Mitsubishi_M2.Disconnect()
+            Dim unused = myPLC_Mitsubishi_M2.Disconnect()
         Catch ex As Exception
 
         End Try
@@ -1301,8 +1288,6 @@ Public Class Form1
 
     Private Sub btn_M2_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M2_cmd_Auth.Click
         btn_M2_cmd_Auth.Enabled = False
-
-        Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M2tmpRow(M2tmpProducingTable.Rows.Count - 1)
         ReDim M2RecipeEQstate(M2tmpRow.Count - 1)
         For i = 0 To M2tmpProducingTable.Rows.Count - 1
@@ -1311,56 +1296,49 @@ Public Class Form1
 
         If M2CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
-            Dim WIPCurrPoc As String = Nothing
-            Dim RecipeSpec As String = Nothing
 
             If M2tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
-                Dim Check72 As Integer
-                Check72 = CheckMax72(M2tmpRow)
-                If Check72 <> 0 Then
-                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                    Panel_M2_Auth.Visible = False
-                    Exit Sub
-                End If
+                'Dim Check72 As Integer
+                'Check72 = CheckMax72(M2tmpRow)
+                'If Check72 <> 0 Then
+                '    Dim unused20 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                '    Panel_M2_Auth.Visible = False
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M2tmpProducingTable) Then
-                    MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
+                    Dim unused19 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
                     Panel_M2_Auth.Visible = False
                     Exit Sub
                 End If
 
+                Dim RecipeSpec As String
                 ''檢查是否為虛擬批
                 If isVisualLot(txt_M2_批號.Text) Then '虛擬批字串裡沒有"-"
                     isVisualLotM2 = True
                     Dim tmpFirstCurrPoc() As String
-                    tmpFirstCurrPoc = txt_M2_procCode.Text.Split(CChar("'"))
+                    tmpFirstCurrPoc = txt_M2_procCode.Text.Split("'")
 
                     For i = 0 To M2tmpRow.Count - 1
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M2tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(1).Item("MachineNo"), M2machimeName + "_" + M2ReportCH, False,
                                                     txt_M2_UID.Text, txt_M2_PWD.Text) '群策層別強制0 M2tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
                         M2RecipeEQstate(i) = tmpRecipeAry(7)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM2 = False
-                        Else
-                            isByPassM2 = True
-                        End If
+                        isByPassM2 = tmpRecipeAry(1) <> "False"
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused18 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M2_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M2_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -1379,45 +1357,38 @@ Public Class Form1
                     For i = 0 To M2tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M2tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M2tmpRow(i).Item("LotNo").Remove(0, 14))
-                        WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M2tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M2tmpRow(i).Item("LotNo").Remove(0, 14))
+                        Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
-
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M2tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(1).Item("MachineNo"), M2machimeName + "_" + M2ReportCH, False,
                                                     txt_M2_UID.Text, txt_M2_PWD.Text) '群策層別強制0 M2tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM2 = False
-                        Else
-                            isByPassM2 = True
-                        End If
+                        isByPassM2 = tmpRecipeAry(1) <> "False"
 
                         '1:正常生產 2:虛擬批 3:NG
                         If tmpRecipeAry(0) <> "1" Then
-                            MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                            Dim unused17 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
                             Panel_M2_Auth.Visible = False
                             Exit Sub
                         End If
 
                         '比對站點
                         If Not isOkProcName(txt_M2_procCode.Text, WIPCurrPoc) Then
-                            MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                            Dim unused16 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
                             Panel_M2_Auth.Visible = False
                             Exit Sub
                         End If
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused15 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M2_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M2_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -1434,7 +1405,7 @@ Public Class Form1
                     Dim iGet As Integer
                     TmpRpIndex = CompareRpBeforeCheckin(M2recipeName, M2dtRecipe, myPLC_Mitsubishi_M2)
                     If TmpRpIndex = -1 Then
-                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Dim unused14 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                         Exit Sub
                     Else
                         'iGet = Get_QueryQntyNGOK(M2tmpRow, M2machimeName)
@@ -1448,6 +1419,9 @@ Public Class Form1
                         ''AutoCheckin
                         For i = 0 To M2tmpRow.Count - 1
                             iGet = Get_QueryQntyNGOK(M2tmpRow(i), M2machimeName)
+                            If iGet < 0 Then
+                                Exit Sub
+                            End If
                             If iGet <> 1 Then '1 checkin, 2 not checkin
                                 myTextLogger.Info("AutoCheckin Continue For." + M2tmpRow(i).Item("LotNo"))
                                 Continue For
@@ -1467,12 +1441,12 @@ Public Class Form1
                                 Else
                                     lab_M2_CheckInResult.Text = M2tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                     myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
-                                    MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
+                                    Dim unused13 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
                                     Panel_M2_Auth.Visible = False
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M2_CheckInResult.Text = M2tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
+                                lab_M2_CheckInResult.Text = M2tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -1493,14 +1467,14 @@ Public Class Form1
 
                             'Connect to PLC
                             'myPLC_Mitsubishi_M2 = New PLC_MITSUBISHI(Combo_M2_StationNo.Text)
-                            myPLC_Mitsubishi_M2.Disconnect()
-                            myPLC_Mitsubishi_M2.Connect()
+                            Dim unused12 = myPLC_Mitsubishi_M2.Disconnect()
+                            Dim unused11 = myPLC_Mitsubishi_M2.Connect()
 
                             If myPLC_Mitsubishi_M2.CommLineOpen = True Then
                                 If M2nowStatus = 5 Then
-                                    MsgBox("機台生產中不可設定配方.", 16, "警告")
+                                    Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M2nowStatus <> 8 Then
-                                    MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M2tmpRow.Count - 1
@@ -1530,10 +1504,10 @@ Public Class Form1
                                     RecordRecipeToLogfile(M2dtRecipe)
 
                                     If SetRecipe_SZ(M2recipeName, M2dtRecipe, M2nowTmp, myPLC_Mitsubishi_M2) Then
-                                        M2SetLabelValue(isVisualLotM2)
-                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                        Dim unused8 = M2SetLabelValue(isVisualLotM2)
+                                        Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
-                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                        Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M2_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -1542,36 +1516,35 @@ Public Class Form1
                                     M2IsEXE = True
                                 End If
                             Else
-                                MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                                Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
                             End If
 
                         Catch ex As Exception
-                            MsgBox(ex.ToString, 16, "訊息")
+                            Dim unused4 = MsgBox(ex.ToString, 16, "訊息")
                         End Try
                     Else
-                        MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
+                        Dim unused3 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
                     End If
                 Else
-                    myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M2_批號.Text, 64, "訊息")
+                    Dim unused2 = myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
+                    Dim unused1 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M2_批號.Text, 64, "訊息")
                 End If
             Else
-                MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
+                Dim unused = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
                 Exit Sub
             End If
 
             Panel_M2_Auth.Visible = False
 
         ElseIf M2CheckOutSW Then
-            Dim rtn_checkOutOK As String = Nothing
 
             ''檢查op權限
             If RecipeService_WS_Baking.CheckPassword(txt_M2_UID.Text, txt_M2_PWD.Text) Then 'txt_M2_UID.Text, txt_M2_PWD.Text
-                ARMS_MachinePrivilege = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M2_UID.Text, txt_M2_machineNo.Text) 'txt_M2_UID.Text
+                Dim ARMS_MachinePrivilege As DataSet = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M2_UID.Text, txt_M2_machineNo.Text)
                 If ARMS_MachinePrivilege.Tables(0).Rows(0).Item(0).ToString = "OK" Then
                     ''AutoCheckout
                     For i = 0 To M2tmpRow.Count - 1
-                        rtn_checkOutOK = Nothing
+                        Dim rtn_checkOutOK As String = Nothing
                         Try
                             rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(M2tmpRow(i).Item("Operator"), M2tmpRow(i).Item("PartNo"), M2tmpRow(i).Item("LotNo"),
                                                                       M2tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M2ReportCH, M2ProcName, txt_M2_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
@@ -1631,7 +1604,7 @@ Public Class Form1
 
     Private Sub btn_M3_Disconnect_Click(sender As Object, e As EventArgs) Handles btn_M3_Disconnect.Click
         Try
-            myPLC_Mitsubishi_M3.Disconnect()
+            Dim unused = myPLC_Mitsubishi_M3.Disconnect()
         Catch ex As Exception
 
         End Try
@@ -1713,8 +1686,6 @@ Public Class Form1
 
     Private Sub btn_M3_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M3_cmd_Auth.Click
         btn_M3_cmd_Auth.Enabled = False
-
-        Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M3tmpRow(M3tmpProducingTable.Rows.Count - 1)
         ReDim M3RecipeEQstate(M3tmpRow.Count - 1)
         For i = 0 To M3tmpProducingTable.Rows.Count - 1
@@ -1723,56 +1694,49 @@ Public Class Form1
 
         If M3CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
-            Dim WIPCurrPoc As String = Nothing
-            Dim RecipeSpec As String = Nothing
 
             If M3tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
-                Dim Check72 As Integer
-                Check72 = CheckMax72(M3tmpRow)
-                If Check72 <> 0 Then
-                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                    Panel_M3_Auth.Visible = False
-                    Exit Sub
-                End If
+                'Dim Check72 As Integer
+                'Check72 = CheckMax72(M3tmpRow)
+                'If Check72 <> 0 Then
+                '    Dim unused20 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                '    Panel_M3_Auth.Visible = False
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M3tmpProducingTable) Then
-                    MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
+                    Dim unused19 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
                     Panel_M3_Auth.Visible = False
                     Exit Sub
                 End If
 
+                Dim RecipeSpec As String
                 ''檢查是否為虛擬批
                 If isVisualLot(txt_M3_批號.Text) Then '虛擬批字串裡沒有"-"
                     isVisualLotM3 = True
                     Dim tmpFirstCurrPoc() As String
-                    tmpFirstCurrPoc = txt_M3_procCode.Text.Split(CChar("'"))
+                    tmpFirstCurrPoc = txt_M3_procCode.Text.Split("'")
 
                     For i = 0 To M3tmpRow.Count - 1
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M3tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(2).Item("MachineNo"), M3machimeName + "_" + M3ReportCH, False,
                                                     txt_M3_UID.Text, txt_M3_PWD.Text) '群策層別強制0 M3tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
                         M3RecipeEQstate(i) = tmpRecipeAry(7)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM3 = False
-                        Else
-                            isByPassM3 = True
-                        End If
+                        isByPassM3 = tmpRecipeAry(1) <> "False"
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused18 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M3_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M3_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -1791,45 +1755,38 @@ Public Class Form1
                     For i = 0 To M3tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M3tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M3tmpRow(i).Item("LotNo").Remove(0, 14))
-                        WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M3tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M3tmpRow(i).Item("LotNo").Remove(0, 14))
+                        Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
-
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M3tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(2).Item("MachineNo"), M3machimeName + "_" + M3ReportCH, False,
                                                     txt_M3_UID.Text, txt_M3_PWD.Text) '群策層別強制0 M3tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM3 = False
-                        Else
-                            isByPassM3 = True
-                        End If
+                        isByPassM3 = tmpRecipeAry(1) <> "False"
 
                         '1:正常生產 2:虛擬批 3:NG
                         If tmpRecipeAry(0) <> "1" Then
-                            MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                            Dim unused17 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
                             Panel_M3_Auth.Visible = False
                             Exit Sub
                         End If
 
                         '比對站點
                         If Not isOkProcName(txt_M3_procCode.Text, WIPCurrPoc) Then
-                            MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                            Dim unused16 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
                             Panel_M3_Auth.Visible = False
                             Exit Sub
                         End If
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused15 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M3_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M3_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -1846,7 +1803,7 @@ Public Class Form1
                     Dim iGet As Integer
                     TmpRpIndex = CompareRpBeforeCheckin(M3recipeName, M3dtRecipe, myPLC_Mitsubishi_M3)
                     If TmpRpIndex = -1 Then
-                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Dim unused14 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                         Exit Sub
                     Else
                         'iGet = Get_QueryQntyNGOK(M3tmpRow, M3machimeName)
@@ -1860,6 +1817,9 @@ Public Class Form1
                         ''AutoCheckin
                         For i = 0 To M3tmpRow.Count - 1
                             iGet = Get_QueryQntyNGOK(M3tmpRow(i), M3machimeName)
+                            If iGet < 0 Then
+                                Exit Sub
+                            End If
                             If iGet <> 1 Then '1 checkin, 2 not checkin
                                 myTextLogger.Info("AutoCheckin Continue For." + M3tmpRow(i).Item("LotNo"))
                                 Continue For
@@ -1879,12 +1839,12 @@ Public Class Form1
                                 Else
                                     lab_M3_CheckInResult.Text = M3tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                     myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
-                                    MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
+                                    Dim unused13 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
                                     Panel_M3_Auth.Visible = False
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M3_CheckInResult.Text = M3tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
+                                lab_M3_CheckInResult.Text = M3tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -1905,14 +1865,14 @@ Public Class Form1
 
                             'Connect to PLC
                             'myPLC_Mitsubishi_M3 = New PLC_MITSUBISHI(Combo_M3_StationNo.Text)
-                            myPLC_Mitsubishi_M3.Disconnect()
-                            myPLC_Mitsubishi_M3.Connect()
+                            Dim unused12 = myPLC_Mitsubishi_M3.Disconnect()
+                            Dim unused11 = myPLC_Mitsubishi_M3.Connect()
 
                             If myPLC_Mitsubishi_M3.CommLineOpen = True Then
                                 If M3nowStatus = 5 Then
-                                    MsgBox("機台生產中不可設定配方.", 16, "警告")
+                                    Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M3nowStatus <> 8 Then
-                                    MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M3tmpRow.Count - 1
@@ -1942,10 +1902,10 @@ Public Class Form1
                                     RecordRecipeToLogfile(M3dtRecipe)
 
                                     If SetRecipe_SZ(M3recipeName, M3dtRecipe, M3nowTmp, myPLC_Mitsubishi_M3) Then
-                                        M3SetLabelValue(isVisualLotM3)
-                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                        Dim unused8 = M3SetLabelValue(isVisualLotM3)
+                                        Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
-                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                        Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M3_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -1954,36 +1914,35 @@ Public Class Form1
                                     M3IsEXE = True
                                 End If
                             Else
-                                MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                                Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
                             End If
 
                         Catch ex As Exception
-                            MsgBox(ex.ToString, 16, "訊息")
+                            Dim unused4 = MsgBox(ex.ToString, 16, "訊息")
                         End Try
                     Else
-                        MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
+                        Dim unused3 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
                     End If
                 Else
-                    myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M3_批號.Text, 64, "訊息")
+                    Dim unused2 = myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
+                    Dim unused1 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M3_批號.Text, 64, "訊息")
                 End If
             Else
-                MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
+                Dim unused = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
                 Exit Sub
             End If
 
             Panel_M3_Auth.Visible = False
 
         ElseIf M3CheckOutSW Then
-            Dim rtn_checkOutOK As String = Nothing
 
             ''檢查op權限
             If RecipeService_WS_Baking.CheckPassword(txt_M3_UID.Text, txt_M3_PWD.Text) Then 'txt_M3_UID.Text, txt_M3_PWD.Text
-                ARMS_MachinePrivilege = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M3_UID.Text, txt_M3_machineNo.Text) 'txt_M3_UID.Text
+                Dim ARMS_MachinePrivilege As DataSet = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M3_UID.Text, txt_M3_machineNo.Text)
                 If ARMS_MachinePrivilege.Tables(0).Rows(0).Item(0).ToString = "OK" Then
                     ''AutoCheckout
                     For i = 0 To M3tmpRow.Count - 1
-                        rtn_checkOutOK = Nothing
+                        Dim rtn_checkOutOK As String = Nothing
                         Try
                             rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(M3tmpRow(i).Item("Operator"), M3tmpRow(i).Item("PartNo"), M3tmpRow(i).Item("LotNo"),
                                                                       M3tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M3ReportCH, M3ProcName, txt_M3_procCode.Text) ', dtUnimicronInsertEPLAlertSpecLog
@@ -2043,7 +2002,7 @@ Public Class Form1
 
     Private Sub btn_M4_Disconnect_Click(sender As Object, e As EventArgs) Handles btn_M4_Disconnect.Click
         Try
-            myPLC_Mitsubishi_M4.Disconnect()
+            Dim unused = myPLC_Mitsubishi_M4.Disconnect()
         Catch ex As Exception
 
         End Try
@@ -2125,8 +2084,6 @@ Public Class Form1
 
     Private Sub btn_M4_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M4_cmd_Auth.Click
         btn_M4_cmd_Auth.Enabled = False
-
-        Dim ARMS_MachinePrivilege As DataSet = Nothing
         ReDim M4tmpRow(M4tmpProducingTable.Rows.Count - 1)
         ReDim M4RecipeEQstate(M4tmpRow.Count - 1)
         For i = 0 To M4tmpProducingTable.Rows.Count - 1
@@ -2135,56 +2092,49 @@ Public Class Form1
 
         If M4CheckInSW Then
             Dim rtn_checkInOK As String = Nothing
-            Dim WIPCurrPoc As String = Nothing
-            Dim RecipeSpec As String = Nothing
 
             If M4tmpRow.Count > 0 Then
                 Dim tmpRecipeAry() As String = Nothing
 
-                Dim Check72 As Integer
-                Check72 = CheckMax72(M4tmpRow)
-                If Check72 <> 0 Then
-                    MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                    Panel_M4_Auth.Visible = False
-                    Exit Sub
-                End If
+                'Dim Check72 As Integer
+                'Check72 = CheckMax72(M4tmpRow)
+                'If Check72 <> 0 Then
+                '    Dim unused20 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                '    Panel_M4_Auth.Visible = False
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M4tmpProducingTable) Then
-                    MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
+                    Dim unused19 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
                     Panel_M4_Auth.Visible = False
                     Exit Sub
                 End If
 
+                Dim RecipeSpec As String
                 ''檢查是否為虛擬批
                 If isVisualLot(txt_M4_批號.Text) Then '虛擬批字串裡沒有"-"
                     isVisualLotM4 = True
                     Dim tmpFirstCurrPoc() As String
-                    tmpFirstCurrPoc = txt_M4_procCode.Text.Split(CChar("'"))
+                    tmpFirstCurrPoc = txt_M4_procCode.Text.Split("'")
 
                     For i = 0 To M4tmpRow.Count - 1
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M4tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(3).Item("MachineNo"), M4machimeName + "_" + M4ReportCH, False,
                                                     txt_M4_UID.Text, txt_M4_PWD.Text) '群策層別強制0 M4tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
                         M4RecipeEQstate(i) = tmpRecipeAry(7)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM4 = False
-                        Else
-                            isByPassM4 = True
-                        End If
+                        isByPassM4 = tmpRecipeAry(1) <> "False"
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused18 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M4_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M4_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -2203,45 +2153,38 @@ Public Class Form1
                     For i = 0 To M4tmpRow.Count - 1
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((M4tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M4tmpRow(i).Item("LotNo").Remove(0, 14))
-                        WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M4tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M4tmpRow(i).Item("LotNo").Remove(0, 14))
+                        Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
                         WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
-
-                        '取得Recipe
-                        Dim rtn_TypeName As String = Nothing
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M4tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, WIPCurrPoc,
                                                     dtMachineSetting.Rows(3).Item("MachineNo"), M4machimeName + "_" + M4ReportCH, False,
                                                     txt_M4_UID.Text, txt_M4_PWD.Text) '群策層別強制0 M4tmpRow(i).Item("LotNo").Remove(0, 14)
 
                         myTextLogger.Info(RecipeSpec)
-                        tmpRecipeAry = Nothing
-                        tmpRecipeAry = RecipeSpec.Split(CChar(","))
-                        rtn_TypeName = tmpRecipeAry(3)
+                        tmpRecipeAry = RecipeSpec.Split(",")
+                        '取得Recipe
+                        Dim rtn_TypeName As String = tmpRecipeAry(3)
 
-                        If tmpRecipeAry(1) = "False" Then
-                            isByPassM4 = False
-                        Else
-                            isByPassM4 = True
-                        End If
+                        isByPassM4 = tmpRecipeAry(1) <> "False"
 
                         '1:正常生產 2:虛擬批 3:NG
                         If tmpRecipeAry(0) <> "1" Then
-                            MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                            Dim unused17 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
                             Panel_M4_Auth.Visible = False
                             Exit Sub
                         End If
 
                         '比對站點
                         If Not isOkProcName(txt_M4_procCode.Text, WIPCurrPoc) Then
-                            MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                            Dim unused16 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
                             Panel_M4_Auth.Visible = False
                             Exit Sub
                         End If
 
                         Dim errorMessage = tmpRecipeAry(6)
                         If errorMessage <> "" Then
-                            MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                            Dim unused15 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
                             lab_M4_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
                             Panel_M4_Auth.Visible = False
                             myTextLogger.Info("Webservice:" & errorMessage)
@@ -2258,7 +2201,7 @@ Public Class Form1
                     Dim iGet As Integer
                     TmpRpIndex = CompareRpBeforeCheckin(M4recipeName, M4dtRecipe, myPLC_Mitsubishi_M4)
                     If TmpRpIndex = -1 Then
-                        MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                        Dim unused14 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                         Exit Sub
                     Else
                         'iGet = Get_QueryQntyNGOK(M4tmpRow, M4machimeName)
@@ -2272,6 +2215,9 @@ Public Class Form1
                         ''AutoCheckin
                         For i = 0 To M4tmpRow.Count - 1
                             iGet = Get_QueryQntyNGOK(M4tmpRow(i), M4machimeName)
+                            If iGet < 0 Then
+                                Exit Sub
+                            End If
                             If iGet <> 1 Then '1 checkin, 2 not checkin
                                 myTextLogger.Info("AutoCheckin Continue For." + M4tmpRow(i).Item("LotNo"))
                                 Continue For
@@ -2291,12 +2237,12 @@ Public Class Form1
                                 Else
                                     lab_M4_CheckInResult.Text = M4tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
                                     myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
-                                    MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
+                                    Dim unused13 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
                                     Panel_M4_Auth.Visible = False
                                     Exit Sub
                                 End If
                             Catch ex As Exception
-                                lab_M4_CheckInResult.Text = M4tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinException:" + ex.ToString
+                                lab_M4_CheckInResult.Text = M4tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
                                 myTextLogger.Info("CheckinException " & rtn_checkInOK)
                                 myTextLogger.Info(ex.ToString)
                                 Exit Sub
@@ -2317,14 +2263,14 @@ Public Class Form1
 
                             'Connect to PLC
                             'myPLC_Mitsubishi_M4 = New PLC_MITSUBISHI(Combo_M4_StationNo.Text)
-                            myPLC_Mitsubishi_M4.Disconnect()
-                            myPLC_Mitsubishi_M4.Connect()
+                            Dim unused12 = myPLC_Mitsubishi_M4.Disconnect()
+                            Dim unused11 = myPLC_Mitsubishi_M4.Connect()
 
                             If myPLC_Mitsubishi_M4.CommLineOpen = True Then
                                 If M4nowStatus = 5 Then
-                                    MsgBox("機台生產中不可設定配方.", 16, "警告")
+                                    Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M4nowStatus <> 8 Then
-                                    MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M4tmpRow.Count - 1
@@ -2354,10 +2300,10 @@ Public Class Form1
                                     RecordRecipeToLogfile(M4dtRecipe)
 
                                     If SetRecipe_SZ(M4recipeName, M4dtRecipe, M4nowTmp, myPLC_Mitsubishi_M4) Then
-                                        M4SetLabelValue(isVisualLotM4)
-                                        MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                        Dim unused8 = M4SetLabelValue(isVisualLotM4)
+                                        Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
                                     Else
-                                        MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                        Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                                         Panel_M4_Auth.Visible = False
                                         Exit Sub
                                     End If
@@ -2366,36 +2312,35 @@ Public Class Form1
                                     M4IsEXE = True
                                 End If
                             Else
-                                MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                                Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
                             End If
 
                         Catch ex As Exception
-                            MsgBox(ex.ToString, 16, "訊息")
+                            Dim unused4 = MsgBox(ex.ToString, 16, "訊息")
                         End Try
                     Else
-                        MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", CType(64, MsgBoxStyle), "訊息")
+                        Dim unused3 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
                     End If
                 Else
-                    myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
-                    MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M4_批號.Text, 64, "訊息")
+                    Dim unused2 = myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
+                    Dim unused1 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M4_批號.Text, 64, "訊息")
                 End If
             Else
-                MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
+                Dim unused = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
                 Exit Sub
             End If
 
             Panel_M4_Auth.Visible = False
 
         ElseIf M4CheckOutSW Then
-            Dim rtn_checkOutOK As String = Nothing
 
             ''檢查op權限
             If RecipeService_WS_Baking.CheckPassword(txt_M4_UID.Text, txt_M4_PWD.Text) Then 'txt_M4_UID.Text, txt_M4_PWD.Text
-                ARMS_MachinePrivilege = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M4_UID.Text, txt_M4_machineNo.Text) 'txt_M4_UID.Text
+                Dim ARMS_MachinePrivilege As DataSet = RecipeService_WS_QuerySql.ARMS_MachinePrivilege(txt_M4_UID.Text, txt_M4_machineNo.Text)
                 If ARMS_MachinePrivilege.Tables(0).Rows(0).Item(0).ToString = "OK" Then
                     ''AutoCheckout
                     For i = 0 To M4tmpRow.Count - 1
-                        rtn_checkOutOK = Nothing
+                        Dim rtn_checkOutOK As String = Nothing
                         Try
                             rtn_checkOutOK = myUtmcWebService.webserviceCheckOut(M4tmpRow(i).Item("Operator"), M4tmpRow(i).Item("PartNo"), M4tmpRow(i).Item("LotNo"),
                                                                       M4tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M4ReportCH, M4ProcName, txt_M4_procCode.Text) 'dtUnimicronInsertEPLAlertSpecLog
@@ -2452,7 +2397,7 @@ Public Class Form1
         Dim M1xmlPathDataCsv As String = "M1\DataCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M1dsDataCsv.Clear()
-        M1dsDataCsv.ReadXml(M1xmlPathDataCsv)
+        Dim unused = M1dsDataCsv.ReadXml(M1xmlPathDataCsv)
         Dim dtDataCsv As DataTable = M1dsDataCsv.Tables("tb1")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M1)
 
@@ -2468,7 +2413,7 @@ Public Class Form1
 
         '清除dataset, 避免被上一次讀取影響
         M1dsEventCsv.Clear()
-        M1dsEventCsv.ReadXml(M1xmlPathEventCsv)
+        Dim unused = M1dsEventCsv.ReadXml(M1xmlPathEventCsv)
         Dim dtEventCsv As DataTable = M1dsEventCsv.Tables("tb1")
 
         gv_M1_showEvent.DataSource = M1dsEventCsv.Tables("tb1")
@@ -2480,7 +2425,7 @@ Public Class Form1
         Dim M1xmlPathAlarmCsv As String = "M1\AlarmTableSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M1dsAlarmCsv.Clear()
-        M1dsAlarmCsv.ReadXml(M1xmlPathAlarmCsv)
+        Dim unused = M1dsAlarmCsv.ReadXml(M1xmlPathAlarmCsv)
         Dim dtAlarmCsv As DataTable = M1dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M1)
         ReDim M1AlarmOldStatus(M1dsAlarmCsv.Tables(0).Rows.Count - 1)
@@ -2495,7 +2440,7 @@ Public Class Form1
         Dim M1xmlPathStatusCsv As String = "M1\StatusSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M1dsStatusCsv.Clear()
-        M1dsStatusCsv.ReadXml(M1xmlPathStatusCsv)
+        Dim unused = M1dsStatusCsv.ReadXml(M1xmlPathStatusCsv)
         Dim dtStatusCsv As DataTable = M1dsStatusCsv.Tables("StatusTable")
 
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M1)
@@ -2534,18 +2479,20 @@ Public Class Form1
 
     End Function
     Private Sub UpdateM1MornitorbyDataCsv()
-
-        Dim M1szDeviceNameData() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-        Dim M1resultValueData() As Short = Nothing    'PLC回傳值
-
         Dim dtDataCsv As DataTable = M1dsDataCsv.Tables("tb1")
-        ReDim M1szDeviceNameData(dtDataCsv.Rows.Count - 1)
+
+        Dim M1szDeviceNameData As String()
+
+        Dim unused1 As String()
+        ReDim unused1(dtDataCsv.Rows.Count - 1)
 
         M1szDeviceNameData = GetDeviceNameFromCsvTable(dtDataCsv)
 
+
+        Dim M1resultValueData As Short()
         'PLC_MITSUBISHI_ReadDeviceRandom
         ReDim M1resultValueData(M1szDeviceNameData.Count - 1)
-        myPLC_Mitsubishi_M1.ReadDeviceRandom(M1szDeviceNameData, M1resultValueData)
+        Dim unused = myPLC_Mitsubishi_M1.ReadDeviceRandom(M1szDeviceNameData, M1resultValueData)
 
     End Sub
     Private Sub UpdateM1MornitorbyStatusCsv()
@@ -2563,7 +2510,7 @@ Public Class Form1
 
         Dim dtDataCsv As DataTable = M1dsDataCsv.Tables("tb1")
         Dim dtStatusCsv As DataTable = M1dsStatusCsv.Tables("StatusTable")
-        Dim ProducingSW As Boolean = False
+        Dim ProducingSW As Boolean
 
         If M1nowStatus = 5 Or M1nowStatus = 7 Then
             FillLotInformationToDataCsvTable_M1()
@@ -2742,7 +2689,7 @@ Public Class Form1
 
     Private Sub M1nowTmpNowSection()
 
-        myPLC_Mitsubishi_M1.ReadDeviceRandom(M1szDeviceNameStatus2, M1resultValueStatus2)
+        Dim unused5 = myPLC_Mitsubishi_M1.ReadDeviceRandom(M1szDeviceNameStatus2, M1resultValueStatus2)
 
         'D4556: PC防呆機制,確認條件OK (1:可以啟動 2:不可啟動)
         Dim StartBakeAllowed As Short = M1resultValueStatus2(1)
@@ -2757,11 +2704,7 @@ Public Class Form1
             dv_M1_ProductionList.Enabled = False
             btn_M1_checkOK.Enabled = False
             btn_M1_EnforcingCheckout.Enabled = False
-            If txt_M1_料號.Text = "gp" Then
-                btn_M1_AddDataToProductionList.Enabled = True
-            Else
-                btn_M1_AddDataToProductionList.Enabled = False
-            End If
+            btn_M1_AddDataToProductionList.Enabled = txt_M1_料號.Text = "gp"
         Else
             dv_M1_ProductionList.Enabled = True
             btn_M1_checkOK.Enabled = True
@@ -2787,7 +2730,7 @@ Public Class Form1
                 M1IsEXE = False
                 ''ProcessStart 要多批
                 For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.StartProcess(M1tmpRow(i).Item("LotNo"), txt_M1_UID.Text, M1tmpRow(i).Item("CheckinMachineNo"),
+                    Dim unused4 = RecipeService_WS_Baking.StartProcess(M1tmpRow(i).Item("LotNo"), txt_M1_UID.Text, M1tmpRow(i).Item("CheckinMachineNo"),
                             M1machimeName + "_" + M1ReportCH, M1recipeName, M1RecipeEQstate(i), Now)
                 Next
 
@@ -2822,12 +2765,12 @@ Public Class Form1
         Try
             If PCConnection = 1 And pEPL_State_CH1 = 0 Then
                 pEPL_State_CH1 = 1
-                myPLC_Mitsubishi_M1.SetDevice("M4559", 1)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M1ReportCH, "S3", "EPL LoaderONLine")
+                Dim unused3 = myPLC_Mitsubishi_M1.SetDevice("M4559", 1)
+                Dim unused2 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M1ReportCH, "S3", "EPL LoaderONLine")
             ElseIf PCConnection = 0 And pEPL_State_CH1 = 1 Then
                 pEPL_State_CH1 = 0
-                myPLC_Mitsubishi_M1.SetDevice("M4559", 0)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M1ReportCH, "S4", "EPL LoaderOFFLine")
+                Dim unused1 = myPLC_Mitsubishi_M1.SetDevice("M4559", 0)
+                Dim unused = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M1ReportCH, "S4", "EPL LoaderOFFLine")
             End If
         Catch ex As Exception
 
@@ -2837,10 +2780,10 @@ Public Class Form1
     Private Sub UpdateM1tmpAndSection()
 
         Dim M1nowSection As Short
-        M1nowTmp = (M1resultValueStatus2(6) * TemperatureMagnify)
+        M1nowTmp = M1resultValueStatus2(6) * TemperatureMagnify
         M1nowSection = M1resultValueStatus2(7)
         M1nowStatus = M1resultValueStatus2(0)
-        lab_M1_nowTmpNowSection.Text = "目前溫度: " + (M1nowTmp).ToString + "  目前段數: " + (M1nowSection).ToString + " 使用段數: " + (M1useSection).ToString
+        lab_M1_nowTmpNowSection.Text = "目前溫度: " + M1nowTmp.ToString + "  目前段數: " + M1nowSection.ToString + " 使用段數: " + M1useSection.ToString
 
     End Sub
     Private Sub SetM1StartBakeAllowed(ByVal StartBakeAllowed As Short)
@@ -2867,9 +2810,9 @@ Public Class Form1
                     InitD700List()
                     Dim i = CompareD700(M1dtRecipe, myPLC_Mitsubishi_M1, D700RpList)
                     If i = 0 Then
-                        WaitAutoRun(myPLC_Mitsubishi_M1) '自動啟動烤箱
+                        Dim unused4 = WaitAutoRun(myPLC_Mitsubishi_M1) '自動啟動烤箱
                     Else
-                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Dim unused3 = MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     End If
                 End If
             End If
@@ -2879,9 +2822,8 @@ Public Class Form1
         End Try
 
         If (M1_M718 = 1 And StartBakeAllowed = 1) OrElse (PLCEndingbyPorgram = 1 And StartBakeAllowed = 1) OrElse M1_M719 = 1 Then
-            myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2
-            StartBakeAllowed = 2
-            myPLC_Mitsubishi_M1.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
+            Dim unused2 = myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2
+            Dim unused1 = myPLC_Mitsubishi_M1.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
             myTextLogger.Info("M1 FINISH M7500 ON.")
             'RecipeService_WS_Baking.EndProcess(txt_M1_machineNo.Text, M1ReportCH)
             Dim EndProcessLot As String
@@ -2907,7 +2849,7 @@ Public Class Form1
                                 AutoCheckoutWhenProcessEnd(M1tmpProducingTable,
                                 txt_M1_procCode.Text, M1ReportCH, M1ProcName, txt_M1_machineNo.Text)
 
-                            myPLC_Mitsubishi_M1.SetDevice("M7500", 0)
+                            Dim unused = myPLC_Mitsubishi_M1.SetDevice("M7500", 0)
                             myTextLogger.Info("M1 FINISH M7500 OFF.")
                         End If
                     Next
@@ -2937,7 +2879,7 @@ Public Class Form1
             'End If
 
             If MachineStatus <> 0 Then
-                myPLC_Mitsubishi_M1.SetDevice("D4558", 0) 'D4558歸零
+                Dim unused = myPLC_Mitsubishi_M1.SetDevice("D4558", 0) 'D4558歸零
 
             End If
 
@@ -2949,20 +2891,20 @@ Public Class Form1
             'RecipeService_WS_Baking.EndProcess(txt_M1_machineNo.Text, M1ReportCH)
             If M1tmpRow.Count > 0 Then
                 For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+                    Dim unused3 = RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
                 Next
             End If
             myTextLogger.Info(txt_M1_machineNo.Text & M1ReportCH & " EndProcess 機台逾時啟動")
-            myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2        
-        ElseIf (MachineStatus = 2 AndAlso M1_M208 = 0) Then '生產結束前異常中斷
+            Dim unused2 = myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2        
+        ElseIf MachineStatus = 2 AndAlso M1_M208 = 0 Then '生產結束前異常中斷
             'RecipeService_WS_Baking.EndProcess(txt_M1_machineNo.Text, M1ReportCH)
             If M1tmpRow.Count > 0 Then
                 For i = 0 To M1tmpRow.Count - 1
-                    RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+                    Dim unused1 = RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), M1machimeName + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
                 Next
             End If
             myTextLogger.Info(txt_M1_machineNo.Text & M1ReportCH & " EndProcess 生產結束前異常中斷" & txt_M1_批號.Text)
-            myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2           
+            Dim unused = myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2           
         End If
     End Sub
     Private Sub CheckM1SelectRecipeNumber(ByVal StartBakeAllowed As Short)
@@ -2971,8 +2913,8 @@ Public Class Form1
 
         '改由btn_M1_checkOK_Click取代
         If StartBakeAllowed = 1 And isByPassM1 = False And M1SelectRecipeNumber <> 1 Then
-            myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2
-            MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
+            Dim unused1 = myPLC_Mitsubishi_M1.SetDevice("D4556", 2) 'PLC防呆1→2
+            Dim unused = MsgBox("機台使用程式被修改,請改回程式1." & vbCrLf & "Please set to recipe 1.", 16, "警告")
         End If
 
     End Sub
@@ -3000,7 +2942,7 @@ Public Class Form1
         Dim M2xmlPathDataCsv As String = "M2\DataCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M2dsDataCsv.Clear()
-        M2dsDataCsv.ReadXml(M2xmlPathDataCsv)
+        Dim unused = M2dsDataCsv.ReadXml(M2xmlPathDataCsv)
         Dim dtDataCsv As DataTable = M2dsDataCsv.Tables("tb1")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M2)
 
@@ -3015,7 +2957,7 @@ Public Class Form1
         Dim M2xmlPathEventCsv As String = "M2\EventCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M2dsEventCsv.Clear()
-        M2dsEventCsv.ReadXml(M2xmlPathEventCsv)
+        Dim unused = M2dsEventCsv.ReadXml(M2xmlPathEventCsv)
 
         Dim dtEventCsv As DataTable = M2dsEventCsv.Tables("tb1")
 
@@ -3027,7 +2969,7 @@ Public Class Form1
         Dim M2xmlPathAlarmCsv As String = "M2\AlarmTableSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M2dsAlarmCsv.Clear()
-        M2dsAlarmCsv.ReadXml(M2xmlPathAlarmCsv)
+        Dim unused = M2dsAlarmCsv.ReadXml(M2xmlPathAlarmCsv)
 
         Dim dtAlarmCsv As DataTable = M2dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M2)
@@ -3040,7 +2982,7 @@ Public Class Form1
         Dim M2xmlPathStatusCsv As String = "M2\StatusSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M2dsStatusCsv.Clear()
-        M2dsStatusCsv.ReadXml(M2xmlPathStatusCsv)
+        Dim unused = M2dsStatusCsv.ReadXml(M2xmlPathStatusCsv)
         Dim dtStatusCsv As DataTable = M2dsStatusCsv.Tables("StatusTable")
 
 
@@ -3060,18 +3002,19 @@ Public Class Form1
     End Sub
 
     Private Sub UpdateM2MornitorbyDataCsv()
-        ''Data
-        Dim M2szDeviceNameData() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-        Dim M2resultValueData() As Short = Nothing    'PLC回傳值
-
         Dim dtDataCsv As DataTable = M2dsDataCsv.Tables("tb1")
-        ReDim M2szDeviceNameData(dtDataCsv.Rows.Count - 1)
+        ''Data
+        Dim M2szDeviceNameData As String()
+
+        Dim unused1 As String()
+        ReDim unused1(dtDataCsv.Rows.Count - 1)
 
         M2szDeviceNameData = GetDeviceNameFromCsvTable(dtDataCsv)
 
+        Dim M2resultValueData As Short()
         'PLC_MITSUBISHI_ReadDeviceRandom
         ReDim M2resultValueData(M2szDeviceNameData.Count - 1)
-        myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameData, M2resultValueData)
+        Dim unused = myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameData, M2resultValueData)
     End Sub
     Private Sub UpdateM2MornitorbyStatusCsv()
         ''Status
@@ -3100,7 +3043,7 @@ Public Class Form1
 
         Dim dtDataCsv As DataTable = M2dsDataCsv.Tables("tb1")
         Dim dtStatusCsv As DataTable = M2dsStatusCsv.Tables(0)
-        Dim ProducingSW As Boolean = False
+        Dim ProducingSW As Boolean
 
         If M2nowStatus = 5 Or M2nowStatus = 7 Then
             FillLotInformationToDataCsvTable_M2()
@@ -3165,11 +3108,11 @@ Public Class Form1
 
     Private Sub M2nowTmpNowSection()
 
-        myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameStatus2, M2resultValueStatus2)
-        M2nowTmp = (M2resultValueStatus2(6) * TemperatureMagnify)
+        Dim unused15 = myPLC_Mitsubishi_M2.ReadDeviceRandom(M2szDeviceNameStatus2, M2resultValueStatus2)
+        M2nowTmp = M2resultValueStatus2(6) * TemperatureMagnify
         M2nowSection = M2resultValueStatus2(7)
         M2nowStatus = M2resultValueStatus2(0)
-        lab_M2_nowTmpNowSection.Text = "目前溫度: " + (M2nowTmp).ToString + "  目前段數: " + (M2nowSection).ToString + " 使用段數: " + (M2useSection).ToString
+        lab_M2_nowTmpNowSection.Text = "目前溫度: " + M2nowTmp.ToString + "  目前段數: " + M2nowSection.ToString + " 使用段數: " + M2useSection.ToString
 
         M2_D4556 = M2resultValueStatus2(1)
         M2_D4557 = M2resultValueStatus2(2)
@@ -3196,9 +3139,9 @@ Public Class Form1
                     InitD700List()
                     Dim i = CompareD700(M2dtRecipe, myPLC_Mitsubishi_M2, D700RpList)
                     If i = 0 Then
-                        WaitAutoRun(myPLC_Mitsubishi_M2) '自動啟動烤箱
+                        Dim unused14 = WaitAutoRun(myPLC_Mitsubishi_M2) '自動啟動烤箱
                     Else
-                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Dim unused13 = MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     End If
                 End If
             End If
@@ -3211,11 +3154,7 @@ Public Class Form1
             dv_M2_ProductionList.Enabled = False
             btn_M2_checkOK.Enabled = False
             btn_M2_EnforcingCheckout.Enabled = False
-            If txt_M2_料號.Text = "gp" Then
-                btn_M2_AddDataToProductionList.Enabled = True
-            Else
-                btn_M2_AddDataToProductionList.Enabled = False
-            End If
+            btn_M2_AddDataToProductionList.Enabled = txt_M2_料號.Text = "gp"
         Else
             dv_M2_ProductionList.Enabled = True
             btn_M2_checkOK.Enabled = True
@@ -3226,9 +3165,9 @@ Public Class Form1
         If M2_D4559 = 1 Then
             'PLC卡控
             If (M2_M718 = 1 And M2_D4556 = 1) OrElse (M2_D4557 = 1 And M2_D4556 = 1) OrElse M2_M719 = 1 Then
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
+                Dim unused12 = myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
                 M2_D4556 = 2
-                myPLC_Mitsubishi_M2.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
+                Dim unused11 = myPLC_Mitsubishi_M2.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M2 FINISH M7500 ON.")
                 'RecipeService_WS_Baking.EndProcess(txt_M2_machineNo.Text, M2ReportCH)
                 Dim EndProcessLot As String
@@ -3254,7 +3193,7 @@ Public Class Form1
                                 AutoCheckoutWhenProcessEnd(M2tmpProducingTable,
                                 txt_M2_procCode.Text, M2ReportCH, M2ProcName, txt_M2_machineNo.Text)
 
-                                myPLC_Mitsubishi_M2.SetDevice("M7500", 0)
+                                Dim unused10 = myPLC_Mitsubishi_M2.SetDevice("M7500", 0)
                                 myTextLogger.Info("M2 FINISH M7500 OFF.")
                             End If
                         Next
@@ -3279,20 +3218,20 @@ Public Class Form1
                 'RecipeService_WS_Baking.EndProcess(txt_M2_machineNo.Text, M2ReportCH)
                 If M2tmpRow.Count > 0 Then
                     For i = 0 To M2tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M2tmpRow(i).Item("CheckinMachineNo"), M2machimeName + "_" + M2ReportCH, M2tmpRow(i).Item("LotNo"), Now)
+                        Dim unused9 = RecipeService_WS_Baking.EndProcessLot(M2tmpRow(i).Item("CheckinMachineNo"), M2machimeName + "_" + M2ReportCH, M2tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M2_machineNo.Text & M2ReportCH & " EndProcess 機台逾時啟動")
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
-            ElseIf (M2_D4558 = 2 AndAlso M2_M208 = 0) Then '生產結束前異常中斷
+                Dim unused8 = myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2
+            ElseIf M2_D4558 = 2 AndAlso M2_M208 = 0 Then '生產結束前異常中斷
                 'RecipeService_WS_Baking.EndProcess(txt_M2_machineNo.Text, M2ReportCH)
                 If M2tmpRow.Count > 0 Then
                     For i = 0 To M2tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M2tmpRow(i).Item("CheckinMachineNo"), M2machimeName + "_" + M2ReportCH, M2tmpRow(i).Item("LotNo"), Now)
+                        Dim unused7 = RecipeService_WS_Baking.EndProcessLot(M2tmpRow(i).Item("CheckinMachineNo"), M2machimeName + "_" + M2ReportCH, M2tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M2_machineNo.Text & M2ReportCH & " EndProcess 生產結束前異常中斷" & txt_M2_批號.Text)
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2             
+                Dim unused6 = myPLC_Mitsubishi_M2.SetDevice("D4556", 2) 'PLC防呆1→2             
             End If
 
             If M2_D4556 <> 1 Then 'Default 2
@@ -3301,7 +3240,7 @@ Public Class Form1
                 'End If
 
                 If M2_D4558 <> 0 Then
-                    myPLC_Mitsubishi_M2.SetDevice("D4558", 0) 'D4558歸零
+                    Dim unused5 = myPLC_Mitsubishi_M2.SetDevice("D4558", 0) 'D4558歸零
                 End If
             End If
 
@@ -3317,7 +3256,7 @@ Public Class Form1
                 M2IsEXE = False
 
                 For i = 0 To M2tmpRow.Count - 1
-                    RecipeService_WS_Baking.StartProcess(M2tmpRow(i).Item("LotNo"), txt_M2_UID.Text, M2tmpRow(i).Item("CheckinMachineNo"),
+                    Dim unused4 = RecipeService_WS_Baking.StartProcess(M2tmpRow(i).Item("LotNo"), txt_M2_UID.Text, M2tmpRow(i).Item("CheckinMachineNo"),
                             M2machimeName + "_" + M2ReportCH, M2recipeName, M2RecipeEQstate(i), Now)
                 Next
 
@@ -3352,12 +3291,12 @@ Public Class Form1
         Try
             If M2_D4559 = 1 And pEPL_State_CH2 = 0 Then
                 pEPL_State_CH2 = 1
-                myPLC_Mitsubishi_M2.SetDevice("M4559", 1)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M2ReportCH, "S3", "EPL LoaderONLine")
+                Dim unused3 = myPLC_Mitsubishi_M2.SetDevice("M4559", 1)
+                Dim unused2 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M2ReportCH, "S3", "EPL LoaderONLine")
             ElseIf M2_D4559 = 0 And pEPL_State_CH2 = 1 Then
                 pEPL_State_CH2 = 0
-                myPLC_Mitsubishi_M2.SetDevice("M4559", 0)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M2ReportCH, "S4", "EPL LoaderOFFLine")
+                Dim unused1 = myPLC_Mitsubishi_M2.SetDevice("M4559", 0)
+                Dim unused = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M2ReportCH, "S4", "EPL LoaderOFFLine")
             End If
         Catch ex As Exception
 
@@ -3389,7 +3328,7 @@ Public Class Form1
         Dim M3xmlPathDataCsv As String = "M3\DataCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M3dsDataCsv.Clear()
-        M3dsDataCsv.ReadXml(M3xmlPathDataCsv)
+        Dim unused = M3dsDataCsv.ReadXml(M3xmlPathDataCsv)
         Dim dtDataCsv As DataTable = M3dsDataCsv.Tables("tb1")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M3)
 
@@ -3404,7 +3343,7 @@ Public Class Form1
         Dim M3xmlPathEventCsv As String = "M3\EventCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M3dsEventCsv.Clear()
-        M3dsEventCsv.ReadXml(M3xmlPathEventCsv)
+        Dim unused = M3dsEventCsv.ReadXml(M3xmlPathEventCsv)
 
         Dim dtEventCsv As DataTable = M3dsEventCsv.Tables("tb1")
 
@@ -3416,7 +3355,7 @@ Public Class Form1
         Dim M3xmlPathAlarmCsv As String = "M3\AlarmTableSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M3dsAlarmCsv.Clear()
-        M3dsAlarmCsv.ReadXml(M3xmlPathAlarmCsv)
+        Dim unused = M3dsAlarmCsv.ReadXml(M3xmlPathAlarmCsv)
 
         Dim dtAlarmCsv As DataTable = M3dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M3)
@@ -3432,7 +3371,7 @@ Public Class Form1
         Dim M3xmlPathStatusCsv As String = "M3\StatusSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M3dsStatusCsv.Clear()
-        M3dsStatusCsv.ReadXml(M3xmlPathStatusCsv)
+        Dim unused = M3dsStatusCsv.ReadXml(M3xmlPathStatusCsv)
 
         Dim dtStatusCsv As DataTable = M3dsStatusCsv.Tables("StatusTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M3)
@@ -3450,18 +3389,19 @@ Public Class Form1
 
     End Sub
     Private Sub UpdateM3MornitorbyDataCsv()
-        Dim M3szDeviceNameData() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-        Dim M3resultValueData() As Short = Nothing    'PLC回傳值
-
         Dim dtDataCsv As DataTable = M3dsDataCsv.Tables("tb1")
-        ReDim M3szDeviceNameData(dtDataCsv.Rows.Count - 1)
+        Dim M3szDeviceNameData As String()
+
+        Dim unused1 As String()
+        ReDim unused1(dtDataCsv.Rows.Count - 1)
 
         '先取得DeviceName--> Column(0)的值, 放到szDeviceName2陣列裡, 取每個Row的Colume(0)的值, 因為無法直接取得一整欄Column值
         M3szDeviceNameData = GetDeviceNameFromCsvTable(dtDataCsv)
 
+        Dim M3resultValueData As Short()
         'PLC_MITSUBISHI_ReadDeviceRandom
         ReDim M3resultValueData(M3szDeviceNameData.Count - 1)
-        myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameData, M3resultValueData)
+        Dim unused = myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameData, M3resultValueData)
 
     End Sub
     Private Sub UpdateM3MornitorbyStatusCsv()
@@ -3477,7 +3417,7 @@ Public Class Form1
 
         Dim dtDataCsv As DataTable = M3dsDataCsv.Tables("tb1")
         Dim dtStatusCsv As DataTable = M3dsStatusCsv.Tables(0)
-        Dim ProducingSW As Boolean = False
+        Dim ProducingSW As Boolean
 
         If M3nowStatus = 5 Or M3nowStatus = 7 Then
             FillLotInformationToDataCsvTable_M3()
@@ -3537,11 +3477,11 @@ Public Class Form1
 
     Private Sub M3nowTmpNowSection()
 
-        myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameStatus2, M3resultValueStatus2)
-        M3nowTmp = (M3resultValueStatus2(6) * TemperatureMagnify)
+        Dim unused15 = myPLC_Mitsubishi_M3.ReadDeviceRandom(M3szDeviceNameStatus2, M3resultValueStatus2)
+        M3nowTmp = M3resultValueStatus2(6) * TemperatureMagnify
         M3nowSection = M3resultValueStatus2(7)
         M3nowStatus = M3resultValueStatus2(0)
-        lab_M3_nowTmpNowSection.Text = "目前溫度: " + (M3nowTmp).ToString + "  目前段數: " + (M3nowSection).ToString + " 使用段數: " + (M3useSection).ToString
+        lab_M3_nowTmpNowSection.Text = "目前溫度: " + M3nowTmp.ToString + "  目前段數: " + M3nowSection.ToString + " 使用段數: " + M3useSection.ToString
 
 
         M3_D4556 = M3resultValueStatus2(1)
@@ -3569,9 +3509,9 @@ Public Class Form1
                     InitD700List()
                     Dim i = CompareD700(M3dtRecipe, myPLC_Mitsubishi_M3, D700RpList)
                     If i = 0 Then
-                        WaitAutoRun(myPLC_Mitsubishi_M3) '自動啟動烤箱
+                        Dim unused14 = WaitAutoRun(myPLC_Mitsubishi_M3) '自動啟動烤箱
                     Else
-                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Dim unused13 = MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     End If
                 End If
             End If
@@ -3584,11 +3524,7 @@ Public Class Form1
             dv_M3_ProductionList.Enabled = False
             btn_M3_checkOK.Enabled = False
             btn_M3_EnforcingCheckout.Enabled = False
-            If txt_M3_料號.Text = "gp" Then
-                btn_M3_AddDataToProductionList.Enabled = True
-            Else
-                btn_M3_AddDataToProductionList.Enabled = False
-            End If
+            btn_M3_AddDataToProductionList.Enabled = txt_M3_料號.Text = "gp"
         Else
             dv_M3_ProductionList.Enabled = True
             btn_M3_checkOK.Enabled = True
@@ -3599,9 +3535,9 @@ Public Class Form1
         If M3_D4559 = 1 Then
             'PLC卡控
             If (M3_M718 = 1 And M3_D4556 = 1) OrElse (M3_D4557 = 1 And M3_D4556 = 1) OrElse M3_M719 = 1 Then
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
+                Dim unused12 = myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
                 M3_D4556 = 2
-                myPLC_Mitsubishi_M3.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
+                Dim unused11 = myPLC_Mitsubishi_M3.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M3 FINISH M7500 ON.")
                 'RecipeService_WS_Baking.EndProcess(txt_M3_machineNo.Text, M3ReportCH)
                 Dim EndProcessLot As String
@@ -3627,7 +3563,7 @@ Public Class Form1
                                 AutoCheckoutWhenProcessEnd(M3tmpProducingTable,
                                 txt_M3_procCode.Text, M3ReportCH, M3ProcName, txt_M3_machineNo.Text)
 
-                                myPLC_Mitsubishi_M3.SetDevice("M7500", 0)
+                                Dim unused10 = myPLC_Mitsubishi_M3.SetDevice("M7500", 0)
                                 myTextLogger.Info("M3 FINISH M7500 OFF.")
                             End If
                         Next
@@ -3652,20 +3588,20 @@ Public Class Form1
                 'RecipeService_WS_Baking.EndProcess(txt_M3_machineNo.Text, M3ReportCH)
                 If M3tmpRow.Count > 0 Then
                     For i = 0 To M3tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M3tmpRow(i).Item("CheckinMachineNo"), M3machimeName + "_" + M3ReportCH, M3tmpRow(i).Item("LotNo"), Now)
+                        Dim unused9 = RecipeService_WS_Baking.EndProcessLot(M3tmpRow(i).Item("CheckinMachineNo"), M3machimeName + "_" + M3ReportCH, M3tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M3_machineNo.Text & M3ReportCH & " EndProcess 機台逾時啟動")
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
-            ElseIf (M3_D4558 = 2 AndAlso M3_M208 = 0) Then '生產結束前異常中斷
+                Dim unused8 = myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
+            ElseIf M3_D4558 = 2 AndAlso M3_M208 = 0 Then '生產結束前異常中斷
                 'RecipeService_WS_Baking.EndProcess(txt_M3_machineNo.Text, M3ReportCH)
                 If M3tmpRow.Count > 0 Then
                     For i = 0 To M3tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M3tmpRow(i).Item("CheckinMachineNo"), M3machimeName + "_" + M3ReportCH, M3tmpRow(i).Item("LotNo"), Now)
+                        Dim unused7 = RecipeService_WS_Baking.EndProcessLot(M3tmpRow(i).Item("CheckinMachineNo"), M3machimeName + "_" + M3ReportCH, M3tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M3_machineNo.Text & M3ReportCH & " EndProcess 生產結束前異常中斷" & txt_M3_批號.Text)
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
+                Dim unused6 = myPLC_Mitsubishi_M3.SetDevice("D4556", 2) 'PLC防呆1→2
             End If
 
             If M3_D4556 <> 1 Then 'Default 2
@@ -3674,7 +3610,7 @@ Public Class Form1
                 'End If
 
                 If M3_D4558 <> 0 Then
-                    myPLC_Mitsubishi_M3.SetDevice("D4558", 0) 'D4558歸零
+                    Dim unused5 = myPLC_Mitsubishi_M3.SetDevice("D4558", 0) 'D4558歸零
                 End If
             End If
 
@@ -3690,7 +3626,7 @@ Public Class Form1
                 M3IsEXE = False
 
                 For i = 0 To M3tmpRow.Count - 1
-                    RecipeService_WS_Baking.StartProcess(M3tmpRow(i).Item("LotNo"), txt_M3_UID.Text, M3tmpRow(i).Item("CheckinMachineNo"),
+                    Dim unused4 = RecipeService_WS_Baking.StartProcess(M3tmpRow(i).Item("LotNo"), txt_M3_UID.Text, M3tmpRow(i).Item("CheckinMachineNo"),
                             M3machimeName + "_" + M3ReportCH, M3recipeName, M3RecipeEQstate(i), Now)
                 Next
 
@@ -3725,12 +3661,12 @@ Public Class Form1
         Try
             If M3_D4559 = 1 And pEPL_State_CH3 = 0 Then
                 pEPL_State_CH3 = 1
-                myPLC_Mitsubishi_M3.SetDevice("M4559", 1)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M3ReportCH, "S3", "EPL LoaderONLine")
+                Dim unused3 = myPLC_Mitsubishi_M3.SetDevice("M4559", 1)
+                Dim unused2 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M3ReportCH, "S3", "EPL LoaderONLine")
             ElseIf M3_D4559 = 0 And pEPL_State_CH3 = 1 Then
                 pEPL_State_CH3 = 0
-                myPLC_Mitsubishi_M3.SetDevice("M4559", 0)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M3ReportCH, "S4", "EPL LoaderOFFLine")
+                Dim unused1 = myPLC_Mitsubishi_M3.SetDevice("M4559", 0)
+                Dim unused = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M3ReportCH, "S4", "EPL LoaderOFFLine")
             End If
         Catch ex As Exception
 
@@ -3760,7 +3696,7 @@ Public Class Form1
         Dim M4xmlPathDataCsv As String = "M4\DataCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M4dsDataCsv.Clear()
-        M4dsDataCsv.ReadXml(M4xmlPathDataCsv)
+        Dim unused = M4dsDataCsv.ReadXml(M4xmlPathDataCsv)
 
         Dim dtDataCsv As DataTable = M4dsDataCsv.Tables("tb1")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M4)
@@ -3775,7 +3711,7 @@ Public Class Form1
         Dim M4xmlPathEventCsv As String = "M4\EventCsv.xml"
         '清除dataset, 避免被上一次讀取影響
         M4dsEventCsv.Clear()
-        M4dsEventCsv.ReadXml(M4xmlPathEventCsv)
+        Dim unused = M4dsEventCsv.ReadXml(M4xmlPathEventCsv)
         Dim dtEventCsv As DataTable = M4dsEventCsv.Tables("tb1")
 
         gv_M4_showEvent.DataSource = M4dsEventCsv.Tables("tb1")
@@ -3786,7 +3722,7 @@ Public Class Form1
         Dim M4xmlPathAlarmCsv As String = "M4\AlarmTableSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M4dsAlarmCsv.Clear()
-        M4dsAlarmCsv.ReadXml(M4xmlPathAlarmCsv)
+        Dim unused = M4dsAlarmCsv.ReadXml(M4xmlPathAlarmCsv)
 
         Dim dtAlarmCsv As DataTable = M4dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M4)
@@ -3800,7 +3736,7 @@ Public Class Form1
         Dim M4xmlPathStatusCsv As String = "M4\StatusSample.xml"
         '清除dataset, 避免被上一次讀取影響
         M4dsStatusCsv.Clear()
-        M4dsStatusCsv.ReadXml(M4xmlPathStatusCsv)
+        Dim unused = M4dsStatusCsv.ReadXml(M4xmlPathStatusCsv)
 
         Dim dtStatusCsv As DataTable = M4dsStatusCsv.Tables("StatusTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M4)
@@ -3818,18 +3754,19 @@ Public Class Form1
 
     End Sub
     Private Sub UpdateM4MornitorbyDataCsv()
-        Dim M4szDeviceNameData() As String = Nothing '宣告一個陣列來存放隨機的DeviceName
-        Dim M4resultValueData() As Short = Nothing    'PLC回傳值
-
         Dim dtDataCsv As DataTable = M4dsDataCsv.Tables("tb1")
-        ReDim M4szDeviceNameData(dtDataCsv.Rows.Count - 1)
+        Dim M4szDeviceNameData As String()
+
+        Dim unused1 As String()
+        ReDim unused1(dtDataCsv.Rows.Count - 1)
 
         '先取得DeviceName--> Column(0)的值, 放到szDeviceName2陣列裡, 取每個Row的Colume(0)的值, 因為無法直接取得一整欄Column值
         M4szDeviceNameData = GetDeviceNameFromCsvTable(dtDataCsv)
 
+        Dim M4resultValueData As Short()
         'PLC_MITSUBISHI_ReadDeviceRandom
         ReDim M4resultValueData(M4szDeviceNameData.Count - 1)
-        myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameData, M4resultValueData)
+        Dim unused = myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameData, M4resultValueData)
 
     End Sub
     Private Sub UpdateM4MornitorbyStatusCsv()
@@ -3845,7 +3782,7 @@ Public Class Form1
 
         Dim dtDataCsv As DataTable = M4dsDataCsv.Tables("tb1")
         Dim dtStatusCsv As DataTable = M4dsStatusCsv.Tables(0)
-        Dim ProducingSW As Boolean = False
+        Dim ProducingSW As Boolean
 
         If M4nowStatus = 5 Or M4nowStatus = 7 Then
             FillLotInformationToDataCsvTable_M4()
@@ -3907,11 +3844,11 @@ Public Class Form1
 
     Private Sub M4nowTmpNowSection()
 
-        myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameStatus2, M4resultValueStatus2)
-        M4nowTmp = (M4resultValueStatus2(6) * TemperatureMagnify)
+        Dim unused15 = myPLC_Mitsubishi_M4.ReadDeviceRandom(M4szDeviceNameStatus2, M4resultValueStatus2)
+        M4nowTmp = M4resultValueStatus2(6) * TemperatureMagnify
         M4nowSection = M4resultValueStatus2(7)
         M4nowStatus = M4resultValueStatus2(0)
-        lab_M4_nowTmpNowSection.Text = "目前溫度: " + (M4nowTmp).ToString + "  目前段數: " + (M4nowSection).ToString + " 使用段數: " + (M4useSection).ToString
+        lab_M4_nowTmpNowSection.Text = "目前溫度: " + M4nowTmp.ToString + "  目前段數: " + M4nowSection.ToString + " 使用段數: " + M4useSection.ToString
 
 
         M4_D4556 = M4resultValueStatus2(1)
@@ -3939,9 +3876,9 @@ Public Class Form1
                     InitD700List()
                     Dim i = CompareD700(M4dtRecipe, myPLC_Mitsubishi_M4, D700RpList)
                     If i = 0 Then
-                        WaitAutoRun(myPLC_Mitsubishi_M4) '自動啟動烤箱
+                        Dim unused14 = WaitAutoRun(myPLC_Mitsubishi_M4) '自動啟動烤箱
                     Else
-                        MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Dim unused13 = MessageBox.Show("機台配方與設定不符, 請檢查." & vbCrLf & "Recipe verify exception.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     End If
                 End If
             End If
@@ -3954,11 +3891,7 @@ Public Class Form1
             dv_M4_ProductionList.Enabled = False
             btn_M4_checkOK.Enabled = False
             btn_M4_EnforcingCheckout.Enabled = False
-            If txt_M4_料號.Text = "gp" Then
-                btn_M4_AddDataToProductionList.Enabled = True
-            Else
-                btn_M4_AddDataToProductionList.Enabled = False
-            End If
+            btn_M4_AddDataToProductionList.Enabled = txt_M4_料號.Text = "gp"
         Else
             dv_M4_ProductionList.Enabled = True
             btn_M4_checkOK.Enabled = True
@@ -3969,9 +3902,9 @@ Public Class Form1
         If M4_D4559 = 1 Then
             'PLC卡控
             If (M4_M718 = 1 And M4_D4556 = 1) OrElse (M4_D4557 = 1 And M4_D4556 = 1) OrElse M4_M719 = 1 Then
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
+                Dim unused12 = myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
                 M4_D4556 = 2
-                myPLC_Mitsubishi_M4.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
+                Dim unused11 = myPLC_Mitsubishi_M4.SetDevice("M7500", 1) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M4 FINISH M7500 ON.")
                 'RecipeService_WS_Baking.EndProcess(txt_M4_machineNo.Text, M4ReportCH)
                 Dim EndProcessLot As String
@@ -3997,7 +3930,7 @@ Public Class Form1
                                 AutoCheckoutWhenProcessEnd(M4tmpProducingTable,
                                 txt_M4_procCode.Text, M4ReportCH, M4ProcName, txt_M4_machineNo.Text)
 
-                                myPLC_Mitsubishi_M4.SetDevice("M7500", 0)
+                                Dim unused10 = myPLC_Mitsubishi_M4.SetDevice("M7500", 0)
                                 myTextLogger.Info("M4 FINISH M7500 OFF.")
                             End If
                         Next
@@ -4022,20 +3955,20 @@ Public Class Form1
                 'RecipeService_WS_Baking.EndProcess(txt_M4_machineNo.Text, M4ReportCH)
                 If M4tmpRow.Count > 0 Then
                     For i = 0 To M4tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M4tmpRow(i).Item("CheckinMachineNo"), M4machimeName + "_" + M4ReportCH, M4tmpRow(i).Item("LotNo"), Now)
+                        Dim unused9 = RecipeService_WS_Baking.EndProcessLot(M4tmpRow(i).Item("CheckinMachineNo"), M4machimeName + "_" + M4ReportCH, M4tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M4_machineNo.Text & M4ReportCH & " EndProcess 機台逾時啟動")
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
-            ElseIf (M4_D4558 = 2 AndAlso M4_M208 = 0) Then '生產結束前異常中斷
+                Dim unused8 = myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
+            ElseIf M4_D4558 = 2 AndAlso M4_M208 = 0 Then '生產結束前異常中斷
                 'RecipeService_WS_Baking.EndProcess(txt_M4_machineNo.Text, M4ReportCH)
                 If M4tmpRow.Count > 0 Then
                     For i = 0 To M4tmpRow.Count - 1
-                        RecipeService_WS_Baking.EndProcessLot(M4tmpRow(i).Item("CheckinMachineNo"), M4machimeName + "_" + M4ReportCH, M4tmpRow(i).Item("LotNo"), Now)
+                        Dim unused7 = RecipeService_WS_Baking.EndProcessLot(M4tmpRow(i).Item("CheckinMachineNo"), M4machimeName + "_" + M4ReportCH, M4tmpRow(i).Item("LotNo"), Now)
                     Next
                 End If
                 myTextLogger.Info(txt_M4_machineNo.Text & M4ReportCH & " EndProcess 生產結束前異常中斷" & txt_M4_批號.Text)
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
+                Dim unused6 = myPLC_Mitsubishi_M4.SetDevice("D4556", 2) 'PLC防呆1→2
             End If
 
             If M4_D4556 <> 1 Then 'Default 2
@@ -4044,7 +3977,7 @@ Public Class Form1
                 'End If
 
                 If M4_D4558 <> 0 Then
-                    myPLC_Mitsubishi_M4.SetDevice("D4558", 0) 'D4558歸零
+                    Dim unused5 = myPLC_Mitsubishi_M4.SetDevice("D4558", 0) 'D4558歸零
                 End If
             End If
 
@@ -4060,7 +3993,7 @@ Public Class Form1
                 M4IsEXE = False
 
                 For i = 0 To M4tmpRow.Count - 1
-                    RecipeService_WS_Baking.StartProcess(M4tmpRow(i).Item("LotNo"), txt_M4_UID.Text, M4tmpRow(i).Item("CheckinMachineNo"),
+                    Dim unused4 = RecipeService_WS_Baking.StartProcess(M4tmpRow(i).Item("LotNo"), txt_M4_UID.Text, M4tmpRow(i).Item("CheckinMachineNo"),
                             M4machimeName + "_" + M4ReportCH, M4recipeName, M4RecipeEQstate(i), Now)
                 Next
 
@@ -4095,12 +4028,12 @@ Public Class Form1
         Try
             If M4_D4559 = 1 And pEPL_State_CH4 = 0 Then
                 pEPL_State_CH4 = 1
-                myPLC_Mitsubishi_M4.SetDevice("M4559", 1)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M4ReportCH, "S3", "EPL LoaderONLine")
+                Dim unused3 = myPLC_Mitsubishi_M4.SetDevice("M4559", 1)
+                Dim unused2 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M4ReportCH, "S3", "EPL LoaderONLine")
             ElseIf M4_D4559 = 0 And pEPL_State_CH4 = 1 Then
                 pEPL_State_CH4 = 0
-                myPLC_Mitsubishi_M4.SetDevice("M4559", 0)
-                RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M4ReportCH, "S4", "EPL LoaderOFFLine")
+                Dim unused1 = myPLC_Mitsubishi_M4.SetDevice("M4559", 0)
+                Dim unused = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), M4ReportCH, "S4", "EPL LoaderOFFLine")
             End If
         Catch ex As Exception
 
@@ -4113,27 +4046,23 @@ Public Class Form1
 #Region "M1_writeEvent"
     Private Sub M1writeEventCsv()
 
-        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = txt_M1_dataPath.Text + "\" & "Event"}
+        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = (txt_M1_dataPath.Text + "\") & "Event"}
         Dim dtEventCsv As DataTable = M1dsEventCsv.Tables("tb1")
-        Dim FileName As String = DateTime.Now.ToString("yyyyMMdd") & ".csv"
+        Dim FileName As String = Date.Now.ToString("yyyyMMdd") & ".csv"
         Dim FileFullPath As String = myFileOutput.OutputPath & "\" & FileName
 
         '判斷有無檔案, 沒檔案的時候建立新檔案並寫入標頭後重置Lastindex = -1
         If IO.File.Exists(FileFullPath) = True Then
-            If myFileOutput.LastIndex = 1 Then
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
-            Else
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex - 1
-            End If
+            dtEventCsv.Rows(0).Item("Value") = If(myFileOutput.LastIndex = 1, myFileOutput.LastIndex, myFileOutput.LastIndex - 1)
         Else
             myFileOutput.CreateEventNewRecordFile(FileName)
             dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
         End If
 
         '寫入資料
-        Using fs As IO.FileStream = New IO.FileStream(FileFullPath, FileMode.Append)
+        Using fs As New IO.FileStream(FileFullPath, FileMode.Append)
 
-            Using sw As StreamWriter = New StreamWriter(fs, Encoding.UTF8)
+            Using sw As New StreamWriter(fs, Encoding.UTF8)
 
                 WriteToEventCsvOnStatusChanged(dtEventCsv, M1nowStatus, sw, "CH1")
                 WriteToEventCsvOnAlarmChanged_M1(sw)
@@ -4168,9 +4097,6 @@ Public Class Form1
 
     End Sub
     Private Sub UpdateEventShowTable(ByVal newStatus As MachineStatus, ByVal EventShowTable As DataTable)
-
-        Dim statusName As String = Nothing
-
         EventShowTable.Rows(1).Item("Value") = newStatus.StatusCode
         '將Alarm資料帶入EventCsv
         EventShowTable.Rows(2).Item("Value") = ""
@@ -4254,27 +4180,23 @@ Public Class Form1
 #Region "M2_writeEvent"
     Private Sub M2writeEventCsv()
 
-        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = txt_M2_dataPath.Text + "\" & "Event"}
+        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = (txt_M2_dataPath.Text + "\") & "Event"}
         Dim dtEventCsv As DataTable = M2dsEventCsv.Tables("tb1")
-        Dim FileName As String = DateTime.Now.ToString("yyyyMMdd") & ".csv"
+        Dim FileName As String = Date.Now.ToString("yyyyMMdd") & ".csv"
         Dim FileFullPath As String = myFileOutput.OutputPath & "\" & FileName
 
         '判斷有無檔案, 沒檔案的時候建立新檔案並寫入標頭後重置Lastindex = -1
         If IO.File.Exists(FileFullPath) = True Then
-            If myFileOutput.LastIndex = 1 Then
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
-            Else
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex - 1
-            End If
+            dtEventCsv.Rows(0).Item("Value") = If(myFileOutput.LastIndex = 1, myFileOutput.LastIndex, myFileOutput.LastIndex - 1)
         Else
             myFileOutput.CreateEventNewRecordFile(FileName)
             dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
         End If
 
         '寫入資料
-        Using fs As IO.FileStream = New IO.FileStream(FileFullPath, FileMode.Append)
+        Using fs As New IO.FileStream(FileFullPath, FileMode.Append)
 
-            Using sw As StreamWriter = New StreamWriter(fs, Encoding.UTF8)
+            Using sw As New StreamWriter(fs, Encoding.UTF8)
 
                 WriteToEventCsvOnStatusChanged(dtEventCsv, M2nowStatus, sw, "CH2")
                 WriteToEventCsvOnAlarmChanged_M2(sw)
@@ -4336,27 +4258,23 @@ Public Class Form1
 
     Private Sub M3writeEventCsv()
 
-        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = txt_M3_dataPath.Text + "\" & "Event"}
+        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = (txt_M3_dataPath.Text + "\") & "Event"}
         Dim dtEventCsv As DataTable = M3dsEventCsv.Tables("tb1")
-        Dim FileName As String = DateTime.Now.ToString("yyyyMMdd") & ".csv"
+        Dim FileName As String = Date.Now.ToString("yyyyMMdd") & ".csv"
         Dim FileFullPath As String = myFileOutput.OutputPath & "\" & FileName
 
         '判斷有無檔案, 沒檔案的時候建立新檔案並寫入標頭後重置Lastindex = -1
         If IO.File.Exists(FileFullPath) = True Then
-            If myFileOutput.LastIndex = 1 Then
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
-            Else
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex - 1
-            End If
+            dtEventCsv.Rows(0).Item("Value") = If(myFileOutput.LastIndex = 1, myFileOutput.LastIndex, myFileOutput.LastIndex - 1)
         Else
             myFileOutput.CreateEventNewRecordFile(FileName)
             dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
         End If
 
         '寫入資料
-        Using fs As IO.FileStream = New IO.FileStream(FileFullPath, FileMode.Append)
+        Using fs As New IO.FileStream(FileFullPath, FileMode.Append)
 
-            Using sw As StreamWriter = New StreamWriter(fs, Encoding.UTF8)
+            Using sw As New StreamWriter(fs, Encoding.UTF8)
 
                 WriteToEventCsvOnStatusChanged(dtEventCsv, M3nowStatus, sw, "CH3")
                 WriteToEventCsvOnAlarmChanged_M3(sw)
@@ -4416,27 +4334,23 @@ Public Class Form1
 #Region "M4_writeEvent"
     Private Sub M4writeEventCsv()
 
-        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = txt_M4_dataPath.Text + "\" & "Event"}
+        Dim myFileOutput As New DataMationFileOutput With {.OutputPath = (txt_M4_dataPath.Text + "\") & "Event"}
         Dim dtEventCsv As DataTable = M4dsEventCsv.Tables("tb1")
-        Dim FileName As String = DateTime.Now.ToString("yyyyMMdd") & ".csv"
+        Dim FileName As String = Date.Now.ToString("yyyyMMdd") & ".csv"
         Dim FileFullPath As String = myFileOutput.OutputPath & "\" & FileName
 
         '判斷有無檔案, 沒檔案的時候建立新檔案並寫入標頭後重置Lastindex = -1
         If IO.File.Exists(FileFullPath) = True Then
-            If myFileOutput.LastIndex = 1 Then
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
-            Else
-                dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex - 1
-            End If
+            dtEventCsv.Rows(0).Item("Value") = If(myFileOutput.LastIndex = 1, myFileOutput.LastIndex, myFileOutput.LastIndex - 1)
         Else
             myFileOutput.CreateEventNewRecordFile(FileName)
             dtEventCsv.Rows(0).Item("Value") = myFileOutput.LastIndex
         End If
 
         '寫入資料
-        Using fs As IO.FileStream = New IO.FileStream(FileFullPath, FileMode.Append)
+        Using fs As New IO.FileStream(FileFullPath, FileMode.Append)
 
-            Using sw As StreamWriter = New StreamWriter(fs, Encoding.UTF8)
+            Using sw As New StreamWriter(fs, Encoding.UTF8)
 
                 WriteToEventCsvOnStatusChanged(dtEventCsv, M4nowStatus, sw, "CH4")
                 WriteToEventCsvOnAlarmChanged_M4(sw)
@@ -4496,15 +4410,13 @@ Public Class Form1
     '==========================================================
 #Region "M1_EventAlarm"
     Public Function GetM1AlarmBlockValue() As Short()
-
-        Dim M1resultValueAlarm() As Short = Nothing    'PLC回傳值
         Dim dtAlarmCsv As DataTable = M1dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M1)
         ReadCsvTableByPLC.UpdateTable(dtAlarmCsv)
-        M1resultValueAlarm = ReadCsvTableByPLC.GetPLCResultValue
+        Dim M1resultValueAlarm As Short() = ReadCsvTableByPLC.GetPLCResultValue
 
         ' 取16的倍數
-        M1Msize = (Math.Ceiling((M1dsAlarmCsv.Tables("AlarmTable").Rows.Count) / 16) * 16)
+        M1Msize = Math.Ceiling(M1dsAlarmCsv.Tables("AlarmTable").Rows.Count / 16) * 16
         Dim alarmResultValue As String = Converter.ConvertShortArrayToString(M1Msize, M1resultValueAlarm)
         Dim alarmResultValue1() As String = Converter.SplitTo16CharString(alarmResultValue)
         Dim result((M1Msize / 16) - 1) As Short
@@ -4519,24 +4431,22 @@ Public Class Form1
     End Function
 
     Private Function GetAllEventTableValueToString(ByVal dtEventCsv As DataTable, ByVal CH As String) As String
-
-        Dim reslut As String = Nothing
-        Dim DataTime = DateTime.Now.ToString("yyyy/%M/%d")
-        Dim ClockTime = DateTime.Now.ToString("%H:%m:%s")
+        Dim DataTime = Date.Now.ToString("yyyy/%M/%d")
+        Dim ClockTime = Date.Now.ToString("%H:%m:%s")
         '寫入資料, 把從PLC讀取到的resultValue()字串陣列加上逗點轉成一條字串         
         Dim EventCsvValueToString As String = Nothing
         '發生機台狀態變更 Or Alarm發生時，寫入Index+1。
         If CInt(dtEventCsv.Rows(0).Item("Value")) <= 0 Then
             dtEventCsv.Rows(0).Item("Value") = 1 '20150730 Bokai
         Else
-            dtEventCsv.Rows(0).Item("Value") = (dtEventCsv.Rows(0).Item("Value") + 1)
+            dtEventCsv.Rows(0).Item("Value") = dtEventCsv.Rows(0).Item("Value") + 1
         End If
 
         For i = 1 To dtEventCsv.Rows.Count - 1
             EventCsvValueToString += dtEventCsv.Rows(i).Item("Value") + ","
         Next i
 
-        Dim PartLotJobOp As String = Nothing
+        Dim PartLotJobOp As String
 
         Select Case CH
             Case "CH1"
@@ -4551,9 +4461,9 @@ Public Class Form1
                 PartLotJobOp = ",,,,,"
         End Select
 
-        reslut = dtEventCsv.Rows(0).Item("Value") + "," + DataTime + "," + ClockTime + "," _
-                + PartLotJobOp _
-                + EventCsvValueToString.Remove(EventCsvValueToString.Length - 1, 1)
+        Dim reslut As String = dtEventCsv.Rows(0).Item("Value") + "," + DataTime + "," + ClockTime + "," _
+        + PartLotJobOp _
+        + EventCsvValueToString.Remove(EventCsvValueToString.Length - 1, 1)
         ''為了調整index的位置dataCount從1開始.......
         Return reslut
 
@@ -4564,15 +4474,13 @@ Public Class Form1
 #Region "M2_EventAlarm"
 
     Private Function GetM2AlarmBlockValue() As Short()
-
-        Dim M2resultValueAlarm() As Short = Nothing    'PLC回傳值
         Dim dtAlarmCsv As DataTable = M2dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M2)
         ReadCsvTableByPLC.UpdateTable(dtAlarmCsv)
-        M2resultValueAlarm = ReadCsvTableByPLC.GetPLCResultValue
+        Dim M2resultValueAlarm As Short() = ReadCsvTableByPLC.GetPLCResultValue
 
         ' 取16的倍數
-        M2Msize = (Math.Ceiling((M2dsAlarmCsv.Tables("AlarmTable").Rows.Count) / 16) * 16)
+        M2Msize = Math.Ceiling(M2dsAlarmCsv.Tables("AlarmTable").Rows.Count / 16) * 16
         Dim alarmResultValue As String = Converter.ConvertShortArrayToString(M2Msize, M2resultValueAlarm)
         Dim alarmResultValue1() As String = Converter.SplitTo16CharString(alarmResultValue)
         Dim result((M2Msize / 16) - 1) As Short
@@ -4591,17 +4499,14 @@ Public Class Form1
 
 #Region "M3_EventAlarm"
     Private Function GetM3AlarmBlockValue() As Short()
-
-        Dim M3resultValueAlarm() As Short = Nothing    'PLC回傳值
-
         Dim dtAlarmCsv As DataTable = M3dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M3)
         ReadCsvTableByPLC.UpdateTable(dtAlarmCsv)
-        M3resultValueAlarm = ReadCsvTableByPLC.GetPLCResultValue
+        Dim M3resultValueAlarm As Short() = ReadCsvTableByPLC.GetPLCResultValue
 
 
         ' 取16的倍數
-        M3Msize = (Math.Ceiling((M3dsAlarmCsv.Tables("AlarmTable").Rows.Count) / 16) * 16)
+        M3Msize = Math.Ceiling(M3dsAlarmCsv.Tables("AlarmTable").Rows.Count / 16) * 16
         Dim alarmResultValue As String = Converter.ConvertShortArrayToString(M3Msize, M3resultValueAlarm)
         Dim alarmResultValue1() As String = Converter.SplitTo16CharString(alarmResultValue)
         Dim result((M3Msize / 16) - 1) As Short
@@ -4619,16 +4524,13 @@ Public Class Form1
 
 #Region "M4_EventAlarm"
     Private Function GetM4AlarmBlockValue() As Short()
-
-        Dim M4resultValueAlarm() As Short = Nothing    'PLC回傳值
-
         Dim dtAlarmCsv As DataTable = M4dsAlarmCsv.Tables("AlarmTable")
         Dim ReadCsvTableByPLC As New ReadDatabyPLC(myPLC_Mitsubishi_M4)
         ReadCsvTableByPLC.UpdateTable(dtAlarmCsv)
-        M4resultValueAlarm = ReadCsvTableByPLC.GetPLCResultValue
+        Dim M4resultValueAlarm As Short() = ReadCsvTableByPLC.GetPLCResultValue
 
         ' 取16的倍數
-        M4Msize = (Math.Ceiling((M4dsAlarmCsv.Tables("AlarmTable").Rows.Count) / 16) * 16)
+        M4Msize = Math.Ceiling(M4dsAlarmCsv.Tables("AlarmTable").Rows.Count / 16) * 16
         Dim alarmResultValue As String = Converter.ConvertShortArrayToString(M4Msize, M4resultValueAlarm)
         Dim alarmResultValue1() As String = Converter.SplitTo16CharString(alarmResultValue)
         Dim result((M4Msize / 16) - 1) As Short
@@ -4646,7 +4548,7 @@ Public Class Form1
     '==========================================================
 #Region "Btn_Machine"
     Private Sub btn_Machine1_Click(sender As Object, e As EventArgs) Handles btn_Machine1.Click
-        Me.Tabcontrol1.SelectedTab = Me.TabPage1
+        Tabcontrol1.SelectedTab = TabPage1
 
         '
         btn_Machine1.ForeColor = Color.Red
@@ -4656,7 +4558,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_Machine2_Click(sender As Object, e As EventArgs) Handles btn_Machine2.Click
-        Me.Tabcontrol1.SelectedTab = Me.TabPage2
+        Tabcontrol1.SelectedTab = TabPage2
 
         '
         btn_Machine1.ForeColor = Color.Black
@@ -4666,7 +4568,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_Machine3_Click(sender As Object, e As EventArgs) Handles btn_Machine3.Click
-        Me.Tabcontrol1.SelectedTab = Me.TabPage3
+        Tabcontrol1.SelectedTab = TabPage3
 
         '
         btn_Machine1.ForeColor = Color.Black
@@ -4676,7 +4578,7 @@ Public Class Form1
     End Sub
 
     Private Sub btn_Machine4_Click(sender As Object, e As EventArgs) Handles btn_Machine4.Click
-        Me.Tabcontrol1.SelectedTab = Me.TabPage4
+        Tabcontrol1.SelectedTab = TabPage4
 
         '
         btn_Machine1.ForeColor = Color.Black
@@ -4728,22 +4630,22 @@ Public Class Form1
 
             '條件都成立才能Connect
             If txt_M1_dataPath.Text = "" Or txt_M1_dataPath.Text = "存檔路徑" Then
-                MessageBox.Show("未選存檔路徑/No file path")
+                Dim unused6 = MessageBox.Show("未選存檔路徑/No file path")
             ElseIf Convert.ToInt32(txt_M1_scanSec.Text) <= 0 Then
-                MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
+                Dim unused5 = MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
                 'ElseIf Convert.ToInt32(txt_M1_scanSec.Text) > 64 Then   'Timer Max 64767
                 '    MessageBox.Show("Time 不能超過64秒")
             Else
-                myFileOutput_M1.OutputPath = txt_M1_dataPath.Text + "\" & "Data"
+                myFileOutput_M1.OutputPath = (txt_M1_dataPath.Text + "\") & "Data"
 
                 'Connect to PLC
                 myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
-                myPLC_Mitsubishi_M1.Disconnect()
-                myPLC_Mitsubishi_M1.Connect()
+                Dim unused4 = myPLC_Mitsubishi_M1.Disconnect()
+                Dim unused3 = myPLC_Mitsubishi_M1.Connect()
 
                 '連線成功時會得到true回傳值, 關閉combobox代表連線成功
                 If myPLC_Mitsubishi_M1.CommLineOpen = False Then
-                    MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
+                    Dim unused2 = MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
                 Else
                     'PLC連線後把一些物件關閉
                     Combo_M1_StationNo.Enabled = False
@@ -4764,7 +4666,7 @@ Public Class Form1
                     'GetM1AlarmBlockValue()
 
                     ''2014/12/01
-                    myPLC_Mitsubishi_M1.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
+                    Dim unused1 = myPLC_Mitsubishi_M1.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
 
                 End If
 
@@ -4780,7 +4682,7 @@ Public Class Form1
             End If
 
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            Dim unused = MessageBox.Show(ex.ToString)
         End Try
     End Sub
 
@@ -4789,22 +4691,22 @@ Public Class Form1
 
             '條件都成立才能Connect
             If txt_M2_dataPath.Text = "" Or txt_M2_dataPath.Text = "存檔路徑" Then
-                MessageBox.Show("未選存檔路徑/No file path")
+                Dim unused6 = MessageBox.Show("未選存檔路徑/No file path")
             ElseIf Convert.ToInt32(txt_M2_scanSec.Text) <= 0 Then
-                MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
+                Dim unused5 = MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
                 'ElseIf Convert.ToInt32(txt_M2_scanSec.Text) > 64 Then   'Timer Max 64767
                 '    MessageBox.Show("Time 不能超過64秒")
             Else
-                myFileOutput_M2.OutputPath = txt_M2_dataPath.Text + "\" & "Data"
+                myFileOutput_M2.OutputPath = (txt_M2_dataPath.Text + "\") & "Data"
 
                 'Connect to PLC
                 myPLC_Mitsubishi_M2 = New PLC_MITSUBISHI(Combo_M2_StationNo.Text)
-                myPLC_Mitsubishi_M2.Disconnect()
-                myPLC_Mitsubishi_M2.Connect()
+                Dim unused4 = myPLC_Mitsubishi_M2.Disconnect()
+                Dim unused3 = myPLC_Mitsubishi_M2.Connect()
 
                 '連線成功時會得到true回傳值, 關閉combobox代表連線成功
                 If myPLC_Mitsubishi_M2.CommLineOpen = False Then
-                    MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
+                    Dim unused2 = MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
                 Else
                     'PLC連線後把一些物件關閉
                     Combo_M2_StationNo.Enabled = False
@@ -4825,7 +4727,7 @@ Public Class Form1
                     'GetM2AlarmBlockValue()
 
                     ''2014/12/01
-                    myPLC_Mitsubishi_M2.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
+                    Dim unused1 = myPLC_Mitsubishi_M2.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
 
                 End If
 
@@ -4841,7 +4743,7 @@ Public Class Form1
             End If
 
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            Dim unused = MessageBox.Show(ex.ToString)
         End Try
     End Sub
 
@@ -4850,22 +4752,22 @@ Public Class Form1
 
             '條件都成立才能Connect
             If txt_M3_dataPath.Text = "" Or txt_M3_dataPath.Text = "存檔路徑" Then
-                MessageBox.Show("未選存檔路徑/No file path")
+                Dim unused6 = MessageBox.Show("未選存檔路徑/No file path")
             ElseIf Convert.ToInt32(txt_M3_scanSec.Text) <= 0 Then
-                MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
+                Dim unused5 = MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
                 'ElseIf Convert.ToInt32(txt_M3_scanSec.Text) > 64 Then   'Timer Max 64767
                 '    MessageBox.Show("Time 不能超過64秒")
             Else
-                myFileOutput_M3.OutputPath = txt_M3_dataPath.Text + "\" & "Data"
+                myFileOutput_M3.OutputPath = (txt_M3_dataPath.Text + "\") & "Data"
 
                 'Connect to PLC
                 myPLC_Mitsubishi_M3 = New PLC_MITSUBISHI(Combo_M3_StationNo.Text)
-                myPLC_Mitsubishi_M3.Disconnect()
-                myPLC_Mitsubishi_M3.Connect()
+                Dim unused4 = myPLC_Mitsubishi_M3.Disconnect()
+                Dim unused3 = myPLC_Mitsubishi_M3.Connect()
 
                 '連線成功時會得到true回傳值, 關閉combobox代表連線成功
                 If myPLC_Mitsubishi_M3.CommLineOpen = False Then
-                    MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
+                    Dim unused2 = MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
                 Else
                     'PLC連線後把一些物件關閉
                     Combo_M3_StationNo.Enabled = False
@@ -4886,7 +4788,7 @@ Public Class Form1
                     'GetM3AlarmBlockValue()
 
                     ''2014/12/01
-                    myPLC_Mitsubishi_M3.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
+                    Dim unused1 = myPLC_Mitsubishi_M3.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
 
                 End If
                 '在選擇路徑下建立新資料夾
@@ -4900,7 +4802,7 @@ Public Class Form1
             End If
 
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            Dim unused = MessageBox.Show(ex.ToString)
         End Try
     End Sub
 
@@ -4909,22 +4811,22 @@ Public Class Form1
 
             '條件都成立才能Connect
             If txt_M4_dataPath.Text = "" Or txt_M4_dataPath.Text = "存檔路徑" Then
-                MessageBox.Show("未選存檔路徑/No file path")
+                Dim unused6 = MessageBox.Show("未選存檔路徑/No file path")
             ElseIf Convert.ToInt32(txt_M4_scanSec.Text) <= 0 Then
-                MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
+                Dim unused5 = MessageBox.Show("記錄間隔時間不可設0/Time <= 0")
                 'ElseIf Convert.ToInt32(txt_M4_scanSec.Text) > 64 Then   'Timer Max 64767
                 '    MessageBox.Show("Time 不能超過64秒")
             Else
-                myFileOutput_M4.OutputPath = txt_M4_dataPath.Text + "\" & "Data"
+                myFileOutput_M4.OutputPath = (txt_M4_dataPath.Text + "\") & "Data"
 
                 'Connect to PLC
                 myPLC_Mitsubishi_M4 = New PLC_MITSUBISHI(Combo_M4_StationNo.Text)
-                myPLC_Mitsubishi_M4.Disconnect()
-                myPLC_Mitsubishi_M4.Connect()
+                Dim unused4 = myPLC_Mitsubishi_M4.Disconnect()
+                Dim unused3 = myPLC_Mitsubishi_M4.Connect()
 
                 '連線成功時會得到true回傳值, 關閉combobox代表連線成功
                 If myPLC_Mitsubishi_M4.CommLineOpen = False Then
-                    MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
+                    Dim unused2 = MessageBox.Show("無可連接PLC" & vbCrLf & "PLC connect Error.")
                 Else
                     'PLC連線後把一些物件關閉
                     Combo_M4_StationNo.Enabled = False
@@ -4945,7 +4847,7 @@ Public Class Form1
                     'GetM4AlarmBlockValue()
 
                     ''2014/12/01
-                    myPLC_Mitsubishi_M4.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
+                    Dim unused1 = myPLC_Mitsubishi_M4.SetDevice("D4558", 0) 'D4558歸零,預防中斷連線後的恢復連線造成誤動作
 
                 End If
                 '在選擇路徑下建立新資料夾
@@ -4959,7 +4861,7 @@ Public Class Form1
             End If
 
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            Dim unused = MessageBox.Show(ex.ToString)
         End Try
     End Sub
 #End Region
@@ -4993,38 +4895,38 @@ Public Class Form1
                 FirstLotRecipeTableCompare = M1dtRecipe.Copy
             Else
                 For i = 0 To M1useSection - 1
-                    If M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString <>
-                        FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
+                    If M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString <>
+                        FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString Then
+                        Dim unused3 = MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused2 = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M1ReportCH, "E1",
                                                                           txt_M1_批號.Text, txt_M1_料號.Text, txt_M1_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M1recipeName,
-                                                                                                     "第" & i + 1 & "段_目標溫度",
-                                                                                                     M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_目標溫度",
+                                                                                                     M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
                         Return False
                     End If
 
-                    If M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString <>
-                       FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
+                    If M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString <>
+                       FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString Then
+                        Dim unused1 = MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M1ReportCH, "E1",
                                                                           txt_M1_批號.Text, txt_M1_料號.Text, txt_M1_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M1recipeName,
-                                                                                                     "第" & i + 1 & "段_恆溫時間",
-                                                                                                     M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_恆溫時間",
+                                                                                                     M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
@@ -5054,23 +4956,23 @@ Public Class Form1
 
                 'IT給
                 For i = 0 To M1useSection - 1
-                    M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 'IT給
                 For i = 0 To M1useSection - 1
                     'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M1heatingTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M1useSection - 1
-                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M1heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 'IT給
                 For i = 0 To M1useSection - 1
-                    M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M1thermostaticTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 '內建給
@@ -5083,27 +4985,27 @@ Public Class Form1
                 'M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
                 'M1dropTempTime = CInt(5 * 10).ToString
                 myTextLogger.Info("使用IT虛擬批降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
-                M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M1dropTempTime = CInt(M1dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 '收到完整配方
                 myTextLogger.Info("M1SetRecipe " & isVisualLot & "正常批配方")
 
                 For i = 0 To M1useSection - 1
-                    M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 For i = 0 To M1useSection - 1
                     'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M1heatingTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M1useSection - 1
                     'M1heatingAlarmTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M1heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 For i = 0 To M1useSection - 1
-                    M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M1thermostaticTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M1useSection - 1
@@ -5111,12 +5013,12 @@ Public Class Form1
                     M1thermostaticAlarmTime(i) = CInt(M1thermostaticTime(i) + 1).ToString '恆溫時間+1
                 Next
 
-                If (M1dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                If M1dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                     myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                    M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M1dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 Else
                     myTextLogger.Info("使用IT降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
-                    M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M1dropTempTime = CInt(M1dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 End If
 
             End If
@@ -5156,7 +5058,7 @@ Public Class Form1
             lab_M1thermostaticAlarmTime5_2.Text = (CInt(M1thermostaticAlarmTime(4)) / 10).ToString
             lab_M1thermostaticAlarmTime6_2.Text = (CInt(M1thermostaticAlarmTime(5)) / 10).ToString
 
-            txt_M1_selectRecipeResult.Text = M1selectRecipeTempLimitUp + "℃預熱上限 " + M1selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M1dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M1useSection).ToString
+            txt_M1_selectRecipeResult.Text = M1selectRecipeTempLimitUp + "℃預熱上限 " + M1selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M1dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M1useSection.ToString
 
             lab_M1_resultRecipeName.Text = "RecipeName:" & M1recipeName
 
@@ -5177,70 +5079,70 @@ Public Class Form1
             End If
 
             '設定Recipe參數: 目標溫度, 昇溫時間, 昇溫時間警報, 恆溫時間, 恆溫時間警報
-            myPLC_Mitsubishi_M1.SetDevice("D1000", CShort(Val(M1targetTemperature(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D1001", CShort(Val(M1targetTemperature(1))))
-            myPLC_Mitsubishi_M1.SetDevice("D1002", CShort(Val(M1targetTemperature(2))))
-            myPLC_Mitsubishi_M1.SetDevice("D1003", CShort(Val(M1targetTemperature(3))))
-            myPLC_Mitsubishi_M1.SetDevice("D1004", CShort(Val(M1targetTemperature(4))))
-            myPLC_Mitsubishi_M1.SetDevice("D1005", CShort(Val(M1targetTemperature(5))))
+            Dim unused45 = myPLC_Mitsubishi_M1.SetDevice("D1000", Val(M1targetTemperature(0)))
+            Dim unused44 = myPLC_Mitsubishi_M1.SetDevice("D1001", Val(M1targetTemperature(1)))
+            Dim unused43 = myPLC_Mitsubishi_M1.SetDevice("D1002", Val(M1targetTemperature(2)))
+            Dim unused42 = myPLC_Mitsubishi_M1.SetDevice("D1003", Val(M1targetTemperature(3)))
+            Dim unused41 = myPLC_Mitsubishi_M1.SetDevice("D1004", Val(M1targetTemperature(4)))
+            Dim unused40 = myPLC_Mitsubishi_M1.SetDevice("D1005", Val(M1targetTemperature(5)))
 
-            myPLC_Mitsubishi_M1.SetDevice("D1060", CShort(Val(M1heatingTime(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D1061", CShort(Val(M1heatingTime(1))))
-            myPLC_Mitsubishi_M1.SetDevice("D1062", CShort(Val(M1heatingTime(2))))
-            myPLC_Mitsubishi_M1.SetDevice("D1063", CShort(Val(M1heatingTime(3))))
-            myPLC_Mitsubishi_M1.SetDevice("D1064", CShort(Val(M1heatingTime(4))))
-            myPLC_Mitsubishi_M1.SetDevice("D1065", CShort(Val(M1heatingTime(5))))
+            Dim unused39 = myPLC_Mitsubishi_M1.SetDevice("D1060", Val(M1heatingTime(0)))
+            Dim unused38 = myPLC_Mitsubishi_M1.SetDevice("D1061", Val(M1heatingTime(1)))
+            Dim unused37 = myPLC_Mitsubishi_M1.SetDevice("D1062", Val(M1heatingTime(2)))
+            Dim unused36 = myPLC_Mitsubishi_M1.SetDevice("D1063", Val(M1heatingTime(3)))
+            Dim unused35 = myPLC_Mitsubishi_M1.SetDevice("D1064", Val(M1heatingTime(4)))
+            Dim unused34 = myPLC_Mitsubishi_M1.SetDevice("D1065", Val(M1heatingTime(5)))
 
-            myPLC_Mitsubishi_M1.SetDevice("D1030", CShort(Val(M1heatingAlarmTime(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D1031", CShort(Val(M1heatingAlarmTime(1))))
-            myPLC_Mitsubishi_M1.SetDevice("D1032", CShort(Val(M1heatingAlarmTime(2))))
-            myPLC_Mitsubishi_M1.SetDevice("D1033", CShort(Val(M1heatingAlarmTime(3))))
-            myPLC_Mitsubishi_M1.SetDevice("D1034", CShort(Val(M1heatingAlarmTime(4))))
-            myPLC_Mitsubishi_M1.SetDevice("D1035", CShort(Val(M1heatingAlarmTime(5))))
+            Dim unused33 = myPLC_Mitsubishi_M1.SetDevice("D1030", Val(M1heatingAlarmTime(0)))
+            Dim unused32 = myPLC_Mitsubishi_M1.SetDevice("D1031", Val(M1heatingAlarmTime(1)))
+            Dim unused31 = myPLC_Mitsubishi_M1.SetDevice("D1032", Val(M1heatingAlarmTime(2)))
+            Dim unused30 = myPLC_Mitsubishi_M1.SetDevice("D1033", Val(M1heatingAlarmTime(3)))
+            Dim unused29 = myPLC_Mitsubishi_M1.SetDevice("D1034", Val(M1heatingAlarmTime(4)))
+            Dim unused28 = myPLC_Mitsubishi_M1.SetDevice("D1035", Val(M1heatingAlarmTime(5)))
 
-            myPLC_Mitsubishi_M1.SetDevice("D1015", CShort(Val(M1thermostaticTime(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D1016", CShort(Val(M1thermostaticTime(1))))
-            myPLC_Mitsubishi_M1.SetDevice("D1017", CShort(Val(M1thermostaticTime(2))))
-            myPLC_Mitsubishi_M1.SetDevice("D1018", CShort(Val(M1thermostaticTime(3))))
-            myPLC_Mitsubishi_M1.SetDevice("D1019", CShort(Val(M1thermostaticTime(4))))
-            myPLC_Mitsubishi_M1.SetDevice("D1020", CShort(Val(M1thermostaticTime(5))))
+            Dim unused27 = myPLC_Mitsubishi_M1.SetDevice("D1015", Val(M1thermostaticTime(0)))
+            Dim unused26 = myPLC_Mitsubishi_M1.SetDevice("D1016", Val(M1thermostaticTime(1)))
+            Dim unused25 = myPLC_Mitsubishi_M1.SetDevice("D1017", Val(M1thermostaticTime(2)))
+            Dim unused24 = myPLC_Mitsubishi_M1.SetDevice("D1018", Val(M1thermostaticTime(3)))
+            Dim unused23 = myPLC_Mitsubishi_M1.SetDevice("D1019", Val(M1thermostaticTime(4)))
+            Dim unused22 = myPLC_Mitsubishi_M1.SetDevice("D1020", Val(M1thermostaticTime(5)))
 
-            myPLC_Mitsubishi_M1.SetDevice("D1045", CShort(Val(M1thermostaticAlarmTime(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D1046", CShort(Val(M1thermostaticAlarmTime(1))))
-            myPLC_Mitsubishi_M1.SetDevice("D1047", CShort(Val(M1thermostaticAlarmTime(2))))
-            myPLC_Mitsubishi_M1.SetDevice("D1048", CShort(Val(M1thermostaticAlarmTime(3))))
-            myPLC_Mitsubishi_M1.SetDevice("D1049", CShort(Val(M1thermostaticAlarmTime(4))))
-            myPLC_Mitsubishi_M1.SetDevice("D1050", CShort(Val(M1thermostaticAlarmTime(5))))
+            Dim unused21 = myPLC_Mitsubishi_M1.SetDevice("D1045", Val(M1thermostaticAlarmTime(0)))
+            Dim unused20 = myPLC_Mitsubishi_M1.SetDevice("D1046", Val(M1thermostaticAlarmTime(1)))
+            Dim unused19 = myPLC_Mitsubishi_M1.SetDevice("D1047", Val(M1thermostaticAlarmTime(2)))
+            Dim unused18 = myPLC_Mitsubishi_M1.SetDevice("D1048", Val(M1thermostaticAlarmTime(3)))
+            Dim unused17 = myPLC_Mitsubishi_M1.SetDevice("D1049", Val(M1thermostaticAlarmTime(4)))
+            Dim unused16 = myPLC_Mitsubishi_M1.SetDevice("D1050", Val(M1thermostaticAlarmTime(5)))
 
-            myPLC_Mitsubishi_M1.SetDevice("D1076", CShort(Val(M1dropTempTime))) '降溫時間
-            myPLC_Mitsubishi_M1.SetDevice("D1075", CShort(Val(M1useSection))) '使用段數
+            Dim unused15 = myPLC_Mitsubishi_M1.SetDevice("D1076", Val(M1dropTempTime)) '降溫時間
+            Dim unused14 = myPLC_Mitsubishi_M1.SetDevice("D1075", Val(M1useSection)) '使用段數
             'myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-            myPLC_Mitsubishi_M1.SetDevice("D1089", CShort(M1dtRecipe.Rows(0).Item("模式"))) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
+            Dim unused13 = myPLC_Mitsubishi_M1.SetDevice("D1089", M1dtRecipe.Rows(0).Item("模式")) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
             If Not DropTimeReCheck(myPLC_Mitsubishi_M1, CShort(M1dropTempTime), M1dtRecipe) Then
-                MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
+                Dim unused12 = MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
                 myTextLogger.Info("降溫時間比對異常.")
                 Return False
             End If
 
             '即時更新人機畫面, 使用段數,第一段升溫時間,第一段目標溫度
-            myPLC_Mitsubishi_M1.SetDevice("D775", CShort(Val(M1useSection)))
-            myPLC_Mitsubishi_M1.SetDevice("D75", CShort(Val(M1heatingTime(0))))
-            myPLC_Mitsubishi_M1.SetDevice("D31", CShort(Val(M1targetTemperature(0))))
+            Dim unused11 = myPLC_Mitsubishi_M1.SetDevice("D775", Val(M1useSection))
+            Dim unused10 = myPLC_Mitsubishi_M1.SetDevice("D75", Val(M1heatingTime(0)))
+            Dim unused9 = myPLC_Mitsubishi_M1.SetDevice("D31", Val(M1targetTemperature(0)))
 
             '20150729 Set RecipeName To PLC
             If M1recipeName.Length > 0 Then
                 For i = 0 To 7  'D1080~D1087
-                    myPLC_Mitsubishi_M1.SetDevice("D" & (i + 1080), CShort(SetRecipeNameToPLC(i)))
+                    Dim unused8 = myPLC_Mitsubishi_M1.SetDevice("D" & (i + 1080), SetRecipeNameToPLC(i))
                 Next
             End If
 
             ''''''''''''''''''''''================================================================================'''''''''''''''''''''''''''''
             If M1nowTmp > CShort(M1selectRecipeTempLimitUp) Then    '檢查預熱溫度
-                MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
+                Dim unused7 = MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
                 M1checkOK = False
                 Return False
             ElseIf M1nowTmp < CShort(M1selectRecipeTempLimitDown) Then    '檢查預熱溫度
-                MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
+                Dim unused6 = MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M1checkOK = False
                 Return False
                 'ElseIf M1SelectRecipeNumber <> 1 Then
@@ -5248,22 +5150,22 @@ Public Class Form1
                 '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
                 '    Return False
             Else
-                myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-                myPLC_Mitsubishi_M1.SetDevice("M50", 1) '手動切自動20150415
-                myPLC_Mitsubishi_M1.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                Dim unused5 = myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
+                Dim unused4 = myPLC_Mitsubishi_M1.SetDevice("M50", 1) '手動切自動20150415
+                Dim unused3 = myPLC_Mitsubishi_M1.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M1 START M7500 OFF.")
                 myTextLogger.Info("M7500:" & Get_DM_Value(myPLC_Mitsubishi_M1, "M7500") & " M718:" & Get_DM_Value(myPLC_Mitsubishi_M1, "M718"))
                 M1checkOK = False
                 'MsgBox("OK,機台可以啟動", CType(64, MsgBoxStyle), "訊息")
                 If isVisualLot Then
-                    MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
+                    Dim unused2 = MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
                 Else
-                    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
+                    Dim unused1 = MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
                 End If
             End If
         Else
             M1checkOK = False
-            MsgBox("配方表為空值/M1dtRecipe Is Nothing", 16, "警告")
+            Dim unused = MsgBox("配方表為空值/M1dtRecipe Is Nothing", 16, "警告")
             Return False
         End If
 
@@ -5277,23 +5179,23 @@ Public Class Form1
 
             'IT給
             For i = 0 To M1useSection - 1
-                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             'IT給
             For i = 0 To M1useSection - 1
                 'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M1heatingTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             '內建給
             For i = 0 To M1useSection - 1
-                M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M1heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             'IT給
             For i = 0 To M1useSection - 1
-                M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M1thermostaticTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             '內建給
@@ -5306,27 +5208,27 @@ Public Class Form1
             'M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
             'M1dropTempTime = CInt(5 * 10).ToString
             myTextLogger.Info("使用IT虛擬批降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
-            M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            M1dropTempTime = CInt(M1dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
         Else
             '收到完整配方
             myTextLogger.Info("M1SetRecipe " & isVisualLot & "正常批配方")
 
             For i = 0 To M1useSection - 1
-                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M1targetTemperature(i) = M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             For i = 0 To M1useSection - 1
                 'M1heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M1heatingTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M1heatingTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             For i = 0 To M1useSection - 1
                 'M1heatingAlarmTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                M1heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M1heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             For i = 0 To M1useSection - 1
-                M1thermostaticTime(i) = CInt((M1dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M1thermostaticTime(i) = CInt(M1dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             For i = 0 To M1useSection - 1
@@ -5334,12 +5236,12 @@ Public Class Form1
                 M1thermostaticAlarmTime(i) = CInt(M1thermostaticTime(i) + 1).ToString '恆溫時間+1
             Next
 
-            If (M1dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+            If M1dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                 myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                M1dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M1dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 myTextLogger.Info("使用IT降溫時間 " & M1dtRecipe.Rows(0).Item("降溫時間"))
-                M1dropTempTime = CInt((M1dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M1dropTempTime = CInt(M1dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             End If
 
         End If
@@ -5379,7 +5281,7 @@ Public Class Form1
         lab_M1thermostaticAlarmTime5_2.Text = (CInt(M1thermostaticAlarmTime(4)) / 10).ToString
         lab_M1thermostaticAlarmTime6_2.Text = (CInt(M1thermostaticAlarmTime(5)) / 10).ToString
 
-        txt_M1_selectRecipeResult.Text = M1selectRecipeTempLimitUp + "℃預熱上限 " + M1selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M1dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M1useSection).ToString
+        txt_M1_selectRecipeResult.Text = M1selectRecipeTempLimitUp + "℃預熱上限 " + M1selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M1dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M1useSection.ToString
 
         lab_M1_resultRecipeName.Text = "RecipeName:" & M1recipeName
     End Sub
@@ -5410,38 +5312,38 @@ Public Class Form1
                 FirstLotRecipeTableCompare = M2dtRecipe.Copy
             Else
                 For i = 0 To M2useSection - 1
-                    If M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString <>
-                        FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
+                    If M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString <>
+                        FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString Then
+                        Dim unused3 = MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused2 = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M2ReportCH, "E1",
                                                                           txt_M2_批號.Text, txt_M2_料號.Text, txt_M2_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M2recipeName,
-                                                                                                     "第" & i + 1 & "段_目標溫度",
-                                                                                                     M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_目標溫度",
+                                                                                                     M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
                         Return False
                     End If
 
-                    If M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString <>
-                       FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
+                    If M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString <>
+                       FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString Then
+                        Dim unused1 = MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M2ReportCH, "E1",
                                                                           txt_M2_批號.Text, txt_M2_料號.Text, txt_M2_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M2recipeName,
-                                                                                                     "第" & i + 1 & "段_恆溫時間",
-                                                                                                     M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_恆溫時間",
+                                                                                                     M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
@@ -5471,23 +5373,23 @@ Public Class Form1
 
                 'IT給
                 For i = 0 To M2useSection - 1
-                    M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 'IT給
                 For i = 0 To M2useSection - 1
                     'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M2heatingTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M2useSection - 1
-                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M2heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 'IT給
                 For i = 0 To M2useSection - 1
-                    M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M2thermostaticTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 '內建給
@@ -5500,27 +5402,27 @@ Public Class Form1
                 'M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
                 'M2dropTempTime = CInt(5 * 10).ToString
                 myTextLogger.Info("使用IT虛擬批降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
-                M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M2dropTempTime = CInt(M2dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 '收到完整配方
                 myTextLogger.Info("M2SetRecipe " & isVisualLot & "正常批配方")
 
                 For i = 0 To M2useSection - 1
-                    M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 For i = 0 To M2useSection - 1
                     'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M2heatingTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M2useSection - 1
                     'M2heatingAlarmTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M2heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 For i = 0 To M2useSection - 1
-                    M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M2thermostaticTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M2useSection - 1
@@ -5528,12 +5430,12 @@ Public Class Form1
                     M2thermostaticAlarmTime(i) = CInt(M2thermostaticTime(i) + 1).ToString '恆溫時間+1
                 Next
 
-                If (M2dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                If M2dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                     myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                    M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M2dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 Else
                     myTextLogger.Info("使用IT降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
-                    M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M2dropTempTime = CInt(M2dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 End If
 
             End If
@@ -5573,7 +5475,7 @@ Public Class Form1
             lab_M2thermostaticAlarmTime5_2.Text = (CInt(M2thermostaticAlarmTime(4)) / 10).ToString
             lab_M2thermostaticAlarmTime6_2.Text = (CInt(M2thermostaticAlarmTime(5)) / 10).ToString
 
-            txt_M2_selectRecipeResult.Text = M2selectRecipeTempLimitUp + "℃預熱上限 " + M2selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M2dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M2useSection).ToString
+            txt_M2_selectRecipeResult.Text = M2selectRecipeTempLimitUp + "℃預熱上限 " + M2selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M2dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M2useSection.ToString
 
             lab_M2_resultRecipeName.Text = "RecipeName:" & M2recipeName
 
@@ -5594,60 +5496,60 @@ Public Class Form1
             End If
 
             '設定Recipe參數: 目標溫度, 昇溫時間, 昇溫時間警報, 恆溫時間, 恆溫時間警報
-            myPLC_Mitsubishi_M2.SetDevice("D1000", CShort(Val(M2targetTemperature(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D1001", CShort(Val(M2targetTemperature(1))))
-            myPLC_Mitsubishi_M2.SetDevice("D1002", CShort(Val(M2targetTemperature(2))))
-            myPLC_Mitsubishi_M2.SetDevice("D1003", CShort(Val(M2targetTemperature(3))))
-            myPLC_Mitsubishi_M2.SetDevice("D1004", CShort(Val(M2targetTemperature(4))))
-            myPLC_Mitsubishi_M2.SetDevice("D1005", CShort(Val(M2targetTemperature(5))))
+            Dim unused45 = myPLC_Mitsubishi_M2.SetDevice("D1000", Val(M2targetTemperature(0)))
+            Dim unused44 = myPLC_Mitsubishi_M2.SetDevice("D1001", Val(M2targetTemperature(1)))
+            Dim unused43 = myPLC_Mitsubishi_M2.SetDevice("D1002", Val(M2targetTemperature(2)))
+            Dim unused42 = myPLC_Mitsubishi_M2.SetDevice("D1003", Val(M2targetTemperature(3)))
+            Dim unused41 = myPLC_Mitsubishi_M2.SetDevice("D1004", Val(M2targetTemperature(4)))
+            Dim unused40 = myPLC_Mitsubishi_M2.SetDevice("D1005", Val(M2targetTemperature(5)))
 
-            myPLC_Mitsubishi_M2.SetDevice("D1060", CShort(Val(M2heatingTime(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D1061", CShort(Val(M2heatingTime(1))))
-            myPLC_Mitsubishi_M2.SetDevice("D1062", CShort(Val(M2heatingTime(2))))
-            myPLC_Mitsubishi_M2.SetDevice("D1063", CShort(Val(M2heatingTime(3))))
-            myPLC_Mitsubishi_M2.SetDevice("D1064", CShort(Val(M2heatingTime(4))))
-            myPLC_Mitsubishi_M2.SetDevice("D1065", CShort(Val(M2heatingTime(5))))
+            Dim unused39 = myPLC_Mitsubishi_M2.SetDevice("D1060", Val(M2heatingTime(0)))
+            Dim unused38 = myPLC_Mitsubishi_M2.SetDevice("D1061", Val(M2heatingTime(1)))
+            Dim unused37 = myPLC_Mitsubishi_M2.SetDevice("D1062", Val(M2heatingTime(2)))
+            Dim unused36 = myPLC_Mitsubishi_M2.SetDevice("D1063", Val(M2heatingTime(3)))
+            Dim unused35 = myPLC_Mitsubishi_M2.SetDevice("D1064", Val(M2heatingTime(4)))
+            Dim unused34 = myPLC_Mitsubishi_M2.SetDevice("D1065", Val(M2heatingTime(5)))
 
-            myPLC_Mitsubishi_M2.SetDevice("D1030", CShort(Val(M2heatingAlarmTime(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D1031", CShort(Val(M2heatingAlarmTime(1))))
-            myPLC_Mitsubishi_M2.SetDevice("D1032", CShort(Val(M2heatingAlarmTime(2))))
-            myPLC_Mitsubishi_M2.SetDevice("D1033", CShort(Val(M2heatingAlarmTime(3))))
-            myPLC_Mitsubishi_M2.SetDevice("D1034", CShort(Val(M2heatingAlarmTime(4))))
-            myPLC_Mitsubishi_M2.SetDevice("D1035", CShort(Val(M2heatingAlarmTime(5))))
+            Dim unused33 = myPLC_Mitsubishi_M2.SetDevice("D1030", Val(M2heatingAlarmTime(0)))
+            Dim unused32 = myPLC_Mitsubishi_M2.SetDevice("D1031", Val(M2heatingAlarmTime(1)))
+            Dim unused31 = myPLC_Mitsubishi_M2.SetDevice("D1032", Val(M2heatingAlarmTime(2)))
+            Dim unused30 = myPLC_Mitsubishi_M2.SetDevice("D1033", Val(M2heatingAlarmTime(3)))
+            Dim unused29 = myPLC_Mitsubishi_M2.SetDevice("D1034", Val(M2heatingAlarmTime(4)))
+            Dim unused28 = myPLC_Mitsubishi_M2.SetDevice("D1035", Val(M2heatingAlarmTime(5)))
 
-            myPLC_Mitsubishi_M2.SetDevice("D1015", CShort(Val(M2thermostaticTime(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D1016", CShort(Val(M2thermostaticTime(1))))
-            myPLC_Mitsubishi_M2.SetDevice("D1017", CShort(Val(M2thermostaticTime(2))))
-            myPLC_Mitsubishi_M2.SetDevice("D1018", CShort(Val(M2thermostaticTime(3))))
-            myPLC_Mitsubishi_M2.SetDevice("D1019", CShort(Val(M2thermostaticTime(4))))
-            myPLC_Mitsubishi_M2.SetDevice("D1020", CShort(Val(M2thermostaticTime(5))))
+            Dim unused27 = myPLC_Mitsubishi_M2.SetDevice("D1015", Val(M2thermostaticTime(0)))
+            Dim unused26 = myPLC_Mitsubishi_M2.SetDevice("D1016", Val(M2thermostaticTime(1)))
+            Dim unused25 = myPLC_Mitsubishi_M2.SetDevice("D1017", Val(M2thermostaticTime(2)))
+            Dim unused24 = myPLC_Mitsubishi_M2.SetDevice("D1018", Val(M2thermostaticTime(3)))
+            Dim unused23 = myPLC_Mitsubishi_M2.SetDevice("D1019", Val(M2thermostaticTime(4)))
+            Dim unused22 = myPLC_Mitsubishi_M2.SetDevice("D1020", Val(M2thermostaticTime(5)))
 
-            myPLC_Mitsubishi_M2.SetDevice("D1045", CShort(Val(M2thermostaticAlarmTime(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D1046", CShort(Val(M2thermostaticAlarmTime(1))))
-            myPLC_Mitsubishi_M2.SetDevice("D1047", CShort(Val(M2thermostaticAlarmTime(2))))
-            myPLC_Mitsubishi_M2.SetDevice("D1048", CShort(Val(M2thermostaticAlarmTime(3))))
-            myPLC_Mitsubishi_M2.SetDevice("D1049", CShort(Val(M2thermostaticAlarmTime(4))))
-            myPLC_Mitsubishi_M2.SetDevice("D1050", CShort(Val(M2thermostaticAlarmTime(5))))
+            Dim unused21 = myPLC_Mitsubishi_M2.SetDevice("D1045", Val(M2thermostaticAlarmTime(0)))
+            Dim unused20 = myPLC_Mitsubishi_M2.SetDevice("D1046", Val(M2thermostaticAlarmTime(1)))
+            Dim unused19 = myPLC_Mitsubishi_M2.SetDevice("D1047", Val(M2thermostaticAlarmTime(2)))
+            Dim unused18 = myPLC_Mitsubishi_M2.SetDevice("D1048", Val(M2thermostaticAlarmTime(3)))
+            Dim unused17 = myPLC_Mitsubishi_M2.SetDevice("D1049", Val(M2thermostaticAlarmTime(4)))
+            Dim unused16 = myPLC_Mitsubishi_M2.SetDevice("D1050", Val(M2thermostaticAlarmTime(5)))
 
-            myPLC_Mitsubishi_M2.SetDevice("D1076", CShort(Val(M2dropTempTime))) '降溫時間
-            myPLC_Mitsubishi_M2.SetDevice("D1075", CShort(Val(M2useSection))) '使用段數
+            Dim unused15 = myPLC_Mitsubishi_M2.SetDevice("D1076", Val(M2dropTempTime)) '降溫時間
+            Dim unused14 = myPLC_Mitsubishi_M2.SetDevice("D1075", Val(M2useSection)) '使用段數
             'myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
-            myPLC_Mitsubishi_M2.SetDevice("D1089", CShort(M2dtRecipe.Rows(0).Item("模式"))) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
+            Dim unused13 = myPLC_Mitsubishi_M2.SetDevice("D1089", M2dtRecipe.Rows(0).Item("模式")) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
             If Not DropTimeReCheck(myPLC_Mitsubishi_M2, CShort(M2dropTempTime), M2dtRecipe) Then
-                MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
+                Dim unused12 = MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
                 myTextLogger.Info("降溫時間比對異常.")
                 Return False
             End If
 
             '即時更新人機畫面, 使用段數,第一段升溫時間,第一段目標溫度
-            myPLC_Mitsubishi_M2.SetDevice("D775", CShort(Val(M2useSection)))
-            myPLC_Mitsubishi_M2.SetDevice("D75", CShort(Val(M2heatingTime(0))))
-            myPLC_Mitsubishi_M2.SetDevice("D31", CShort(Val(M2targetTemperature(0))))
+            Dim unused11 = myPLC_Mitsubishi_M2.SetDevice("D775", Val(M2useSection))
+            Dim unused10 = myPLC_Mitsubishi_M2.SetDevice("D75", Val(M2heatingTime(0)))
+            Dim unused9 = myPLC_Mitsubishi_M2.SetDevice("D31", Val(M2targetTemperature(0)))
 
             '20150729 Set RecipeName To PLC
             If M2recipeName.Length > 0 Then
                 For i = 0 To 7  'D1080~D1087
-                    myPLC_Mitsubishi_M2.SetDevice("D" & (i + 1080), CShort(SetRecipeNameToPLC(i)))
+                    Dim unused8 = myPLC_Mitsubishi_M2.SetDevice("D" & (i + 1080), SetRecipeNameToPLC(i))
                 Next
             End If
 
@@ -5658,11 +5560,11 @@ Public Class Form1
 
             ''''''''''''''''''''''================================================================================'''''''''''''''''''''''''''''
             If M2nowTmp > CShort(M2selectRecipeTempLimitUp) Then    '檢查預熱溫度
-                MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
+                Dim unused7 = MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
                 M2checkOK = False
                 Return False
             ElseIf M2nowTmp < CShort(M2selectRecipeTempLimitDown) Then    '檢查預熱溫度
-                MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
+                Dim unused6 = MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M2checkOK = False
                 Return False
                 'ElseIf M2_D531 <> 1 Then
@@ -5670,22 +5572,22 @@ Public Class Form1
                 '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
                 '    Return False
             Else
-                myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
-                myPLC_Mitsubishi_M2.SetDevice("M50", 1) '手動切自動20150415
-                myPLC_Mitsubishi_M2.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                Dim unused5 = myPLC_Mitsubishi_M2.SetDevice("D4556", 1) 'PLC防呆0→1
+                Dim unused4 = myPLC_Mitsubishi_M2.SetDevice("M50", 1) '手動切自動20150415
+                Dim unused3 = myPLC_Mitsubishi_M2.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M2 START M7500 OFF.")
                 myTextLogger.Info("M7500:" & Get_DM_Value(myPLC_Mitsubishi_M2, "M7500") & " M718:" & Get_DM_Value(myPLC_Mitsubishi_M2, "M718"))
                 M2checkOK = False
                 'MsgBox("OK,機台可以啟動", CType(64, MsgBoxStyle), "訊息")
                 If isVisualLot Then
-                    MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
+                    Dim unused2 = MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
                 Else
-                    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
+                    Dim unused1 = MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
                 End If
             End If
         Else
             M2checkOK = False
-            MsgBox("配方表為空值/M2dtRecipe Is Nothing", 16, "警告")
+            Dim unused = MsgBox("配方表為空值/M2dtRecipe Is Nothing", 16, "警告")
             Return False
         End If
 
@@ -5699,23 +5601,23 @@ Public Class Form1
 
             'IT給
             For i = 0 To M2useSection - 1
-                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             'IT給
             For i = 0 To M2useSection - 1
                 'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M2heatingTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             '內建給
             For i = 0 To M2useSection - 1
-                M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M2heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             'IT給
             For i = 0 To M2useSection - 1
-                M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M2thermostaticTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             '內建給
@@ -5728,27 +5630,27 @@ Public Class Form1
             'M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
             'M2dropTempTime = CInt(5 * 10).ToString
             myTextLogger.Info("使用IT虛擬批降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
-            M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            M2dropTempTime = CInt(M2dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
         Else
             '收到完整配方
             myTextLogger.Info("M2SetRecipe " & isVisualLot & "正常批配方")
 
             For i = 0 To M2useSection - 1
-                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M2targetTemperature(i) = M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             For i = 0 To M2useSection - 1
                 'M2heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M2heatingTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M2heatingTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             For i = 0 To M2useSection - 1
                 'M2heatingAlarmTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                M2heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M2heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             For i = 0 To M2useSection - 1
-                M2thermostaticTime(i) = CInt((M2dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M2thermostaticTime(i) = CInt(M2dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             For i = 0 To M2useSection - 1
@@ -5756,12 +5658,12 @@ Public Class Form1
                 M2thermostaticAlarmTime(i) = CInt(M2thermostaticTime(i) + 1).ToString '恆溫時間+1
             Next
 
-            If (M2dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+            If M2dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                 myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                M2dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M2dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 myTextLogger.Info("使用IT降溫時間 " & M2dtRecipe.Rows(0).Item("降溫時間"))
-                M2dropTempTime = CInt((M2dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M2dropTempTime = CInt(M2dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             End If
 
         End If
@@ -5801,7 +5703,7 @@ Public Class Form1
         lab_M2thermostaticAlarmTime5_2.Text = (CInt(M2thermostaticAlarmTime(4)) / 10).ToString
         lab_M2thermostaticAlarmTime6_2.Text = (CInt(M2thermostaticAlarmTime(5)) / 10).ToString
 
-        txt_M2_selectRecipeResult.Text = M2selectRecipeTempLimitUp + "℃預熱上限 " + M2selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M2dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M2useSection).ToString
+        txt_M2_selectRecipeResult.Text = M2selectRecipeTempLimitUp + "℃預熱上限 " + M2selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M2dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M2useSection.ToString
 
         lab_M2_resultRecipeName.Text = "RecipeName:" & M2recipeName
     End Function
@@ -5850,38 +5752,38 @@ Public Class Form1
                 FirstLotRecipeTableCompare = M3dtRecipe.Copy
             Else
                 For i = 0 To M3useSection - 1
-                    If M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString <>
-                        FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
+                    If M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString <>
+                        FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString Then
+                        Dim unused3 = MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused2 = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M3ReportCH, "E1",
                                                                           txt_M3_批號.Text, txt_M3_料號.Text, txt_M3_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M3recipeName,
-                                                                                                     "第" & i + 1 & "段_目標溫度",
-                                                                                                     M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_目標溫度",
+                                                                                                     M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
                         Return False
                     End If
 
-                    If M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString <>
-                       FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
+                    If M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString <>
+                       FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString Then
+                        Dim unused1 = MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M3ReportCH, "E1",
                                                                           txt_M3_批號.Text, txt_M3_料號.Text, txt_M3_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M3recipeName,
-                                                                                                     "第" & i + 1 & "段_恆溫時間",
-                                                                                                     M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_恆溫時間",
+                                                                                                     M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
@@ -5911,23 +5813,23 @@ Public Class Form1
 
                 'IT給
                 For i = 0 To M3useSection - 1
-                    M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 'IT給
                 For i = 0 To M3useSection - 1
                     'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M3heatingTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M3useSection - 1
-                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M3heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 'IT給
                 For i = 0 To M3useSection - 1
-                    M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M3thermostaticTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 '內建給
@@ -5940,27 +5842,27 @@ Public Class Form1
                 'M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
                 'M3dropTempTime = CInt(5 * 10).ToString
                 myTextLogger.Info("使用IT虛擬批降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
-                M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M3dropTempTime = CInt(M3dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 '收到完整配方
                 myTextLogger.Info("M3SetRecipe " & isVisualLot & "正常批配方")
 
                 For i = 0 To M3useSection - 1
-                    M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 For i = 0 To M3useSection - 1
                     'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M3heatingTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M3useSection - 1
                     'M3heatingAlarmTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M3heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 For i = 0 To M3useSection - 1
-                    M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M3thermostaticTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M3useSection - 1
@@ -5968,12 +5870,12 @@ Public Class Form1
                     M3thermostaticAlarmTime(i) = CInt(M3thermostaticTime(i) + 1).ToString '恆溫時間+1
                 Next
 
-                If (M3dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                If M3dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                     myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                    M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M3dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 Else
                     myTextLogger.Info("使用IT降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
-                    M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M3dropTempTime = CInt(M3dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 End If
 
             End If
@@ -6013,7 +5915,7 @@ Public Class Form1
             lab_M3thermostaticAlarmTime5_2.Text = (CInt(M3thermostaticAlarmTime(4)) / 10).ToString
             lab_M3thermostaticAlarmTime6_2.Text = (CInt(M3thermostaticAlarmTime(5)) / 10).ToString
 
-            txt_M3_selectRecipeResult.Text = M3selectRecipeTempLimitUp + "℃預熱上限 " + M3selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M3dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M3useSection).ToString
+            txt_M3_selectRecipeResult.Text = M3selectRecipeTempLimitUp + "℃預熱上限 " + M3selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M3dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M3useSection.ToString
 
             lab_M3_resultRecipeName.Text = "RecipeName:" & M3recipeName
 
@@ -6034,60 +5936,60 @@ Public Class Form1
             End If
 
             '設定Recipe參數: 目標溫度, 昇溫時間, 昇溫時間警報, 恆溫時間, 恆溫時間警報
-            myPLC_Mitsubishi_M3.SetDevice("D1000", CShort(Val(M3targetTemperature(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D1001", CShort(Val(M3targetTemperature(1))))
-            myPLC_Mitsubishi_M3.SetDevice("D1002", CShort(Val(M3targetTemperature(2))))
-            myPLC_Mitsubishi_M3.SetDevice("D1003", CShort(Val(M3targetTemperature(3))))
-            myPLC_Mitsubishi_M3.SetDevice("D1004", CShort(Val(M3targetTemperature(4))))
-            myPLC_Mitsubishi_M3.SetDevice("D1005", CShort(Val(M3targetTemperature(5))))
+            Dim unused45 = myPLC_Mitsubishi_M3.SetDevice("D1000", Val(M3targetTemperature(0)))
+            Dim unused44 = myPLC_Mitsubishi_M3.SetDevice("D1001", Val(M3targetTemperature(1)))
+            Dim unused43 = myPLC_Mitsubishi_M3.SetDevice("D1002", Val(M3targetTemperature(2)))
+            Dim unused42 = myPLC_Mitsubishi_M3.SetDevice("D1003", Val(M3targetTemperature(3)))
+            Dim unused41 = myPLC_Mitsubishi_M3.SetDevice("D1004", Val(M3targetTemperature(4)))
+            Dim unused40 = myPLC_Mitsubishi_M3.SetDevice("D1005", Val(M3targetTemperature(5)))
 
-            myPLC_Mitsubishi_M3.SetDevice("D1060", CShort(Val(M3heatingTime(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D1061", CShort(Val(M3heatingTime(1))))
-            myPLC_Mitsubishi_M3.SetDevice("D1062", CShort(Val(M3heatingTime(2))))
-            myPLC_Mitsubishi_M3.SetDevice("D1063", CShort(Val(M3heatingTime(3))))
-            myPLC_Mitsubishi_M3.SetDevice("D1064", CShort(Val(M3heatingTime(4))))
-            myPLC_Mitsubishi_M3.SetDevice("D1065", CShort(Val(M3heatingTime(5))))
+            Dim unused39 = myPLC_Mitsubishi_M3.SetDevice("D1060", Val(M3heatingTime(0)))
+            Dim unused38 = myPLC_Mitsubishi_M3.SetDevice("D1061", Val(M3heatingTime(1)))
+            Dim unused37 = myPLC_Mitsubishi_M3.SetDevice("D1062", Val(M3heatingTime(2)))
+            Dim unused36 = myPLC_Mitsubishi_M3.SetDevice("D1063", Val(M3heatingTime(3)))
+            Dim unused35 = myPLC_Mitsubishi_M3.SetDevice("D1064", Val(M3heatingTime(4)))
+            Dim unused34 = myPLC_Mitsubishi_M3.SetDevice("D1065", Val(M3heatingTime(5)))
 
-            myPLC_Mitsubishi_M3.SetDevice("D1030", CShort(Val(M3heatingAlarmTime(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D1031", CShort(Val(M3heatingAlarmTime(1))))
-            myPLC_Mitsubishi_M3.SetDevice("D1032", CShort(Val(M3heatingAlarmTime(2))))
-            myPLC_Mitsubishi_M3.SetDevice("D1033", CShort(Val(M3heatingAlarmTime(3))))
-            myPLC_Mitsubishi_M3.SetDevice("D1034", CShort(Val(M3heatingAlarmTime(4))))
-            myPLC_Mitsubishi_M3.SetDevice("D1035", CShort(Val(M3heatingAlarmTime(5))))
+            Dim unused33 = myPLC_Mitsubishi_M3.SetDevice("D1030", Val(M3heatingAlarmTime(0)))
+            Dim unused32 = myPLC_Mitsubishi_M3.SetDevice("D1031", Val(M3heatingAlarmTime(1)))
+            Dim unused31 = myPLC_Mitsubishi_M3.SetDevice("D1032", Val(M3heatingAlarmTime(2)))
+            Dim unused30 = myPLC_Mitsubishi_M3.SetDevice("D1033", Val(M3heatingAlarmTime(3)))
+            Dim unused29 = myPLC_Mitsubishi_M3.SetDevice("D1034", Val(M3heatingAlarmTime(4)))
+            Dim unused28 = myPLC_Mitsubishi_M3.SetDevice("D1035", Val(M3heatingAlarmTime(5)))
 
-            myPLC_Mitsubishi_M3.SetDevice("D1015", CShort(Val(M3thermostaticTime(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D1016", CShort(Val(M3thermostaticTime(1))))
-            myPLC_Mitsubishi_M3.SetDevice("D1017", CShort(Val(M3thermostaticTime(2))))
-            myPLC_Mitsubishi_M3.SetDevice("D1018", CShort(Val(M3thermostaticTime(3))))
-            myPLC_Mitsubishi_M3.SetDevice("D1019", CShort(Val(M3thermostaticTime(4))))
-            myPLC_Mitsubishi_M3.SetDevice("D1020", CShort(Val(M3thermostaticTime(5))))
+            Dim unused27 = myPLC_Mitsubishi_M3.SetDevice("D1015", Val(M3thermostaticTime(0)))
+            Dim unused26 = myPLC_Mitsubishi_M3.SetDevice("D1016", Val(M3thermostaticTime(1)))
+            Dim unused25 = myPLC_Mitsubishi_M3.SetDevice("D1017", Val(M3thermostaticTime(2)))
+            Dim unused24 = myPLC_Mitsubishi_M3.SetDevice("D1018", Val(M3thermostaticTime(3)))
+            Dim unused23 = myPLC_Mitsubishi_M3.SetDevice("D1019", Val(M3thermostaticTime(4)))
+            Dim unused22 = myPLC_Mitsubishi_M3.SetDevice("D1020", Val(M3thermostaticTime(5)))
 
-            myPLC_Mitsubishi_M3.SetDevice("D1045", CShort(Val(M3thermostaticAlarmTime(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D1046", CShort(Val(M3thermostaticAlarmTime(1))))
-            myPLC_Mitsubishi_M3.SetDevice("D1047", CShort(Val(M3thermostaticAlarmTime(2))))
-            myPLC_Mitsubishi_M3.SetDevice("D1048", CShort(Val(M3thermostaticAlarmTime(3))))
-            myPLC_Mitsubishi_M3.SetDevice("D1049", CShort(Val(M3thermostaticAlarmTime(4))))
-            myPLC_Mitsubishi_M3.SetDevice("D1050", CShort(Val(M3thermostaticAlarmTime(5))))
+            Dim unused21 = myPLC_Mitsubishi_M3.SetDevice("D1045", Val(M3thermostaticAlarmTime(0)))
+            Dim unused20 = myPLC_Mitsubishi_M3.SetDevice("D1046", Val(M3thermostaticAlarmTime(1)))
+            Dim unused19 = myPLC_Mitsubishi_M3.SetDevice("D1047", Val(M3thermostaticAlarmTime(2)))
+            Dim unused18 = myPLC_Mitsubishi_M3.SetDevice("D1048", Val(M3thermostaticAlarmTime(3)))
+            Dim unused17 = myPLC_Mitsubishi_M3.SetDevice("D1049", Val(M3thermostaticAlarmTime(4)))
+            Dim unused16 = myPLC_Mitsubishi_M3.SetDevice("D1050", Val(M3thermostaticAlarmTime(5)))
 
-            myPLC_Mitsubishi_M3.SetDevice("D1076", CShort(Val(M3dropTempTime))) '降溫時間
-            myPLC_Mitsubishi_M3.SetDevice("D1075", CShort(Val(M3useSection))) '使用段數
+            Dim unused15 = myPLC_Mitsubishi_M3.SetDevice("D1076", Val(M3dropTempTime)) '降溫時間
+            Dim unused14 = myPLC_Mitsubishi_M3.SetDevice("D1075", Val(M3useSection)) '使用段數
             'myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
-            myPLC_Mitsubishi_M3.SetDevice("D1089", CShort(M3dtRecipe.Rows(0).Item("模式"))) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
+            Dim unused13 = myPLC_Mitsubishi_M3.SetDevice("D1089", M3dtRecipe.Rows(0).Item("模式")) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
             If Not DropTimeReCheck(myPLC_Mitsubishi_M3, CShort(M3dropTempTime), M3dtRecipe) Then
-                MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
+                Dim unused12 = MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
                 myTextLogger.Info("降溫時間比對異常.")
                 Return False
             End If
 
             '即時更新人機畫面, 使用段數,第一段升溫時間,第一段目標溫度
-            myPLC_Mitsubishi_M3.SetDevice("D775", CShort(Val(M3useSection)))
-            myPLC_Mitsubishi_M3.SetDevice("D75", CShort(Val(M3heatingTime(0))))
-            myPLC_Mitsubishi_M3.SetDevice("D31", CShort(Val(M3targetTemperature(0))))
+            Dim unused11 = myPLC_Mitsubishi_M3.SetDevice("D775", Val(M3useSection))
+            Dim unused10 = myPLC_Mitsubishi_M3.SetDevice("D75", Val(M3heatingTime(0)))
+            Dim unused9 = myPLC_Mitsubishi_M3.SetDevice("D31", Val(M3targetTemperature(0)))
 
             '20150729 Set RecipeName To PLC
             If M3recipeName.Length > 0 Then
                 For i = 0 To 7  'D1080~D1087
-                    myPLC_Mitsubishi_M3.SetDevice("D" & (i + 1080), CShort(SetRecipeNameToPLC(i)))
+                    Dim unused8 = myPLC_Mitsubishi_M3.SetDevice("D" & (i + 1080), SetRecipeNameToPLC(i))
                 Next
             End If
 
@@ -6098,11 +6000,11 @@ Public Class Form1
 
             ''''''''''''''''''''''================================================================================'''''''''''''''''''''''''''''
             If M3nowTmp > CShort(M3selectRecipeTempLimitUp) Then    '檢查預熱溫度
-                MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
+                Dim unused7 = MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
                 M3checkOK = False
                 Return False
             ElseIf M3nowTmp < CShort(M3selectRecipeTempLimitDown) Then    '檢查預熱溫度
-                MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
+                Dim unused6 = MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M3checkOK = False
                 Return False
                 'ElseIf M3_D531 <> 1 Then
@@ -6110,22 +6012,22 @@ Public Class Form1
                 '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
                 '    Return False
             Else
-                myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
-                myPLC_Mitsubishi_M3.SetDevice("M50", 1) '手動切自動20150415
-                myPLC_Mitsubishi_M3.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                Dim unused5 = myPLC_Mitsubishi_M3.SetDevice("D4556", 1) 'PLC防呆0→1
+                Dim unused4 = myPLC_Mitsubishi_M3.SetDevice("M50", 1) '手動切自動20150415
+                Dim unused3 = myPLC_Mitsubishi_M3.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M3 START M7500 OFF.")
                 myTextLogger.Info("M7500:" & Get_DM_Value(myPLC_Mitsubishi_M3, "M7500") & " M718:" & Get_DM_Value(myPLC_Mitsubishi_M3, "M718"))
                 M3checkOK = False
                 'MsgBox("OK,機台可以啟動", CType(64, MsgBoxStyle), "訊息")
                 If isVisualLot Then
-                    MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
+                    Dim unused2 = MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
                 Else
-                    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
+                    Dim unused1 = MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
                 End If
             End If
         Else
             M3checkOK = False
-            MsgBox("配方表為空值/M3dtRecipe Is Nothing", 16, "警告")
+            Dim unused = MsgBox("配方表為空值/M3dtRecipe Is Nothing", 16, "警告")
             Return False
         End If
 
@@ -6139,23 +6041,23 @@ Public Class Form1
 
             'IT給
             For i = 0 To M3useSection - 1
-                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             'IT給
             For i = 0 To M3useSection - 1
                 'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M3heatingTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             '內建給
             For i = 0 To M3useSection - 1
-                M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M3heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             'IT給
             For i = 0 To M3useSection - 1
-                M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M3thermostaticTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             '內建給
@@ -6168,27 +6070,27 @@ Public Class Form1
             'M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
             'M3dropTempTime = CInt(5 * 10).ToString
             myTextLogger.Info("使用IT虛擬批降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
-            M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            M3dropTempTime = CInt(M3dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
         Else
             '收到完整配方
             myTextLogger.Info("M3SetRecipe " & isVisualLot & "正常批配方")
 
             For i = 0 To M3useSection - 1
-                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M3targetTemperature(i) = M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             For i = 0 To M3useSection - 1
                 'M3heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M3heatingTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M3heatingTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             For i = 0 To M3useSection - 1
                 'M3heatingAlarmTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                M3heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M3heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             For i = 0 To M3useSection - 1
-                M3thermostaticTime(i) = CInt((M3dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M3thermostaticTime(i) = CInt(M3dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             For i = 0 To M3useSection - 1
@@ -6196,12 +6098,12 @@ Public Class Form1
                 M3thermostaticAlarmTime(i) = CInt(M3thermostaticTime(i) + 1).ToString '恆溫時間+1
             Next
 
-            If (M3dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+            If M3dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                 myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                M3dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M3dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 myTextLogger.Info("使用IT降溫時間 " & M3dtRecipe.Rows(0).Item("降溫時間"))
-                M3dropTempTime = CInt((M3dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M3dropTempTime = CInt(M3dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             End If
 
         End If
@@ -6241,7 +6143,7 @@ Public Class Form1
         lab_M3thermostaticAlarmTime5_2.Text = (CInt(M3thermostaticAlarmTime(4)) / 10).ToString
         lab_M3thermostaticAlarmTime6_2.Text = (CInt(M3thermostaticAlarmTime(5)) / 10).ToString
 
-        txt_M3_selectRecipeResult.Text = M3selectRecipeTempLimitUp + "℃預熱上限 " + M3selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M3dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M3useSection).ToString
+        txt_M3_selectRecipeResult.Text = M3selectRecipeTempLimitUp + "℃預熱上限 " + M3selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M3dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M3useSection.ToString
 
         lab_M3_resultRecipeName.Text = "RecipeName:" & M3recipeName
     End Function
@@ -6272,38 +6174,38 @@ Public Class Form1
                 FirstLotRecipeTableCompare = M4dtRecipe.Copy
             Else
                 For i = 0 To M4useSection - 1
-                    If M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString <>
-                        FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
+                    If M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString <>
+                        FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString Then
+                        Dim unused3 = MsgBox(tmpRow.Item("LotNo").ToString & "目標溫度配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused2 = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M4ReportCH, "E1",
                                                                           txt_M4_批號.Text, txt_M4_料號.Text, txt_M4_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M4recipeName,
-                                                                                                     "第" & i + 1 & "段_目標溫度",
-                                                                                                     M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_目標溫度").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_目標溫度",
+                                                                                                     M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_目標溫度").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
                         Return False
                     End If
 
-                    If M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString <>
-                       FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString Then
-                        MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
+                    If M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString <>
+                       FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString Then
+                        Dim unused1 = MsgBox(tmpRow.Item("LotNo").ToString & "恆溫時間配方不同", 16, "警告")
 
                         Try
-                            RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
+                            Dim unused = RecipeService_WS_Baking.InsertEPLAlertSpecLog(dtMachineSetting.Rows(0).Item("MachineNo"),
                                                                           dtFormName.Rows(0).Item("SetName"),
                                                                           M4ReportCH, "E1",
                                                                           txt_M4_批號.Text, txt_M4_料號.Text, txt_M4_UID.Text,
                                                                           InsertEPLAlertSpecLogToString(M4recipeName,
-                                                                                                     "第" & i + 1 & "段_恆溫時間",
-                                                                                                     M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, "",
-                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & i + 1 & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
+                                                                                                     "第" & (i + 1) & "段_恆溫時間",
+                                                                                                     M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, "",
+                                                                                                     FirstLotRecipeTableCompare.Rows(0).Item("第" & (i + 1) & "段_恆溫時間").ToString, ""), "E1(Spec NG)")
                         Catch ex As Exception
 
                         End Try
@@ -6333,23 +6235,23 @@ Public Class Form1
 
                 'IT給
                 For i = 0 To M4useSection - 1
-                    M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 'IT給
                 For i = 0 To M4useSection - 1
                     'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M4heatingTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 '內建給
                 For i = 0 To M4useSection - 1
-                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M4heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 'IT給
                 For i = 0 To M4useSection - 1
-                    M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M4thermostaticTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 '內建給
@@ -6361,27 +6263,27 @@ Public Class Form1
                 '內建給
                 'M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
                 myTextLogger.Info("使用IT虛擬批降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
-                M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M4dropTempTime = CInt(M4dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 '收到完整配方
                 myTextLogger.Info("M4SetRecipe " & isVisualLot & "正常批配方")
 
                 For i = 0 To M4useSection - 1
-                    M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                    M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
                 Next
 
                 For i = 0 To M4useSection - 1
                     'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                    M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                    M4heatingTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M4useSection - 1
                     'M4heatingAlarmTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                    M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                    M4heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
                 Next
 
                 For i = 0 To M4useSection - 1
-                    M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                    M4thermostaticTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
                 Next
 
                 For i = 0 To M4useSection - 1
@@ -6389,12 +6291,12 @@ Public Class Form1
                     M4thermostaticAlarmTime(i) = CInt(M4thermostaticTime(i) + 1).ToString '恆溫時間+1
                 Next
 
-                If (M4dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+                If M4dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                     myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                    M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M4dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 Else
                     myTextLogger.Info("使用IT降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
-                    M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                    M4dropTempTime = CInt(M4dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
                 End If
 
             End If
@@ -6434,7 +6336,7 @@ Public Class Form1
             lab_M4thermostaticAlarmTime5_2.Text = (CInt(M4thermostaticAlarmTime(4)) / 10).ToString
             lab_M4thermostaticAlarmTime6_2.Text = (CInt(M4thermostaticAlarmTime(5)) / 10).ToString
 
-            txt_M4_selectRecipeResult.Text = M4selectRecipeTempLimitUp + "℃預熱上限 " + M4selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M4dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M4useSection).ToString
+            txt_M4_selectRecipeResult.Text = M4selectRecipeTempLimitUp + "℃預熱上限 " + M4selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M4dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M4useSection.ToString
 
             lab_M4_resultRecipeName.Text = "RecipeName:" & M4recipeName
 
@@ -6455,60 +6357,60 @@ Public Class Form1
             End If
 
             '設定Recipe參數: 目標溫度, 昇溫時間, 昇溫時間警報, 恆溫時間, 恆溫時間警報
-            myPLC_Mitsubishi_M4.SetDevice("D1000", CShort(Val(M4targetTemperature(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D1001", CShort(Val(M4targetTemperature(1))))
-            myPLC_Mitsubishi_M4.SetDevice("D1002", CShort(Val(M4targetTemperature(2))))
-            myPLC_Mitsubishi_M4.SetDevice("D1003", CShort(Val(M4targetTemperature(3))))
-            myPLC_Mitsubishi_M4.SetDevice("D1004", CShort(Val(M4targetTemperature(4))))
-            myPLC_Mitsubishi_M4.SetDevice("D1005", CShort(Val(M4targetTemperature(5))))
+            Dim unused45 = myPLC_Mitsubishi_M4.SetDevice("D1000", Val(M4targetTemperature(0)))
+            Dim unused44 = myPLC_Mitsubishi_M4.SetDevice("D1001", Val(M4targetTemperature(1)))
+            Dim unused43 = myPLC_Mitsubishi_M4.SetDevice("D1002", Val(M4targetTemperature(2)))
+            Dim unused42 = myPLC_Mitsubishi_M4.SetDevice("D1003", Val(M4targetTemperature(3)))
+            Dim unused41 = myPLC_Mitsubishi_M4.SetDevice("D1004", Val(M4targetTemperature(4)))
+            Dim unused40 = myPLC_Mitsubishi_M4.SetDevice("D1005", Val(M4targetTemperature(5)))
 
-            myPLC_Mitsubishi_M4.SetDevice("D1060", CShort(Val(M4heatingTime(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D1061", CShort(Val(M4heatingTime(1))))
-            myPLC_Mitsubishi_M4.SetDevice("D1062", CShort(Val(M4heatingTime(2))))
-            myPLC_Mitsubishi_M4.SetDevice("D1063", CShort(Val(M4heatingTime(3))))
-            myPLC_Mitsubishi_M4.SetDevice("D1064", CShort(Val(M4heatingTime(4))))
-            myPLC_Mitsubishi_M4.SetDevice("D1065", CShort(Val(M4heatingTime(5))))
+            Dim unused39 = myPLC_Mitsubishi_M4.SetDevice("D1060", Val(M4heatingTime(0)))
+            Dim unused38 = myPLC_Mitsubishi_M4.SetDevice("D1061", Val(M4heatingTime(1)))
+            Dim unused37 = myPLC_Mitsubishi_M4.SetDevice("D1062", Val(M4heatingTime(2)))
+            Dim unused36 = myPLC_Mitsubishi_M4.SetDevice("D1063", Val(M4heatingTime(3)))
+            Dim unused35 = myPLC_Mitsubishi_M4.SetDevice("D1064", Val(M4heatingTime(4)))
+            Dim unused34 = myPLC_Mitsubishi_M4.SetDevice("D1065", Val(M4heatingTime(5)))
 
-            myPLC_Mitsubishi_M4.SetDevice("D1030", CShort(Val(M4heatingAlarmTime(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D1031", CShort(Val(M4heatingAlarmTime(1))))
-            myPLC_Mitsubishi_M4.SetDevice("D1032", CShort(Val(M4heatingAlarmTime(2))))
-            myPLC_Mitsubishi_M4.SetDevice("D1033", CShort(Val(M4heatingAlarmTime(3))))
-            myPLC_Mitsubishi_M4.SetDevice("D1034", CShort(Val(M4heatingAlarmTime(4))))
-            myPLC_Mitsubishi_M4.SetDevice("D1035", CShort(Val(M4heatingAlarmTime(5))))
+            Dim unused33 = myPLC_Mitsubishi_M4.SetDevice("D1030", Val(M4heatingAlarmTime(0)))
+            Dim unused32 = myPLC_Mitsubishi_M4.SetDevice("D1031", Val(M4heatingAlarmTime(1)))
+            Dim unused31 = myPLC_Mitsubishi_M4.SetDevice("D1032", Val(M4heatingAlarmTime(2)))
+            Dim unused30 = myPLC_Mitsubishi_M4.SetDevice("D1033", Val(M4heatingAlarmTime(3)))
+            Dim unused29 = myPLC_Mitsubishi_M4.SetDevice("D1034", Val(M4heatingAlarmTime(4)))
+            Dim unused28 = myPLC_Mitsubishi_M4.SetDevice("D1035", Val(M4heatingAlarmTime(5)))
 
-            myPLC_Mitsubishi_M4.SetDevice("D1015", CShort(Val(M4thermostaticTime(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D1016", CShort(Val(M4thermostaticTime(1))))
-            myPLC_Mitsubishi_M4.SetDevice("D1017", CShort(Val(M4thermostaticTime(2))))
-            myPLC_Mitsubishi_M4.SetDevice("D1018", CShort(Val(M4thermostaticTime(3))))
-            myPLC_Mitsubishi_M4.SetDevice("D1019", CShort(Val(M4thermostaticTime(4))))
-            myPLC_Mitsubishi_M4.SetDevice("D1020", CShort(Val(M4thermostaticTime(5))))
+            Dim unused27 = myPLC_Mitsubishi_M4.SetDevice("D1015", Val(M4thermostaticTime(0)))
+            Dim unused26 = myPLC_Mitsubishi_M4.SetDevice("D1016", Val(M4thermostaticTime(1)))
+            Dim unused25 = myPLC_Mitsubishi_M4.SetDevice("D1017", Val(M4thermostaticTime(2)))
+            Dim unused24 = myPLC_Mitsubishi_M4.SetDevice("D1018", Val(M4thermostaticTime(3)))
+            Dim unused23 = myPLC_Mitsubishi_M4.SetDevice("D1019", Val(M4thermostaticTime(4)))
+            Dim unused22 = myPLC_Mitsubishi_M4.SetDevice("D1020", Val(M4thermostaticTime(5)))
 
-            myPLC_Mitsubishi_M4.SetDevice("D1045", CShort(Val(M4thermostaticAlarmTime(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D1046", CShort(Val(M4thermostaticAlarmTime(1))))
-            myPLC_Mitsubishi_M4.SetDevice("D1047", CShort(Val(M4thermostaticAlarmTime(2))))
-            myPLC_Mitsubishi_M4.SetDevice("D1048", CShort(Val(M4thermostaticAlarmTime(3))))
-            myPLC_Mitsubishi_M4.SetDevice("D1049", CShort(Val(M4thermostaticAlarmTime(4))))
-            myPLC_Mitsubishi_M4.SetDevice("D1050", CShort(Val(M4thermostaticAlarmTime(5))))
+            Dim unused21 = myPLC_Mitsubishi_M4.SetDevice("D1045", Val(M4thermostaticAlarmTime(0)))
+            Dim unused20 = myPLC_Mitsubishi_M4.SetDevice("D1046", Val(M4thermostaticAlarmTime(1)))
+            Dim unused19 = myPLC_Mitsubishi_M4.SetDevice("D1047", Val(M4thermostaticAlarmTime(2)))
+            Dim unused18 = myPLC_Mitsubishi_M4.SetDevice("D1048", Val(M4thermostaticAlarmTime(3)))
+            Dim unused17 = myPLC_Mitsubishi_M4.SetDevice("D1049", Val(M4thermostaticAlarmTime(4)))
+            Dim unused16 = myPLC_Mitsubishi_M4.SetDevice("D1050", Val(M4thermostaticAlarmTime(5)))
 
-            myPLC_Mitsubishi_M4.SetDevice("D1076", CShort(Val(M4dropTempTime))) '降溫時間
-            myPLC_Mitsubishi_M4.SetDevice("D1075", CShort(Val(M4useSection))) '使用段數
+            Dim unused15 = myPLC_Mitsubishi_M4.SetDevice("D1076", Val(M4dropTempTime)) '降溫時間
+            Dim unused14 = myPLC_Mitsubishi_M4.SetDevice("D1075", Val(M4useSection)) '使用段數
             'myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
-            myPLC_Mitsubishi_M4.SetDevice("D1089", CShort(M4dtRecipe.Rows(0).Item("模式"))) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
+            Dim unused13 = myPLC_Mitsubishi_M4.SetDevice("D1089", M4dtRecipe.Rows(0).Item("模式")) 'myPLC_Mitsubishi.SetDevice("D1089", 0) '氮氣mode→0
             If Not DropTimeReCheck(myPLC_Mitsubishi_M4, CShort(M4dropTempTime), M4dtRecipe) Then
-                MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
+                Dim unused12 = MsgBox("降溫時間比對異常." & vbCrLf & " DropTemperature Error.", 16, "警告")
                 myTextLogger.Info("降溫時間比對異常.")
                 Return False
             End If
 
             '即時更新人機畫面, 使用段數,第一段升溫時間,第一段目標溫度
-            myPLC_Mitsubishi_M4.SetDevice("D775", CShort(Val(M4useSection)))
-            myPLC_Mitsubishi_M4.SetDevice("D75", CShort(Val(M4heatingTime(0))))
-            myPLC_Mitsubishi_M4.SetDevice("D31", CShort(Val(M4targetTemperature(0))))
+            Dim unused11 = myPLC_Mitsubishi_M4.SetDevice("D775", Val(M4useSection))
+            Dim unused10 = myPLC_Mitsubishi_M4.SetDevice("D75", Val(M4heatingTime(0)))
+            Dim unused9 = myPLC_Mitsubishi_M4.SetDevice("D31", Val(M4targetTemperature(0)))
 
             '20150729 Set RecipeName To PLC
             If M4recipeName.Length > 0 Then
                 For i = 0 To 7  'D1080~D1087
-                    myPLC_Mitsubishi_M4.SetDevice("D" & (i + 1080), CShort(SetRecipeNameToPLC(i)))
+                    Dim unused8 = myPLC_Mitsubishi_M4.SetDevice("D" & (i + 1080), SetRecipeNameToPLC(i))
                 Next
             End If
 
@@ -6519,11 +6421,11 @@ Public Class Form1
 
             ''''''''''''''''''''''================================================================================'''''''''''''''''''''''''''''
             If M4nowTmp > CShort(M4selectRecipeTempLimitUp) Then    '檢查預熱溫度
-                MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
+                Dim unused7 = MsgBox("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", 16, "警告")
                 M4checkOK = False
                 Return False
             ElseIf M4nowTmp < CShort(M4selectRecipeTempLimitDown) Then    '檢查預熱溫度
-                MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
+                Dim unused6 = MsgBox("溫度未達到預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", 16, "警告")
                 M4checkOK = False
                 Return False
                 'ElseIf M4_D531 <> 1 Then
@@ -6531,22 +6433,22 @@ Public Class Form1
                 '    MsgBox("機台請設定在程式1." & vbCrLf & "Please set to Recipe 1.", CType(64, MsgBoxStyle), "配方選擇錯誤")
                 '    Return False
             Else
-                myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
-                myPLC_Mitsubishi_M4.SetDevice("M50", 1) '手動切自動20150415
-                myPLC_Mitsubishi_M4.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                Dim unused5 = myPLC_Mitsubishi_M4.SetDevice("D4556", 1) 'PLC防呆0→1
+                Dim unused4 = myPLC_Mitsubishi_M4.SetDevice("M50", 1) '手動切自動20150415
+                Dim unused3 = myPLC_Mitsubishi_M4.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                 myTextLogger.Info("M4 START M7500 OFF.")
                 myTextLogger.Info("M7500:" & Get_DM_Value(myPLC_Mitsubishi_M4, "M7500") & " M718:" & Get_DM_Value(myPLC_Mitsubishi_M4, "M718"))
                 M4checkOK = False
                 'MsgBox("OK,機台可以啟動", CType(64, MsgBoxStyle), "訊息")
                 If isVisualLot Then
-                    MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
+                    Dim unused2 = MsgBox("使用虛擬批配方,Recipe參數設定完成." & vbCrLf & "Setting VisualLot Recipe Finish.", 64, "設定完成")
                 Else
-                    MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
+                    Dim unused1 = MsgBox("使用正常批配方,Recipe參數設定完成." & vbCrLf & "Setting NormalLot Recipe Finish.", 64, "設定完成")
                 End If
             End If
         Else
             M4checkOK = False
-            MsgBox("配方表為空值/M4dtRecipe Is Nothing", 16, "警告")
+            Dim unused = MsgBox("配方表為空值/M4dtRecipe Is Nothing", 16, "警告")
             Return False
         End If
 
@@ -6560,23 +6462,23 @@ Public Class Form1
 
             'IT給
             For i = 0 To M4useSection - 1
-                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             'IT給
             For i = 0 To M4useSection - 1
                 'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M4heatingTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             '內建給
             For i = 0 To M4useSection - 1
-                M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M4heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             'IT給
             For i = 0 To M4useSection - 1
-                M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M4thermostaticTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             '內建給
@@ -6588,27 +6490,27 @@ Public Class Form1
             '內建給
             'M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
             myTextLogger.Info("使用IT虛擬批降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
-            M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+            M4dropTempTime = CInt(M4dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
         Else
             '收到完整配方
             myTextLogger.Info("M4SetRecipe " & isVisualLot & "正常批配方")
 
             For i = 0 To M4useSection - 1
-                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_目標溫度")
+                M4targetTemperature(i) = M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_目標溫度")
             Next
 
             For i = 0 To M4useSection - 1
                 'M4heatingTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫時間")) * 10).ToString
-                M4heatingTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_升溫時間")) * 10).ToString
+                M4heatingTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_升溫時間") * 10).ToString
             Next
 
             For i = 0 To M4useSection - 1
                 'M4heatingAlarmTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段_升溫警報時間")) * 10).ToString
-                M4heatingAlarmTime(i) = CInt((dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間")) * 10).ToString
+                M4heatingAlarmTime(i) = CInt(dtDefaultRecipe.Rows(0).Item("第" & dtNumTable.Rows(i).Item("Num").ToString & "段升溫警報時間") * 10).ToString
             Next
 
             For i = 0 To M4useSection - 1
-                M4thermostaticTime(i) = CInt((M4dtRecipe.Rows(0).Item("第" & i + 1 & "段_恆溫時間")) * 10).ToString
+                M4thermostaticTime(i) = CInt(M4dtRecipe.Rows(0).Item("第" & (i + 1) & "段_恆溫時間") * 10).ToString
             Next
 
             For i = 0 To M4useSection - 1
@@ -6616,12 +6518,12 @@ Public Class Form1
                 M4thermostaticAlarmTime(i) = CInt(M4thermostaticTime(i) + 1).ToString '恆溫時間+1
             Next
 
-            If (M4dtRecipe.Rows(0).Item("降溫時間")) = "-1" Then
+            If M4dtRecipe.Rows(0).Item("降溫時間") = "-1" Then
                 myTextLogger.Info("使用內建降溫時間 " & dtDefaultRecipe.Rows(0).Item("降溫時間"))
-                M4dropTempTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M4dropTempTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
             Else
                 myTextLogger.Info("使用IT降溫時間 " & M4dtRecipe.Rows(0).Item("降溫時間"))
-                M4dropTempTime = CInt((M4dtRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+                M4dropTempTime = CInt(M4dtRecipe.Rows(0).Item("降溫時間") * 10).ToString
             End If
 
         End If
@@ -6661,20 +6563,19 @@ Public Class Form1
         lab_M4thermostaticAlarmTime5_2.Text = (CInt(M4thermostaticAlarmTime(4)) / 10).ToString
         lab_M4thermostaticAlarmTime6_2.Text = (CInt(M4thermostaticAlarmTime(5)) / 10).ToString
 
-        txt_M4_selectRecipeResult.Text = M4selectRecipeTempLimitUp + "℃預熱上限 " + M4selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M4dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + (M4useSection).ToString
+        txt_M4_selectRecipeResult.Text = M4selectRecipeTempLimitUp + "℃預熱上限 " + M4selectRecipeTempLimitDown + "℃預熱下限 " + (CInt(M4dropTempTime) / 10).ToString + "分降溫 " + "使用段數:" + M4useSection.ToString
 
         lab_M4_resultRecipeName.Text = "RecipeName:" & M4recipeName
     End Function
 
     Private Function DropTimeReCheck(ByVal plc As PLC_MITSUBISHI, ByVal DropTime As String, ByVal rp_tb As DataTable)
         Dim tmpShort As Short
-        Dim GetValue As Integer = -1
         Dim tmpDropTime As String
 
-        GetValue = plc.GetDevice("D1076", tmpShort)
+        Dim GetValue As Integer = plc.GetDevice("D1076", tmpShort)
 
-        If (rp_tb.Rows(0).Item("降溫時間")) = "-1" Then
-            tmpDropTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
+        If rp_tb.Rows(0).Item("降溫時間") = "-1" Then
+            tmpDropTime = CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString
 
             If tmpDropTime <> DropTime Then
                 myTextLogger.Info("預設降溫時間錯誤" & DropTime & " 預設" & tmpDropTime)
@@ -6693,11 +6594,9 @@ Public Class Form1
 
     Private Function GetProducingTime(ByVal plc As PLC_MITSUBISHI) As Integer
         Dim tmpShort As Short
-        Dim GetValue As Integer = -1
 
-        GetValue = plc.GetDevice("D69", tmpShort)
-
-        Return (GetValue / 10)
+        Dim GetValue As Integer = plc.GetDevice("D69", tmpShort)
+        Return GetValue / 10
     End Function
 
     Private Function GetProducingTime(ByVal dt As DataTable) As Integer
@@ -6705,13 +6604,13 @@ Public Class Form1
         Dim result As Integer = 0
 
         For i = 0 To dt.Columns.Count - 1
-            If (dt.Columns(i).ColumnName.IndexOf("時間")) > 0 Then
-                result = result + CInt(dt.Rows(0).Item(i).ToString)
+            If dt.Columns(i).ColumnName.IndexOf("時間") > 0 Then
+                result += CInt(dt.Rows(0).Item(i).ToString)
             End If
 
-            If (dt.Columns(i).ColumnName.IndexOf("升溫時間")) > 0 Then
+            If dt.Columns(i).ColumnName.IndexOf("升溫時間") > 0 Then
                 If dt.Rows(0).Item(i).ToString = "0" Then
-                    result = result + 5
+                    result += 5
                 End If
             End If
         Next
@@ -6725,13 +6624,12 @@ Public Class Form1
 
 
     Private Function BarcodeStringToAsciiHex(ByVal BarcodeString As String, ByVal WordCount As Integer) As Integer()
-        '20150729
-        Dim tmpPartNumberText As String = Nothing
         Dim tmpString((WordCount * 2) - 1) As String
         Dim tmpResult(WordCount - 1) As String
         Dim result(WordCount - 1) As Integer
 
-        tmpPartNumberText = BarcodeString
+        '20150729
+        Dim tmpPartNumberText As String = BarcodeString
 
         '字串長度補到WordCount * 2
         Do
@@ -6973,9 +6871,9 @@ Public Class Form1
         End If
 
         Dim Check72 As Integer
-        Check72 = CheckMax72(M1tmpProducingTable)
+        Check72 = CheckMax72(M1tmpProducingTable, txt_M1_InputPiece.Text)
         If Check72 <> 0 Then
-            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused10 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
 
@@ -6984,18 +6882,18 @@ Public Class Form1
             Dim currProc As String = ""
 
             If txt_M1_InputPiece.Text = "" Then
-                MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
+                Dim unused9 = MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M1_工號.Text = "" Then
-                MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
+                Dim unused8 = MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M1_料號.Text = "dummy" Then
                 'M1dummyCounter += 1
-                MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Dim unused7 = MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
                 Exit Sub
             End If
 
@@ -7004,7 +6902,7 @@ Public Class Form1
                     InsertNewDataToTmpTable(M1tmpProducingTable, txt_M1_machineNo.Text, currProc, txt_M1_料號.Text, txt_M1_批號.Text.ToUpper,
                                   totalPiece, "0", "0", txt_M1_InputPiece.Text, txt_M1_工號.Text)
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
                 'txt_M1_批號.Text = txt_M1_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
@@ -7012,15 +6910,15 @@ Public Class Form1
                 ConnectToDetailDB()
 
                 If txt_M1_批號.TextLength < 14 Then
-                    MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
+                    Dim unused5 = MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
                     Exit Sub
                 End If
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M1_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M1_批號.Text.Remove(0, 14))
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(txt_M1_批號.Text.Substring(0, 14).ToString, 0) '群策層別強制0 CInt(txt_M1_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                    Dim unused4 = MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
                 End If
 
@@ -7031,11 +6929,11 @@ Public Class Form1
                     M1EXEcurrProc = currProc
 
                     If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                        Dim unused3 = MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
                         Exit Sub
                     End If
                 Else
-                    MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                    Dim unused2 = MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
                     Exit Sub
                 End If
 
@@ -7048,11 +6946,11 @@ Public Class Form1
                     'InsertDataToDetailsAccess(txt_M1_批號.Text, currProc, txt_M1_machineNo.Text, M1ReportCH, txt_M1_InputPiece.Text, "")
                     'myTextLogger.Info(M1ReportCH & " InsertDataToDetailsAccess")
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused1 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             End If
         Else
-            MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
+            Dim unused = MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
         End If
     End Sub
 
@@ -7068,9 +6966,9 @@ Public Class Form1
         End If
 
         Dim Check72 As Integer
-        Check72 = CheckMax72(M2tmpProducingTable)
+        Check72 = CheckMax72(M2tmpProducingTable, txt_M2_InputPiece.Text)
         If Check72 <> 0 Then
-            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused10 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
 
@@ -7079,18 +6977,18 @@ Public Class Form1
             Dim currProc As String = ""
 
             If txt_M2_InputPiece.Text = "" Then
-                MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
+                Dim unused9 = MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M2_工號.Text = "" Then
-                MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
+                Dim unused8 = MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M2_料號.Text = "dummy" Then
                 'M2dummyCounter += 1
-                MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Dim unused7 = MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
                 Exit Sub
             End If
 
@@ -7099,7 +6997,7 @@ Public Class Form1
                     InsertNewDataToTmpTable(M2tmpProducingTable, txt_M2_machineNo.Text, currProc, txt_M2_料號.Text, txt_M2_批號.Text.ToUpper,
                                   totalPiece, "0", "0", txt_M2_InputPiece.Text, txt_M2_工號.Text)
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
                 'txt_M2_批號.Text = txt_M2_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
@@ -7107,15 +7005,15 @@ Public Class Form1
                 ConnectToDetailDB()
 
                 If txt_M2_批號.TextLength < 14 Then
-                    MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
+                    Dim unused5 = MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
                     Exit Sub
                 End If
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M2_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M2_批號.Text.Remove(0, 14))
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(txt_M2_批號.Text.Substring(0, 14).ToString, 0) '群策層別強制0 CInt(txt_M2_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                    Dim unused4 = MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
                 End If
 
@@ -7126,11 +7024,11 @@ Public Class Form1
                     M2EXEcurrProc = currProc
 
                     If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                        Dim unused3 = MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
                         Exit Sub
                     End If
                 Else
-                    MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                    Dim unused2 = MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
                     Exit Sub
                 End If
 
@@ -7143,11 +7041,11 @@ Public Class Form1
                     'InsertDataToDetailsAccess(txt_M2_批號.Text, currProc, txt_M2_machineNo.Text, M2ReportCH, txt_M2_InputPiece.Text, "")
                     'myTextLogger.Info(M2ReportCH & " InsertDataToDetailsAccess")
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused1 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             End If
         Else
-            MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
+            Dim unused = MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
         End If
     End Sub
 
@@ -7163,9 +7061,9 @@ Public Class Form1
         End If
 
         Dim Check72 As Integer
-        Check72 = CheckMax72(M3tmpProducingTable)
+        Check72 = CheckMax72(M3tmpProducingTable, txt_M3_InputPiece.Text)
         If Check72 <> 0 Then
-            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused10 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
 
@@ -7174,18 +7072,18 @@ Public Class Form1
             Dim currProc As String = ""
 
             If txt_M3_InputPiece.Text = "" Then
-                MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
+                Dim unused9 = MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M3_工號.Text = "" Then
-                MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
+                Dim unused8 = MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M3_料號.Text = "dummy" Then
                 'M3dummyCounter += 1
-                MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Dim unused7 = MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
                 Exit Sub
             End If
 
@@ -7194,7 +7092,7 @@ Public Class Form1
                     InsertNewDataToTmpTable(M3tmpProducingTable, txt_M3_machineNo.Text, currProc, txt_M3_料號.Text, txt_M3_批號.Text.ToUpper,
                                   totalPiece, "0", "0", txt_M3_InputPiece.Text, txt_M3_工號.Text)
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
                 'txt_M3_批號.Text = txt_M3_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
@@ -7202,15 +7100,15 @@ Public Class Form1
                 ConnectToDetailDB()
 
                 If txt_M3_批號.TextLength < 14 Then
-                    MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
+                    Dim unused5 = MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
                     Exit Sub
                 End If
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M3_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M3_批號.Text.Remove(0, 14))
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(txt_M3_批號.Text.Substring(0, 14).ToString, 0) '群策層別強制0 CInt(txt_M3_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                    Dim unused4 = MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
                 End If
 
@@ -7221,11 +7119,11 @@ Public Class Form1
                     M3EXEcurrProc = currProc
 
                     If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                        Dim unused3 = MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
                         Exit Sub
                     End If
                 Else
-                    MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                    Dim unused2 = MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
                     Exit Sub
                 End If
 
@@ -7238,11 +7136,11 @@ Public Class Form1
                     'InsertDataToDetailsAccess(txt_M3_批號.Text, currProc, txt_M3_machineNo.Text, M3ReportCH, txt_M3_InputPiece.Text, "")
                     'myTextLogger.Info(M3ReportCH & " InsertDataToDetailsAccess")
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused1 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             End If
         Else
-            MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
+            Dim unused = MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
         End If
     End Sub
 
@@ -7258,9 +7156,9 @@ Public Class Form1
         End If
 
         Dim Check72 As Integer
-        Check72 = CheckMax72(M4tmpProducingTable)
+        Check72 = CheckMax72(M4tmpProducingTable, txt_M4_InputPiece.Text)
         If Check72 <> 0 Then
-            MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused10 = MessageBox.Show("超過最大生產數量72.", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
 
@@ -7269,18 +7167,18 @@ Public Class Form1
             Dim currProc As String = ""
 
             If txt_M4_InputPiece.Text = "" Then
-                MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
+                Dim unused9 = MsgBox("輸入片數不可空白." & vbCrLf & "Enter Number of Input Pieces.", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M4_工號.Text = "" Then
-                MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
+                Dim unused8 = MsgBox("工號不可空白." & vbCrLf & "Please Enter OPID", 64, "訊息")
                 Exit Sub
             End If
 
             If txt_M4_料號.Text = "dummy" Then
                 'M4dummyCounter += 1
-                MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
+                Dim unused7 = MsgBox("禁用dummy.," & vbCrLf & "Can't using dummy.", 16, "警告")
                 Exit Sub
             End If
 
@@ -7289,7 +7187,7 @@ Public Class Form1
                     InsertNewDataToTmpTable(M4tmpProducingTable, txt_M4_machineNo.Text, currProc, txt_M4_料號.Text, txt_M4_批號.Text.ToUpper,
                                   totalPiece, "0", "0", txt_M4_InputPiece.Text, txt_M4_工號.Text)
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             Else
                 'txt_M4_批號.Text = txt_M4_批號.Text + "0" '2019/11/26 群策專用,批號沒有帶層別,預設0
@@ -7297,15 +7195,15 @@ Public Class Form1
                 ConnectToDetailDB()
 
                 If txt_M4_批號.TextLength < 14 Then
-                    MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
+                    Dim unused5 = MsgBox("批號長度小於14," & vbCrLf & "LotNum TextLength < 14.", 16, "警告")
                     Exit Sub
                 End If
 
                 '取得Total片數
                 Dim rtn_WIPinfo As DataSet
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((txt_M4_批號.Text.Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(txt_M4_批號.Text.Remove(0, 14))
+                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(txt_M4_批號.Text.Substring(0, 14).ToString, 0) '群策層別強制0 CInt(txt_M4_批號.Text.Remove(0, 14))
                 If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                    MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
+                    Dim unused4 = MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", 16, "警告")
                     Exit Sub
                 End If
 
@@ -7316,11 +7214,11 @@ Public Class Form1
                     M4EXEcurrProc = currProc
 
                     If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                        MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
+                        Dim unused3 = MsgBox("網頁服務器訊息:站點錯誤,確認批號在愉進系統上是否MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", 16, "警告")
                         Exit Sub
                     End If
                 Else
-                    MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
+                    Dim unused2 = MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "請查詢愉進或洽IT人員," & vbCrLf & "Webservice:qnty not equal PNL.", 16, "警告_Webservice")
                     Exit Sub
                 End If
 
@@ -7333,11 +7231,11 @@ Public Class Form1
                     'InsertDataToDetailsAccess(txt_M4_批號.Text, currProc, txt_M4_machineNo.Text, M4ReportCH, txt_M4_InputPiece.Text, "")
                     'myTextLogger.Info(M4ReportCH & " InsertDataToDetailsAccess")
                 Else
-                    MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
+                    Dim unused1 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
             End If
         Else
-            MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
+            Dim unused = MsgBox("機台ByPass" & vbCrLf & "EPL Disconnect.", 16, "警告")
         End If
     End Sub
 
@@ -7754,7 +7652,7 @@ Public Class Form1
         Next
 
         If Not queryResult.Count > 0 Then
-            MsgBox(M1tmpProducingTable.Rows(0).Item("LotNo"))
+            Dim unused = MsgBox(M1tmpProducingTable.Rows(0).Item("LotNo"))
         End If
 
     End Sub
@@ -7771,41 +7669,37 @@ Public Class Form1
         ConnectToDetailDB()
 
         'InsertDataToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, txt_M1_InputPiece.Text, "Recipe1")
-        UpdateEndTimeToDetailsAccess("99770", "ABF01", "ABFPRC3001", M1ReportCH)
+        Dim unused = UpdateEndTimeToDetailsAccess("99770", "ABF01", "ABFPRC3001", M1ReportCH)
         'UpdateRecipeNameProducingTimeToDetailsAccess("99770", "ABF01", txt_M1_machineNo.Text, M1ReportCH, "Recipe2", GetProducingTime(18000))
     End Sub
 
     Private Sub txt_M1_批號_Leave(sender As Object, e As EventArgs) Handles txt_M1_批號.Leave
-        Dim lot As String = Nothing
         txt_M1_批號.Text = txt_M1_批號.Text.Trim
-        lot = txt_M1_批號.Text
+        Dim lot As String = txt_M1_批號.Text
         Trip0(lot)
         M1input = Nothing
         TipInputPiece(lot, txt_M1_InputPiece, M1input)
     End Sub
 
     Private Sub txt_M2_批號_Leave(sender As Object, e As EventArgs) Handles txt_M2_批號.Leave
-        Dim lot As String = Nothing
         txt_M2_批號.Text = txt_M2_批號.Text.Trim
-        lot = txt_M2_批號.Text
+        Dim lot As String = txt_M2_批號.Text
         Trip0(lot)
         M2input = Nothing
         TipInputPiece(lot, txt_M2_InputPiece, M2input)
     End Sub
 
     Private Sub txt_M3_批號_Leave(sender As Object, e As EventArgs) Handles txt_M3_批號.Leave
-        Dim lot As String = Nothing
         txt_M3_批號.Text = txt_M3_批號.Text.Trim
-        lot = txt_M3_批號.Text
+        Dim lot As String = txt_M3_批號.Text
         Trip0(lot)
         M3input = Nothing
         TipInputPiece(lot, txt_M3_InputPiece, M3input)
     End Sub
 
     Private Sub txt_M4_批號_Leave(sender As Object, e As EventArgs) Handles txt_M4_批號.Leave
-        Dim lot As String = Nothing
         txt_M4_批號.Text = txt_M4_批號.Text.Trim
-        lot = txt_M4_批號.Text
+        Dim lot As String = txt_M4_批號.Text
         Trip0(lot)
         M4input = Nothing
         TipInputPiece(lot, txt_M4_InputPiece, M4input)
@@ -7814,10 +7708,10 @@ Public Class Form1
     Private Sub Trip0(ByVal LotNo As String)
         If LotNo.Length > 14 Then
             If LotNo.Remove(0, 12) = "0000" Then
-                MsgBox("層別=0000 正確嗎?," & vbCrLf & "Layer=0000 OK?", MsgBoxStyle.Information, "提示")
+                Dim unused1 = MsgBox("層別=0000 正確嗎?," & vbCrLf & "Layer=0000 OK?", MsgBoxStyle.Information, "提示")
                 myTextLogger.Info("層別=0000 " & LotNo)
             ElseIf LotNo.Remove(0, 12) = "00000" Then
-                MsgBox("層別=00000 正確嗎?," & vbCrLf & "Layer=00000 OK?", MsgBoxStyle.Information, "提示")
+                Dim unused = MsgBox("層別=00000 正確嗎?," & vbCrLf & "Layer=00000 OK?", MsgBoxStyle.Information, "提示")
                 myTextLogger.Info("層別=00000 " & LotNo)
             End If
         End If
@@ -7896,9 +7790,6 @@ Public Class Form1
     End Sub
 
     Private Sub TipInputPiece(ByVal LotNo As String, ByVal txtBox_InputPiece As TextBox, ByVal InputPiece As String)
-        Dim totalPiece As String = "0"
-        Dim currProc As String = ""
-
         If LotNo.Length < 14 Then
             'Do Nothing
         Else
@@ -7908,19 +7799,19 @@ Public Class Form1
                 Try
                     '取得Total片數
                     Dim rtn_WIPinfo As DataSet
-                    rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((LotNo.Substring(0, 14)).ToString, 0) '群策層別強制0 LotNo.Remove(0, 14)
+                    rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(LotNo.Substring(0, 14).ToString, 0) '群策層別強制0 LotNo.Remove(0, 14)
                     If rtn_WIPinfo.Tables(0).Rows.Count = 0 Then
-                        MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", MsgBoxStyle.Information, "警告")
+                        Dim unused2 = MsgBox("網頁服務器訊息:愉進系統上查無WIPinfo生產資料," & vbCrLf & "Webservice:WIPinfo have no data.", MsgBoxStyle.Information, "警告")
                         Exit Sub
                     End If
 
                     Dim pop As String = rtn_WIPinfo.Tables(0).Rows(0).Item("pop").ToString
                     If pop = "PNL   " Or pop = "DPNL  " Or pop = "Strip " Then
-                        totalPiece = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
-                        currProc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
+                        Dim totalPiece As String = rtn_WIPinfo.Tables(0).Rows(0).Item("qnty").ToString
+                        Dim currProc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc").ToString
 
                         If myUtmcWebService.CheckCurrProcess(dtMachineSetting.Rows(0).Item("ProcCode"), currProc) = 0 Then
-                            MsgBox("網頁服務器訊息:站點錯誤,確認此批號在愉進系統上是否已經在當站MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", MsgBoxStyle.Information, "警告")
+                            Dim unused1 = MsgBox("網頁服務器訊息:站點錯誤,確認此批號在愉進系統上是否已經在當站MoveIn." & currProc & vbCrLf & "Webservice:ProcCode Error, Already MoveIn?", MsgBoxStyle.Information, "警告")
                             Exit Sub
                         Else
                             Dim queryResult As EnumerableRowCollection(Of DataRow) = Nothing
@@ -7960,7 +7851,7 @@ Public Class Form1
                             End If
                         End If
                     Else
-                        MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "Webservice:qnty not equal PNL.", MsgBoxStyle.Information, "警告")
+                        Dim unused = MsgBox("網頁服務器訊息:愉進系統上該批生產物料單位不是PNL," & vbCrLf & "Webservice:qnty not equal PNL.", MsgBoxStyle.Information, "警告")
                         Exit Sub
                     End If
                 Catch ex As Exception
@@ -7974,7 +7865,7 @@ Public Class Form1
         Try
             If txtBox_InputPiece.TextLength > 0 Then
                 If txtBox_LotNo.TextLength < 14 Then
-                    MsgBox("請先輸入批號再輸入片數,批號長度不能低於14" & vbCrLf & "First Step Enter LotNo, Second Step Enter InputPiece. LotNo TextLength can't less than 14.", MsgBoxStyle.Information, "警告")
+                    Dim unused2 = MsgBox("請先輸入批號再輸入片數,批號長度不能低於14" & vbCrLf & "First Step Enter LotNo, Second Step Enter InputPiece. LotNo TextLength can't less than 14.", MsgBoxStyle.Information, "警告")
                     Exit Sub
                 End If
 
@@ -7983,13 +7874,13 @@ Public Class Form1
                         Exit Sub
                     End If
 
-                    MsgBox("輸入生產片數小於此批剩餘片數," & vbCrLf & "Enter InputPiece Is Less Than SurplusPiece.", MsgBoxStyle.Information, "警告")
+                    Dim unused1 = MsgBox("輸入生產片數小於此批剩餘片數," & vbCrLf & "Enter InputPiece Is Less Than SurplusPiece.", MsgBoxStyle.Information, "警告")
                     Exit Sub
                 End If
 
                 If CInt(txtBox_InputPiece.Text) > CInt(myDefaultInputPiece) Then
                     txtBox_InputPiece.Text = myDefaultInputPiece
-                    MsgBox("輸入片數不能多於預設最大片數" & vbCrLf & "Enter InputPiece Is Over Than DefaultMaxPiece.", MsgBoxStyle.Information, "警告")
+                    Dim unused = MsgBox("輸入片數不能多於預設最大片數" & vbCrLf & "Enter InputPiece Is Over Than DefaultMaxPiece.", MsgBoxStyle.Information, "警告")
                     Exit Sub
                 End If
             End If
@@ -7999,10 +7890,8 @@ Public Class Form1
     End Sub
 
     Private Sub btn_TestCheckin_Click(sender As Object, e As EventArgs) Handles btn_TestCheckin.Click
-
-        Dim rtn_checkInOK As String = Nothing
-        rtn_checkInOK = myUtmcWebService.webserviceCheckIn("admin", "123", "198U9027-01-030",
-                                                                    "PSPNOV001", "氮氣壓烤烤箱#1（C2A）", M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
+        Dim rtn_checkInOK As String = myUtmcWebService.webserviceCheckIn("admin", "123", "198U9027-01-030",
+                                                            "PSPNOV001", "氮氣壓烤烤箱#1（C2A）", M1ReportCH, M1ProcName, txt_M1_procCode.Text)
 
         'Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient
         'Dim rtn_WIPinfo As DataSet
@@ -8021,28 +7910,28 @@ Public Class Form1
 #Region "DB"
     Private Sub ConnectToDB()
         Try
-            ProducingDb.ConnectionClose()
-            ProducingDb.ConnectionOpen()
+            Dim unused3 = ProducingDb.ConnectionClose()
+            Dim unused2 = ProducingDb.ConnectionOpen()
             ProducingDb.Fill(dtProducingDB)
-            ProducingDb.ConnectionClose()
+            Dim unused1 = ProducingDb.ConnectionClose()
         Catch ex As Exception
             'MsgBox("網路連線異常,ProducingDb資料庫連線錯誤." & vbCrLf & "ProducingDb Connect Error.", 16, "警告")
             myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
-            ProducingDb.ConnectionClose()
+            Dim unused = ProducingDb.ConnectionClose()
             Exit Sub
         End Try
     End Sub
 
     Private Sub ConnectToDetailDB()
         Try
-            DetailsDb.ConnectionClose()
-            DetailsDb.ConnectionOpen()
+            Dim unused3 = DetailsDb.ConnectionClose()
+            Dim unused2 = DetailsDb.ConnectionOpen()
             DetailsDb.Fill(dtDetailsDB)
-            DetailsDb.ConnectionClose()
+            Dim unused1 = DetailsDb.ConnectionClose()
         Catch ex As Exception
             'MsgBox("網路連線異常,DetailsDb資料庫連線錯誤." & vbCrLf & "DetailsDb Connect Error.", 16, "警告")
             myTextLogger.Info("網路連線異常,ProducingDb資料庫連線錯誤.")
-            DetailsDb.ConnectionClose()
+            Dim unused = DetailsDb.ConnectionClose()
             Exit Sub
         End Try
     End Sub
@@ -8072,31 +7961,27 @@ Public Class Form1
         Dim TestInt As Integer = 1
 
         If TestInt = 0 Then
+
 #Region "TestInt = 0"
-            Dim rp As String = Nothing
             Dim lot As String = "198U9027-01-030" 'SMKANLRSD160802
 
-            rp = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(lot.Substring(0, 14),
-                                                        0, "PSP08",
-                                                        "PSPNOV001", "氮氣壓烤烤箱#1（C2A）" + "_" + M1ReportCH, False,
-                                                        "U100149", "Bb12345") '群策層別強制0 lot.Remove(0, 14)
+            Dim rp As String = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(lot.Substring(0, 14),
+                                            0, "PSP08",
+                                            "PSPNOV001", "氮氣壓烤烤箱#1（C2A）" + "_" + M1ReportCH, False,
+                                            "U100149", "Bb12345")
 
-            Dim rp_tb As New DataTable
+            Dim unused1 As New DataTable
+
             'Dim rp As String = "1,False,47,正常批,SMKANL3001,T2E 防焊MEC前烘烤_001_CH3,,PD_Run,10,,,預熱上限,,,,,,0,,,,,,預熱下限,,,,,,0,,,,,,段數,,,,,,1,,,,,,第1段_升溫時間,,,,,,0,,,,,,第1段_目標溫度,,,,,,170,,,,,,第1段_恆溫時間,,,,,,60,,,,,,第2段_升溫時間,,,,,,0,,,,,,第2段_目標溫度,,,,,,0,,,,,,第2段_恆溫時間,,,,,,0,,,,,,降溫時間,,,,,,-1,,,"
-            Dim rp_ary() As String = Nothing
-            Dim rp_dropTime As String = ""
-
-            rp_ary = rp.Split(CChar(","))
-            rp_tb = GetRecipeTable(rp_ary)
+            Dim rp_ary As String() = rp.Split(",")
+            Dim rp_tb As DataTable = GetRecipeTable(rp_ary)
 
             Try
-                If (rp_tb.Rows(0).Item("降溫時間")) = "-1" Then
-                    rp_dropTime = CInt((dtDefaultRecipe.Rows(0).Item("降溫時間")) * 10).ToString
-                Else
-                    rp_dropTime = CInt((rp_tb.Rows(0).Item("降溫時間")) * 10).ToString
-                End If
+                Dim rp_dropTime As String = If(rp_tb.Rows(0).Item("降溫時間") = "-1",
+        CInt(dtDefaultRecipe.Rows(0).Item("降溫時間") * 10).ToString,
+        CInt(rp_tb.Rows(0).Item("降溫時間") * 10).ToString)
             Catch ex As Exception
-                MessageBox.Show(ex.ToString)
+                Dim unused = MessageBox.Show(ex.ToString)
             End Try
 #End Region
         ElseIf TestInt = 1 Then
@@ -8114,11 +7999,9 @@ Public Class Form1
             UpdateEqpRecipeTableValue(myPLC_Mitsubishi_M1, tmpEqpRpList)
 
             Dim rp As String = "btn_M2_cmd_Auth_Click 1,False,24,正常批,SMKPOS012,C2A POS烤箱A_CH2,,SB_Idle,13,410,,段數,34,,3,,1.00,3,,=,,410,,降溫時間,31,,30,,1.00,30,,=,,410,,第1段_目標溫度,10,,100,,1.00,100,,=,,410,,第1段_升溫時間,25,,5,,1.00,5,,=,,410,,第1段_恆溫時間,16,,10,,1.00,10,,=,,410,,第2段_目標溫度,33,,130,,1.00,130,,=,,410,,第2段_升溫時間,32,,5,,1.00,5,,=,,410,,第2段_恆溫時間,30,,20,,1.00,20,,=,,410,,第3段_目標溫度,40,,155,,1.00,155,,=,,410,,第3段_升溫時間,39,,5,,1.00,5,,=,,410,,第3段_恆溫時間,38,,60,,1.00,60,,=,,410,,預熱下限,37,,0,,1.00,0,,=,,410,,預熱上限,36,,0,,1.00,0,,=,"
-            Dim rp_ary() As String = Nothing
-            Dim rp_dropTime As String = ""
             Dim s As Short
             M1recipeName = "1234"
-            rp_ary = rp.Split(CChar(","))
+            Dim rp_ary As String() = rp.Split(",")
             M1recipeName = rp_ary(9)
             M1dtRecipe = GetRecipeTable(rp_ary)
 
@@ -8228,13 +8111,13 @@ Public Class Form1
             End Select
 
             Try
-                DetailsDb.ConnectionClose()
-                DetailsDb.ConnectionOpen()
+                Dim unused3 = DetailsDb.ConnectionClose()
+                Dim unused2 = DetailsDb.ConnectionOpen()
                 DetailsDb.Update(updateRow)
-                DetailsDb.ConnectionClose()
+                Dim unused1 = DetailsDb.ConnectionClose()
                 result = True
             Catch ex As Exception
-                DetailsDb.ConnectionClose()
+                Dim unused = DetailsDb.ConnectionClose()
                 result = False
             End Try
         End If
@@ -8271,14 +8154,14 @@ Public Class Form1
         InsertDr(0) = drTmp
 
         Try
-            ProducingDb.ConnectionClose()
-            ProducingDb.ConnectionOpen()
+            Dim unused3 = ProducingDb.ConnectionClose()
+            Dim unused2 = ProducingDb.ConnectionOpen()
             ProducingDb.Update(InsertDr)
-            ProducingDb.ConnectionClose()
+            Dim unused1 = ProducingDb.ConnectionClose()
             Return True
         Catch ex As Exception
             myTextLogger.Info("網路連線異常,InsertTmpDataToDB Fail.")
-            ProducingDb.ConnectionClose()
+            Dim unused = ProducingDb.ConnectionClose()
             myTextLogger.Info(ex.ToString)
             Return False
         End Try
@@ -8303,14 +8186,14 @@ Public Class Form1
             UpdateDr(0) = dr
 
             Try
-                ProducingDb.ConnectionClose()
-                ProducingDb.ConnectionOpen()
+                Dim unused3 = ProducingDb.ConnectionClose()
+                Dim unused2 = ProducingDb.ConnectionOpen()
                 ProducingDb.Update(UpdateDr)
-                ProducingDb.ConnectionClose()
+                Dim unused1 = ProducingDb.ConnectionClose()
                 Return True
             Catch ex As Exception
                 myTextLogger.Info("網路連線異常,UpdateTmpDataFromDB Fail.")
-                ProducingDb.ConnectionClose()
+                Dim unused = ProducingDb.ConnectionClose()
                 myTextLogger.Info(ex.ToString)
             End Try
         End If
@@ -8335,9 +8218,9 @@ Public Class Form1
 
         Do Until dbConnect = True Or dbConnectCounter = 3
             Try
-                dbConnectCounter = dbConnectCounter + 1
-                ProducingDb.ConnectionClose()
-                ProducingDb.ConnectionOpen()
+                dbConnectCounter += 1
+                Dim unused6 = ProducingDb.ConnectionClose()
+                Dim unused5 = ProducingDb.ConnectionOpen()
                 dbConnect = True
             Catch ex As Exception
                 myTextLogger.Info(ex.ToString)
@@ -8345,7 +8228,7 @@ Public Class Form1
         Loop
 
         If dbConnect = False Then
-            ProducingDb.ConnectionClose()
+            Dim unused4 = ProducingDb.ConnectionClose()
             myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & " 網路連線異常,AutoCheckOut資料庫連線無法正常執行.")
         End If
         dbConnect = False
@@ -8402,7 +8285,7 @@ Public Class Form1
                 Dim drDB As DataRow
                 drDB = queryResult(0)
 
-                Dim previousFinishPiece As Integer = CInt(drDB.Item("FinishPiece"))
+                Dim previousFinishPiece As Integer = drDB.Item("FinishPiece")
                 Dim presentFinishPiece As Integer = 0
                 Dim loopCounter As Integer = 0
                 Dim DataHaveBeenUpdate As Boolean = False
@@ -8410,7 +8293,7 @@ Public Class Form1
                 Do Until DataHaveBeenUpdate = True Or loopCounter = 5
                     UpdataRowWhenProcessEnd(drDB, tmpRow(i))
                     presentFinishPiece = CInt(drDB.Item("FinishPiece"))
-                    loopCounter = loopCounter + 1
+                    loopCounter += 1
 
                     If presentFinishPiece > previousFinishPiece Then
                         DataHaveBeenUpdate = True
@@ -8433,19 +8316,19 @@ Public Class Form1
 
                 Do Until dbConnect = True Or dbConnectCounter = 3
                     Try
-                        dbConnectCounter = dbConnectCounter + 1
+                        dbConnectCounter += 1
                         ProducingDb.Update(UpdateDr)
                         dbConnect = True
                     Catch ex As Exception
                         myTextLogger.Info(ex.ToString)
                         'System.Threading.Thread.Sleep(1000)
-                        Threading.SpinWait.SpinUntil(Function() False, 1000)
+                        Dim unused3 = Threading.SpinWait.SpinUntil(Function() False, 1000)
                     End Try
                 Loop
 
                 If dbConnect = False Then
                     resultAutoCheckout = Channel & " 網路連線異常,資料庫更新烘烤完成片數錯誤. AutoCheckout Update Finish DbData Fail."
-                    ProducingDb.ConnectionClose()
+                    Dim unused2 = ProducingDb.ConnectionClose()
                     myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & resultAutoCheckout)
                 End If
                 dbConnect = False
@@ -8477,7 +8360,7 @@ Public Class Form1
                         myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & resultAutoCheckout)
 
                         Dim rtn_WIPinfo As DataSet = Nothing
-                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(tmpRow(i).Item("LotNo").Remove(0, 14))
+                        rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(tmpRow(i).Item("LotNo").Remove(0, 14))
                         myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & rtn_WIPinfo.Tables(0).Rows(0).Item("status"))
                     End Try
 
@@ -8509,8 +8392,8 @@ Public Class Form1
 
         Do Until dbConnect = True Or dbConnectCounter = 3
             Try
-                dbConnectCounter = dbConnectCounter + 1
-                ProducingDb.ConnectionClose()
+                dbConnectCounter += 1
+                Dim unused1 = ProducingDb.ConnectionClose()
                 dbConnect = True
             Catch ex As Exception
                 myTextLogger.Info(ex.ToString)
@@ -8518,7 +8401,7 @@ Public Class Form1
         Loop
 
         If dbConnect = False Then
-            ProducingDb.ConnectionClose()
+            Dim unused = ProducingDb.ConnectionClose()
             myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & " 網路連線異常,關閉資料庫連線無法正常執行.")
         End If
         dbConnect = False
@@ -8531,7 +8414,7 @@ Public Class Form1
         myTextLogger.Info(Channel & "收到結束訊號.")
 
         Dim resultAutoCheckout As String = Nothing
-        Dim tmpRow() As DataRow = Nothing
+        Dim tmpRow As DataRow()
         ReDim tmpRow(dtMechineTmp.Rows.Count - 1)
         Dim UID_OP As String = Nothing
 
@@ -8567,8 +8450,7 @@ Public Class Form1
 
             Catch ex As Exception
                 myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & resultAutoCheckout)
-                Dim rtn_WIPinfo As DataSet = Nothing
-                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(tmpRow(i).Item("LotNo").Remove(0, 14))
+                Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo(tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0)
                 myTextLogger.Info(Now.ToString("yyyy/MM/dd HH:mm:ss ") & rtn_WIPinfo.Tables(0).Rows(0).Item("status"))
                 resultAutoCheckout = Channel & " " & rtn_WIPinfo.Tables(0).Rows(0).Item("status")
             End Try
@@ -8594,7 +8476,7 @@ Public Class Form1
 
         Do Until dbConnect = True Or dbConnectCounter = 3
             Try
-                dbConnectCounter = dbConnectCounter + 1
+                dbConnectCounter += 1
                 ProducingDb.Update(UpdateDr)
                 dbConnect = True
             Catch ex As Exception
@@ -8603,11 +8485,9 @@ Public Class Form1
         Loop
 
         If dbConnect = False Then
-            MsgBox("網路連線異常,資料庫更新ChkOut時間錯誤." & vbCrLf & "Update Checkout Time DbData Fail.", 16, "警告")
-            ProducingDb.ConnectionClose()
+            Dim unused1 = MsgBox("網路連線異常,資料庫更新ChkOut時間錯誤." & vbCrLf & "Update Checkout Time DbData Fail.", 16, "警告")
+            Dim unused = ProducingDb.ConnectionClose()
         End If
-        dbConnect = False
-        dbConnectCounter = 0
     End Sub
 
     Private Sub UpdataRowWhenProcessEnd(ByVal drDB As DataRow, ByVal tmpRow As DataRow)
@@ -8623,23 +8503,23 @@ Public Class Form1
     End Sub
 
     Private Function InsertDataToAccess(ByVal tmpRow As DataRow) As Boolean
-
-        Dim result As Boolean = False
         Dim queryResult As EnumerableRowCollection(Of DataRow)
 
         queryResult = QueryLotNoCurrProcFromDB(dtProducingDB, tmpRow)
 
+
+        Dim result As Boolean
         If CheckLotNoIsNew(queryResult) Then
             If Not InsertTmpDataToDB(tmpRow) Then
                 result = False
-                MsgBox(tmpRow.Item("LotNo").ToString & "Insert New DbData Fail.", 16, "警告")
+                Dim unused1 = MsgBox(tmpRow.Item("LotNo").ToString & "Insert New DbData Fail.", 16, "警告")
             Else
                 result = True
             End If
         Else
             If Not UpdateTmpDataFromDB(dtProducingDB, queryResult, tmpRow) Then
                 result = False
-                MsgBox(tmpRow.Item("LotNo").ToString & "Update Insert DbData Fail.", 16, "警告")
+                Dim unused = MsgBox(tmpRow.Item("LotNo").ToString & "Update Insert DbData Fail.", 16, "警告")
             Else
                 result = True
             End If
@@ -8697,14 +8577,14 @@ Public Class Form1
             InsertDr(0) = dtTmp.Rows(0)
 
             Try
-                DetailsDb.ConnectionClose()
-                DetailsDb.ConnectionOpen()
+                Dim unused3 = DetailsDb.ConnectionClose()
+                Dim unused2 = DetailsDb.ConnectionOpen()
                 DetailsDb.Update(InsertDr)
-                DetailsDb.ConnectionClose()
+                Dim unused1 = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Insert NewData Success.")
                 Return True
             Catch ex As Exception
-                DetailsDb.ConnectionClose()
+                Dim unused = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Insert NewData DBLinkFail.")
                 Return False
             End Try
@@ -8722,14 +8602,14 @@ Public Class Form1
             dr(0).Item("InputPiece") = InputPiece
 
             Try
-                DetailsDb.ConnectionClose()
-                DetailsDb.ConnectionOpen()
+                Dim unused3 = DetailsDb.ConnectionClose()
+                Dim unused2 = DetailsDb.ConnectionOpen()
                 DetailsDb.Update(dr)
-                DetailsDb.ConnectionClose()
+                Dim unused1 = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update InputPiece Success.")
                 Return True
             Catch ex As Exception
-                DetailsDb.ConnectionClose()
+                Dim unused = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update InputPiece DBLinkFail.")
                 Return False
             End Try
@@ -8753,14 +8633,14 @@ Public Class Form1
             dr(0).Item("ProducingTime") = ProducingTime
 
             Try
-                DetailsDb.ConnectionClose()
-                DetailsDb.ConnectionOpen()
+                Dim unused3 = DetailsDb.ConnectionClose()
+                Dim unused2 = DetailsDb.ConnectionOpen()
                 DetailsDb.Update(dr)
-                DetailsDb.ConnectionClose()
+                Dim unused1 = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update RecipeNameProducingTime Success.")
                 Return True
             Catch ex As Exception
-                DetailsDb.ConnectionClose()
+                Dim unused = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update RecipeNameProducingTime DBLinkFail.")
                 Return False
             End Try
@@ -8772,14 +8652,14 @@ Public Class Form1
 
     Private Function UpdateEndTimeToDetailsAccess(ByVal LotNo As String, ByVal currProc As String,
                                                   ByVal MachineNo As String, ByVal Channel As String) As Boolean
-        'EndProcessLot = RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), Me.Text + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
-        Dim result As Boolean = False
         Dim queryResult As EnumerableRowCollection(Of DataRow)
         Dim CheckqueryResult As EnumerableRowCollection(Of DataRow)
         queryResult = QueryDataFromDetailDB(LotNo.ToUpper, currProc, MachineNo, Channel)
 
         Dim dr(0) As DataRow
 
+        'EndProcessLot = RecipeService_WS_Baking.EndProcessLot(M1tmpRow(i).Item("CheckinMachineNo"), Me.Text + "_" + M1ReportCH, M1tmpRow(i).Item("LotNo"), Now)
+        Dim result As Boolean
         If queryResult.Count > 0 Then
             dr(0) = queryResult(queryResult.Count - 1)
             dr(0).Item("EndTime") = Now.ToString("yyyy/MM/dd HH:mm:ss")
@@ -8792,8 +8672,8 @@ Public Class Form1
                 myTextLogger.Info("MachineNo:" & dr(0).Item("MachineNo"))
                 myTextLogger.Info("Channel:" & dr(0).Item("Channel"))
                 myTextLogger.Info("EndTime:" & dr(0).Item("EndTime"))
-                DetailsDb.ConnectionClose()
-                DetailsDb.ConnectionOpen()
+                Dim unused3 = DetailsDb.ConnectionClose()
+                Dim unused2 = DetailsDb.ConnectionOpen()
                 DetailsDb.Update(dr)
 
                 ''''''''''''''''''''''''''''
@@ -8814,12 +8694,12 @@ Public Class Form1
                 End If
                 '''''''''''''''''''''''''''
 
-                DetailsDb.ConnectionClose()
+                Dim unused1 = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update EndTime Success...") '沒有這行 卻回傳T的情況...
                 result = True
             Catch ex As Exception
                 myTextLogger.Info("EndTime異常" & ex.ToString)
-                DetailsDb.ConnectionClose()
+                Dim unused = DetailsDb.ConnectionClose()
                 myTextLogger.Info("DetailsDb Update EndTime DBLinkFail.")
                 result = False
             End Try
@@ -8886,12 +8766,12 @@ Public Class Form1
                 Next
 
                 Try
-                    ProducingDb.ConnectionClose()
-                    ProducingDb.ConnectionOpen()
+                    Dim unused3 = ProducingDb.ConnectionClose()
+                    Dim unused2 = ProducingDb.ConnectionOpen()
                     ProducingDb.Update(dtDB)
-                    ProducingDb.ConnectionClose()
+                    Dim unused1 = ProducingDb.ConnectionClose()
                 Catch ex As Exception
-                    ProducingDb.ConnectionClose()
+                    Dim unused = ProducingDb.ConnectionClose()
                     'MsgBox("Update Finish DbData Fail.", 16, "警告"
                 End Try
             End If
@@ -8910,16 +8790,16 @@ Public Class Form1
                 UID = InputBox("Please Enter UID.", "輸入工號/Enter UID")
                 PWD = InputBox("Please Enter PWD.", "輸入密碼/Enter PWD")
 
-                If (UID = "gp") Or (RecipeService_WS_Baking.CheckPassword(UID, PWD)) Then
-                    myTextLogger.Info(Me.Text & " Process Close." & UID)
+                If (UID = "gp") Or RecipeService_WS_Baking.CheckPassword(UID, PWD) Then
+                    myTextLogger.Info(Text & " Process Close." & UID)
 
                     Try
-                        RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S2", UID & " EPL Close")
+                        Dim unused1 = RecipeService_WS_Baking.InsertEPLStateLog(dtMachineSetting.Rows(0).Item("MachineNo"), dtFormName.Rows(0).Item("SetName"), "S2", UID & " EPL Close")
                     Catch ex As Exception
 
                     End Try
                 Else
-                    MsgBox("工號或密碼錯誤/UID or PWD error.", MsgBoxStyle.Information, "Message")
+                    Dim unused = MsgBox("工號或密碼錯誤/UID or PWD error.", MsgBoxStyle.Information, "Message")
                     e.Cancel = True
                 End If
             Else
@@ -8979,32 +8859,28 @@ Public Class Form1
     Private Function InsertEPLAlertSpecLogToString(ByVal RecipeName As String,
                                                 ByVal ParameterName As String, ByVal CurrentValue As String,
                                                 ByVal UCL As String, ByVal CL As String, ByVal LCL As String) As String
-
-        Dim result As String = ""
-
         If RecipeName = "" Then
             RecipeName = "-1"
         End If
 
-        result = RecipeName & "," & ParameterName & "," & CurrentValue & "," &
-        Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
+        Dim result As String = RecipeName & "," & ParameterName & "," & CurrentValue & "," &
+Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
 
         Return result
     End Function
 
     Private Function isConnectWithPLC(ByVal PLC As PLC_MITSUBISHI) As Boolean
-        '
-        Dim resultBool As Boolean = False
         Dim value As Short = 0
-        Dim result As Integer = 0
-        result = PLC.GetDevice("D4560", value)
+        Dim result As Integer = PLC.GetDevice("D4560", value)
 
+        '
+        Dim resultBool As Boolean
         If result = 0 Then
-            PLC.SetDevice("D4560", 1)
+            Dim unused3 = PLC.SetDevice("D4560", 1)
             result = PLC.GetDevice("D4560", value)
             If result <> 1 Then
                 Dim connectFlag As Integer
-                PLC.Disconnect()
+                Dim unused2 = PLC.Disconnect()
 
                 Try
                     connectFlag = PLC.Connect()
@@ -9024,11 +8900,11 @@ Public Class Form1
                 resultBool = True
             End If
         Else
-            PLC.SetDevice("D4560", 0)
+            Dim unused1 = PLC.SetDevice("D4560", 0)
             result = PLC.GetDevice("D4560", value)
             If result <> 0 Then
                 Dim connectFlag As Integer
-                PLC.Disconnect()
+                Dim unused = PLC.Disconnect()
 
                 Try
                     connectFlag = PLC.Connect()
@@ -9053,9 +8929,8 @@ Public Class Form1
     End Function
 
     Private Function Get_DM_Value(ByVal PLC As PLC_MITSUBISHI, ByVal DM_Value As String) As Integer
-        Dim result As Integer = 0
         Dim value As Short = 0
-        result = PLC.GetDevice(DM_Value, value)
+        Dim result As Integer = PLC.GetDevice(DM_Value, value)
 
         Return result
     End Function
@@ -9110,19 +8985,11 @@ Public Class Form1
     End Sub
 
     Private Function isVisualLot(ByVal LotNo As String) As Boolean
-        If LotNo.IndexOf("-") < 0 Then '虛擬批字串裡沒有"-"
-            Return True
-        Else
-            Return False
-        End If
+        Return LotNo.IndexOf("-") < 0
     End Function
 
     Private Function isOkProcName(ByVal TotalString As String, ByVal TargetString As String) As Boolean
-        If TotalString.IndexOf(TargetString) >= 0 Then
-            Return True
-        Else
-            Return False
-        End If
+        Return TotalString.IndexOf(TargetString) >= 0
     End Function
 
     Private Function GetRecipeTable(ByVal StringAry() As String) As DataTable
@@ -9130,13 +8997,13 @@ Public Class Form1
         'dt.Clear()
 
         For i = 0 To ((StringAry.Length - 9) / 12) - 1
-            dt.Columns.Add(StringAry(11 + (i * 12)))
+            Dim unused1 = dt.Columns.Add(StringAry(11 + (i * 12)))
             If i = ((StringAry.Length - 9) / 12) - 1 Then
                 For j = 0 To dt.Columns.Count - 1
                     If j = 0 Then
-                        dt.Rows.Add()
+                        Dim unused = dt.Rows.Add()
                     End If
-                    dt.Rows(0).Item(j) = (StringAry(17 + (j * 12)))
+                    dt.Rows(0).Item(j) = StringAry(17 + (j * 12))
                 Next
             End If
         Next
@@ -9158,11 +9025,7 @@ Public Class Form1
                 Next
 
                 If VisualCounter > 0 Then
-                    If NormalCounter > 0 Then
-                        Return NormalCounter > 0
-                    Else
-                        Return False
-                    End If
+                    Return NormalCounter > 0 AndAlso NormalCounter > 0
                 Else
                     If NormalCounter > 0 Then
                         Return False
@@ -9225,7 +9088,7 @@ Public Class Form1
 
         tmpEqpRpList.Clear()
         dsMachineRp.Tables.Clear()
-        dsDefaultConfig.ReadXml(xmlDefaultConfig)
+        Dim unused14 = dsDefaultConfig.ReadXml(xmlDefaultConfig)
         RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
         RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
         RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(2))
@@ -9247,45 +9110,45 @@ Public Class Form1
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
-                tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & N2Mode + (i * RpSpacing))
+                tmpEqpRpList.Add("D" & (RpName + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
 
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing)))
-                    tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing)))
-                    tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + (j * SectionSpacing)))
+                    tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
+                    tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
+                    tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + (j * SectionSpacing))))
                 Next
             Next
 
             For i = 0 To RpCount - 1
-                Dim _RpName As String = "GP" & 101 + i
-                Dim dt As DataTable = New DataTable(i + 1 & "-" & _RpName)
-                dt.Columns.Add("RpName")
-                dt.Columns.Add("ColdingTime")
-                dt.Columns.Add("UseSection")
-                dt.Columns.Add("N2Mode")
-                dt.Columns.Add("TargetTemperature")
-                dt.Columns.Add("ThermostaticTemperature")
-                dt.Columns.Add("ThermostaticTime")
+                Dim _RpName As String = "GP" & (101 + i)
+                Dim dt As New DataTable((i + 1) & "-" & _RpName)
+                Dim unused13 = dt.Columns.Add("RpName")
+                Dim unused12 = dt.Columns.Add("ColdingTime")
+                Dim unused11 = dt.Columns.Add("UseSection")
+                Dim unused10 = dt.Columns.Add("N2Mode")
+                Dim unused9 = dt.Columns.Add("TargetTemperature")
+                Dim unused8 = dt.Columns.Add("ThermostaticTemperature")
+                Dim unused7 = dt.Columns.Add("ThermostaticTime")
 
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
                     If j = 0 Then
-                        dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
-                        dr("N2Mode") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+                        dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
+                        dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+                        dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+                        dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
-                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
-                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 6))
+                    dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 4))
+                    dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 5))
+                    dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 6))
 
                     dt.Rows.Add(dr)
                 Next
@@ -9293,49 +9156,49 @@ Public Class Form1
             Next
         Else
             For i = 0 To RpCount - 1
-                tmpEqpRpList.Add("D" & RpName + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & ColdingTime + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & UseSection + (i * RpSpacing))
-                tmpEqpRpList.Add("D" & N2Mode + (i * RpSpacing))
+                tmpEqpRpList.Add("D" & (RpName + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
 
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & TargetTemperature + ((i * RpSpacing) + j))
+                    tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + j)))
                 Next
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & ThermostaticTemperature + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
+                    tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
                 Next
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & ThermostaticTime + ((i * RpSpacing) + j)) '((i * RpSpacing) + ((i * RpSpacing) + j))
+                    tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
                 Next
             Next
 
             For i = 0 To RpCount - 1
-                Dim _RpName As String = "GP" & 101 + i
-                Dim dt As DataTable = New DataTable(i + 1 & "-" & _RpName)
-                dt.Columns.Add("RpName")
-                dt.Columns.Add("ColdingTime")
-                dt.Columns.Add("UseSection")
-                dt.Columns.Add("N2Mode")
-                dt.Columns.Add("TargetTemperature")
-                dt.Columns.Add("ThermostaticTemperature")
-                dt.Columns.Add("ThermostaticTime")
+                Dim _RpName As String = "GP" & (101 + i)
+                Dim dt As New DataTable((i + 1) & "-" & _RpName)
+                Dim unused6 = dt.Columns.Add("RpName")
+                Dim unused5 = dt.Columns.Add("ColdingTime")
+                Dim unused4 = dt.Columns.Add("UseSection")
+                Dim unused3 = dt.Columns.Add("N2Mode")
+                Dim unused2 = dt.Columns.Add("TargetTemperature")
+                Dim unused1 = dt.Columns.Add("ThermostaticTemperature")
+                Dim unused = dt.Columns.Add("ThermostaticTime")
 
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
                     If j = 0 Then
-                        dr("RpName") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dr("ColdingTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dr("UseSection") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
-                        dr("N2Mode") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+                        dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
+                        dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+                        dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+                        dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4))
-                    dr("ThermostaticTemperature") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection))
-                    dr("ThermostaticTime") = tmpEqpRpList(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection + RpSection))
+                    dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                    dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection))
+                    dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection + RpSection))
 
                     dt.Rows.Add(dr)
                 Next
@@ -9348,7 +9211,7 @@ Public Class Form1
     Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
 
         ReDim tmpEqpRpListResult(_tmpEqpRpList.Count - 1)
-        plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, tmpEqpRpListResult)
+        Dim unused = plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, tmpEqpRpListResult)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
@@ -9356,9 +9219,9 @@ Public Class Form1
                 For j = 0 To RpSection - 1
                     If j = 0 Then
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
-                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 3))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
@@ -9366,9 +9229,9 @@ Public Class Form1
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 4))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 5))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + ((j * 3) + 6))
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 4))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 5))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 6))
                 Next
             Next
 
@@ -9379,9 +9242,9 @@ Public Class Form1
 
                     If j = 0 Then
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ReadEqRpname(plc, i, RpNameMaxLength) 'tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 0))
-                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 1))
-                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 2))
-                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 3))
+                        dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+                        dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+                        dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 3))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
@@ -9389,9 +9252,9 @@ Public Class Form1
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
                     End If
 
-                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection))
-                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult(((tmpEqpRpList.Count / RpCount) * i) + (j + 4 + RpSection + RpSection))
+                    dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection))
+                    dsMachineRp.Tables(i).Rows(j).Item("ThermostaticTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection + RpSection))
                 Next
             Next
         End If
@@ -9418,7 +9281,7 @@ Public Class Form1
     End Sub
     Private Sub UpdateD700RpListValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
         ReDim D700RpListResult(_tmpEqpRpList.Count - 1)
-        plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, D700RpListResult)
+        Dim unused = plc.ReadDeviceRandom(_tmpEqpRpList.ToArray, D700RpListResult)
     End Sub
     Private Function ReadEqRpname(ByVal plc As PLC_MITSUBISHI, ByVal RpIndex As Integer, ByVal RpNameMaxLength As Integer) As String
         Dim tmpstring1, tmpstring2 As String
@@ -9444,7 +9307,7 @@ Public Class Form1
     Public Function HexStringToAsciiString(ByVal hexString As String) As String
         Dim array() As String = hexString.Split(New Char() {" "c}, StringSplitOptions.RemoveEmptyEntries)
         For idx As Integer = 0 To array.Length - 1
-            array(idx) = Chr(CInt(String.Format("&h{0}", array(idx))))
+            array(idx) = Chr(String.Format("&h{0}", array(idx)))
         Next
         Return String.Join(String.Empty, array)
     End Function
@@ -9458,7 +9321,6 @@ Public Class Form1
     ''' <returns></returns>
     Private Function CompareRp(ByVal WebRpName As String, ByVal WebRpTable As DataTable, ByVal MachineRp As DataSet) As Short
         Dim BoolRpName As Boolean
-        Dim UseSection As Integer = -1
         Dim MatchRpTableIndex As Short = -1
         Dim DefaultColdingTime As String
 
@@ -9502,39 +9364,35 @@ Public Class Form1
             Return -1
         End If
 
-        UseSection = CInt(WebRpTable.Rows(0).Item("段數").ToString)
+        Dim UseSection As Integer = WebRpTable.Rows(0).Item("段數").ToString
         'Compare TargetTemperature
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + (3 * i))) / TemperatureMagnify).ToString() Then
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("TargetTemperature").ToString
-                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + (3 * i))) / TemperatureMagnify).ToString 'TemperatureMagnify:1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,目標溫度比對不合")
                 'MessageBox.Show(WebRpName + " ,目標溫度比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString() Then
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(2 + (3 * i))) / TemperatureMagnify).ToString() Then
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTemperature").ToString
-                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + 3 * i)) / TemperatureMagnify).ToString 'TemperatureMagnify:1
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(2 + (3 * i))) / TemperatureMagnify).ToString 'TemperatureMagnify:1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫溫度比對不合")
                 Return -1
             End If
         Next
         'Compare ThermostaticTime
         For i = 0 To UseSection - 1
-            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(4 + 3 * i)) / TimeMagnify).ToString Then '時間*10
+            If MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString <> (Convert.ToDouble(WebRpTable.Rows(0)(4 + (3 * i))) / TimeMagnify).ToString Then '時間*10
                 Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(i).Item("ThermostaticTime").ToString
-                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(4 + 3 * i)) / TimeMagnify).ToString 'TimeMagnify:0.1
+                Dim tmp2 As String = (Convert.ToDouble(WebRpTable.Rows(0)(4 + (3 * i))) / TimeMagnify).ToString 'TimeMagnify:0.1
                 myTextLogger.Info(tmp1 + "," + tmp2 + " ,恆溫時間比對不合")
                 'MessageBox.Show(WebRpName + " ,恆溫時間比對不合", "配方比對異常", MessageBoxButtons.OK)
                 Return -1
             End If
         Next
 
-        If WebRpTable.Rows(0).Item("降溫時間").ToString() = "-1" Then
-            DefaultColdingTime = "30"
-        Else
-            DefaultColdingTime = WebRpTable.Rows(0).Item("降溫時間").ToString
-        End If
+        DefaultColdingTime = If(WebRpTable.Rows(0).Item("降溫時間").ToString() = "-1", "30", WebRpTable.Rows(0).Item("降溫時間").ToString)
         'Compare ColdingTime
         If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString <> (Convert.ToDouble(DefaultColdingTime) / TimeMagnify).ToString Then '時間*10
             Dim tmp1 As String = MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("ColdingTime").ToString
@@ -9550,8 +9408,6 @@ Public Class Form1
     ''' CompareRp
     ''' </summary>
     ''' <param name="WebRpName"></param>
-    ''' <param name="WebRecipe"></param>
-    ''' <param name="CurrentTemperature"></param>
     ''' <param name="plc"></param>
     ''' <returns></returns>
     Private Function CompareRpBeforeCheckin(ByVal WebRpName As String, ByVal WebRpTable As DataTable, ByVal plc As PLC_MITSUBISHI) As Short
@@ -9635,7 +9491,7 @@ Public Class Form1
 
     Private Function SetRecipe_SZ(ByVal WebRpName As String, ByVal WebRecipe As DataTable, ByVal CurrentTemperature As Short, ByVal plc As PLC_MITSUBISHI) As Boolean
         Dim LimitUp, LimitDown As String
-        Dim result As Boolean = False
+        Dim result As Boolean
 
         Try
             LimitUp = WebRecipe.Rows(0).Item("預熱上限").ToString '預熱上限
@@ -9649,10 +9505,10 @@ Public Class Form1
             End If
 
             If CurrentTemperature > CShort(LimitUp) Then    '檢查預熱溫度
-                MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Dim unused5 = MessageBox.Show("溫度超過預熱上限, 請檢查." & vbCrLf & "Temperature is over limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return False
             ElseIf CurrentTemperature < CShort(LimitDown) Then    '檢查預熱溫度
-                MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Dim unused4 = MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return False
             Else
                 'UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
@@ -9661,15 +9517,15 @@ Public Class Form1
                 'TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
 
                 If TmpRpIndex <> -1 Then
-                    plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
-                    plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
-                    plc.SetDevice("D4556", 1) 'PLC防呆0→1
+                    Dim unused3 = plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
+                    Dim unused2 = plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
+                    Dim unused1 = plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("D4564, 配方選定:" + TmpRpIndex.ToString + " ,OK")
                     'Threading.SpinWait.SpinUntil(Function() False, 2000)
                     'myTextLogger.Info("PC等待2sec.")
                     'plc.SetDevice("M50", 1) '手動切自動20150415
                     'plc.SetDevice("M1", 1) '烤箱自動啟動
-                    plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
+                    Dim unused = plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
                     'myTextLogger.Info("PLC" + plc.StationNumber.ToString() + " START M7500 OFF.")
                     'myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
                     result = True
@@ -9689,9 +9545,9 @@ Public Class Form1
     Private Function WaitAutoRun(ByVal plc As PLC_MITSUBISHI) As Boolean
 
         myTextLogger.Info(PlcSelected + ", 配方選定:OK") 'D4565
-        plc.SetDevice("M50", 1) '手動切自動20150415
-        plc.SetDevice("M1", 1) '烤箱自動啟動
-        plc.SetDevice(PlcSelected, 0) 'RST D4565
+        Dim unused2 = plc.SetDevice("M50", 1) '手動切自動20150415
+        Dim unused1 = plc.SetDevice("M1", 1) '烤箱自動啟動
+        Dim unused = plc.SetDevice(PlcSelected, 0) 'RST D4565
 
         '比對D700和web
 
@@ -9702,10 +9558,10 @@ Public Class Form1
         Try
             Dim checkinResult As Integer
             For i = 0 To tmpRow.Count - 1
-                myTextLogger.Info("Get_QueryQntyNGOK. For i = " + i.ToString + " ,LotNo:" + (tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
-                Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow(i).Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+                myTextLogger.Info("Get_QueryQntyNGOK. For i = " + i.ToString + " ,LotNo:" + tmpRow(i).Item("LotNo").Substring(0, 14).ToString)
+                Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo(tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
                 Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
-                Dim InputPiece As Integer = CInt(tmpRow(i).Item("InputPiece"))
+                Dim InputPiece As Integer = tmpRow(i).Item("InputPiece")
                 myTextLogger.Info("Get_QueryQntyNGOK. currProc = " + WIPCurrPoc + " ,InputPiece:" + InputPiece.ToString)
                 Dim result As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK(tmpRow(i).Item("LotNo").Substring(0, 14),
                                    0, WIPCurrPoc, dtMachineSetting.Rows(0).Item("MachineNo"),
@@ -9714,7 +9570,7 @@ Public Class Form1
 
                 myTextLogger.Info("Get_QueryQntyNGOK:" + result)
                 If result2(0) = "NG" Then
-                    MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    Dim unused1 = MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                     Return -1
                 End If
                 checkinResult = CInt(result2(1)) '1 checkin, 2 not checkin
@@ -9723,7 +9579,7 @@ Public Class Form1
             Return checkinResult
         Catch ex As Exception
             myTextLogger.Info("Get_QueryQntyNGOK:" + ex.ToString)
-            MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused = MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Return -1
         End Try
     End Function
@@ -9733,9 +9589,9 @@ Public Class Form1
             Dim checkinResult As Integer
 
             'myTextLogger.Info("Get_QueryQntyNGOK. For i = " + i.ToString + " ,LotNo:" + (tmpRow(i).Item("LotNo").Substring(0, 14)).ToString)
-            Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo((tmpRow.Item("LotNo").Substring(0, 14)).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+            Dim rtn_WIPinfo As DataSet = RecipeService_WS_QuerySql.ARMS_WIPinfo(tmpRow.Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
             Dim WIPCurrPoc As String = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
-            Dim InputPiece As Integer = CInt(tmpRow.Item("InputPiece"))
+            Dim InputPiece As Integer = tmpRow.Item("InputPiece")
             'myTextLogger.Info("Get_QueryQntyNGOK. currProc = " + WIPCurrPoc + " ,InputPiece:" + InputPiece.ToString)
             Dim result As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK(tmpRow.Item("LotNo").Substring(0, 14),
                                0, WIPCurrPoc, dtMachineSetting.Rows(0).Item("MachineNo"),
@@ -9744,7 +9600,7 @@ Public Class Form1
 
             myTextLogger.Info("Get_QueryQntyNGOK:" + result)
             If result2(0) = "NG" Then
-                MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                Dim unused1 = MessageBox.Show("漏烘烤比對有誤," + result2(1).ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                 Return -1
             End If
             checkinResult = CInt(result2(1)) '1 checkin, 2 not checkin
@@ -9752,7 +9608,7 @@ Public Class Form1
             Return checkinResult
         Catch ex As Exception
             myTextLogger.Info("Get_QueryQntyNGOK:" + ex.ToString)
-            MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Dim unused = MessageBox.Show("Webservice服務Get_QueryQntyNGOK異常:" + ex.ToString, "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Return -1
         End Try
     End Function
@@ -9763,7 +9619,7 @@ Public Class Form1
 
         Try
             For i = 0 To tmpRow.Count - 1
-                sum = sum + Convert.ToInt32(tmpRow(i).Item("InputPiece").ToString)
+                sum += Convert.ToInt32(tmpRow(i).Item("InputPiece").ToString)
             Next
 
             If sum > 72 Then
@@ -9772,32 +9628,39 @@ Public Class Form1
             myTextLogger.Info("CheckMax72:" + sum)
         Catch ex As Exception
             o = -1
-            MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Dim unused = MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
         Return o
     End Function
-    Private Function CheckMax72(ByVal dt As DataTable) As Integer
+    Private Function CheckMax72(ByVal dt As DataTable, ByVal inp As String) As Integer
         Dim o As Integer = 0
         Dim sum As Integer = 0
 
         Try
-            If dt.Rows.Count = 0 Then
+            If Convert.ToInt32(inp) > 72 Then
+                myTextLogger.Info("CheckMax72:inp=" + sum.ToString)
                 o = 9
                 Return o
             End If
 
-            For i = 0 To dt.Rows.Count - 1
-                sum = sum + Convert.ToInt32(dt.Rows(i).Item("InputPiece").ToString)
-            Next
+            sum += Convert.ToInt32(inp)
+            myTextLogger.Info("CheckMax72 dt:" + dt.Rows.Count.ToString)
+            If dt.Rows.Count > 0 Then
+                For i = 0 To dt.Rows.Count - 1
+                    sum += Convert.ToInt32(dt.Rows(i).Item("InputPiece").ToString)
+                Next
 
-            If sum > 72 Then
-                o = -1
+                If sum > 72 Then
+                    o = -1
+                End If
+                myTextLogger.Info("CheckMax72:" + sum.ToString)
             End If
-            myTextLogger.Info("CheckMax72:" + sum)
+
         Catch ex As Exception
             o = -1
-            MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            myTextLogger.Info("CheckMax72 Ex:" & ex.ToString())
+            Dim unused = MessageBox.Show(ex.Message, "提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
         Return o
