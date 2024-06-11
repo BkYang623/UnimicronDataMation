@@ -19,11 +19,10 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.112.65.111/ws_querysql/Service1.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="file:/C:/Users/pokai.yang/Desktop/WS_QuerySQL_Service1.wsdl" Protocol="file" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="cc0b8bc9-25d9-4ab1-86fa-d304747fa072" SourceId="1" SourceUrl="http://10.112.65.111/ws_querysql/Service1.asmx?wsdl" />
-    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="54dcaf1c-299c-4a34-8368-f05802c1b789" SourceId="1" SourceUrl="http://10.112.65.111/ws_querysql/Service1.asmx?disco" />
+    <MetadataFile FileName="WS_QuerySQL_Service1.wsdl" MetadataType="Wsdl" ID="a5b0f103-b9a7-4353-89f8-91ed35ba52bd" SourceId="1" SourceUrl="file:///C:/Users/pokai.yang/Desktop/WS_QuerySQL_Service1.wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

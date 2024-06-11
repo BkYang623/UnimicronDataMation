@@ -1,5 +1,6 @@
 ﻿Imports System.IO
 Imports System.Math
+Imports System.ServiceModel
 Imports System.Text
 Imports log4net
 
@@ -50,7 +51,7 @@ Public Class Form1
     Private ReadOnly dtDetailsDB As New DataTable
     Private FirstLotRecipeTableCompare As New DataTable
     Private RecipeService_WS_Baking 'As New ServiceReference1.WS_BakingSoapClient
-    Private ReadOnly RecipeService_WS_QuerySql As New ServiceReference4.Service1SoapClient
+    Private ReadOnly RecipeService_WS_QuerySql As New ServiceReference4.Service1SoapClient(New BasicHttpBinding(), New EndpointAddress("http://10.112.65.111/ws_querysql/"))
     Private pEPL_State_CH1 As Short
     Private pEPL_State_CH2 As Short
     Private pEPL_State_CH3 As Short

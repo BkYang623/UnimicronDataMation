@@ -44,6 +44,8 @@ Partial Class Form1
         Me.Combo_M1_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M1_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M1_Recipe = New System.Windows.Forms.GroupBox()
+        Me.lab_M1_CarrierID = New System.Windows.Forms.Label()
+        Me.txt_M1_CarrierID = New System.Windows.Forms.TextBox()
         Me.txt_M1_InputPiece = New System.Windows.Forms.TextBox()
         Me.lab_M1_InputPiece = New System.Windows.Forms.Label()
         Me.btn_M1_AddDataToProductionList = New System.Windows.Forms.Button()
@@ -509,7 +511,7 @@ Partial Class Form1
         Me.btn_Machine4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine4.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
         Me.btn_Machine4.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.btn_Machine4.Location = New System.Drawing.Point(1161, 329)
+        Me.btn_Machine4.Location = New System.Drawing.Point(2140, 643)
         Me.btn_Machine4.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine4.Name = "btn_Machine4"
         Me.btn_Machine4.Size = New System.Drawing.Size(171, 100)
@@ -520,7 +522,7 @@ Partial Class Form1
         '
         Me.btn_Machine2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine2.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.btn_Machine2.Location = New System.Drawing.Point(1161, 114)
+        Me.btn_Machine2.Location = New System.Drawing.Point(1908, 179)
         Me.btn_Machine2.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine2.Name = "btn_Machine2"
         Me.btn_Machine2.Size = New System.Drawing.Size(171, 100)
@@ -531,7 +533,7 @@ Partial Class Form1
         '
         Me.btn_Machine3.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine3.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.btn_Machine3.Location = New System.Drawing.Point(1161, 221)
+        Me.btn_Machine3.Location = New System.Drawing.Point(1908, 345)
         Me.btn_Machine3.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine3.Name = "btn_Machine3"
         Me.btn_Machine3.Size = New System.Drawing.Size(171, 100)
@@ -543,7 +545,7 @@ Partial Class Form1
         Me.btn_Machine1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine1.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
         Me.btn_Machine1.ForeColor = System.Drawing.Color.Red
-        Me.btn_Machine1.Location = New System.Drawing.Point(1161, 6)
+        Me.btn_Machine1.Location = New System.Drawing.Point(1908, 10)
         Me.btn_Machine1.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine1.Name = "btn_Machine1"
         Me.btn_Machine1.Size = New System.Drawing.Size(171, 100)
@@ -557,11 +559,11 @@ Partial Class Form1
         Me.Tabcontrol1.Controls.Add(Me.TabPage2)
         Me.Tabcontrol1.Controls.Add(Me.TabPage3)
         Me.Tabcontrol1.Controls.Add(Me.TabPage4)
-        Me.Tabcontrol1.Location = New System.Drawing.Point(-3, -28)
+        Me.Tabcontrol1.Location = New System.Drawing.Point(87, -44)
         Me.Tabcontrol1.Margin = New System.Windows.Forms.Padding(4)
         Me.Tabcontrol1.Name = "Tabcontrol1"
         Me.Tabcontrol1.SelectedIndex = 0
-        Me.Tabcontrol1.Size = New System.Drawing.Size(1156, 974)
+        Me.Tabcontrol1.Size = New System.Drawing.Size(1806, 1648)
         Me.Tabcontrol1.TabIndex = 13
         '
         'TabPage1
@@ -572,7 +574,7 @@ Partial Class Form1
         Me.TabPage1.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage1.Name = "TabPage1"
         Me.TabPage1.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage1.Size = New System.Drawing.Size(1148, 945)
+        Me.TabPage1.Size = New System.Drawing.Size(1798, 1619)
         Me.TabPage1.TabIndex = 0
         Me.TabPage1.Text = "TabPage1"
         Me.TabPage1.UseVisualStyleBackColor = True
@@ -726,6 +728,8 @@ Partial Class Form1
         '
         'gb_M1_Recipe
         '
+        Me.gb_M1_Recipe.Controls.Add(Me.lab_M1_CarrierID)
+        Me.gb_M1_Recipe.Controls.Add(Me.txt_M1_CarrierID)
         Me.gb_M1_Recipe.Controls.Add(Me.txt_M1_InputPiece)
         Me.gb_M1_Recipe.Controls.Add(Me.lab_M1_InputPiece)
         Me.gb_M1_Recipe.Controls.Add(Me.btn_M1_AddDataToProductionList)
@@ -821,10 +825,30 @@ Partial Class Form1
         Me.gb_M1_Recipe.TabStop = False
         Me.gb_M1_Recipe.Text = "Recipe"
         '
+        'lab_M1_CarrierID
+        '
+        Me.lab_M1_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M1_CarrierID.Location = New System.Drawing.Point(4, 148)
+        Me.lab_M1_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M1_CarrierID.Name = "lab_M1_CarrierID"
+        Me.lab_M1_CarrierID.Size = New System.Drawing.Size(49, 31)
+        Me.lab_M1_CarrierID.TabIndex = 130
+        Me.lab_M1_CarrierID.Text = "載具Carrier"
+        '
+        'txt_M1_CarrierID
+        '
+        Me.txt_M1_CarrierID.Enabled = False
+        Me.txt_M1_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M1_CarrierID.Location = New System.Drawing.Point(63, 146)
+        Me.txt_M1_CarrierID.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M1_CarrierID.Name = "txt_M1_CarrierID"
+        Me.txt_M1_CarrierID.Size = New System.Drawing.Size(205, 25)
+        Me.txt_M1_CarrierID.TabIndex = 129
+        '
         'txt_M1_InputPiece
         '
         Me.txt_M1_InputPiece.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_InputPiece.Location = New System.Drawing.Point(101, 268)
+        Me.txt_M1_InputPiece.Location = New System.Drawing.Point(101, 270)
         Me.txt_M1_InputPiece.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_InputPiece.Name = "txt_M1_InputPiece"
         Me.txt_M1_InputPiece.Size = New System.Drawing.Size(167, 25)
@@ -833,7 +857,7 @@ Partial Class Form1
         'lab_M1_InputPiece
         '
         Me.lab_M1_InputPiece.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_InputPiece.Location = New System.Drawing.Point(4, 269)
+        Me.lab_M1_InputPiece.Location = New System.Drawing.Point(4, 272)
         Me.lab_M1_InputPiece.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_InputPiece.Name = "lab_M1_InputPiece"
         Me.lab_M1_InputPiece.Size = New System.Drawing.Size(89, 30)
@@ -842,7 +866,7 @@ Partial Class Form1
         '
         'btn_M1_AddDataToProductionList
         '
-        Me.btn_M1_AddDataToProductionList.Location = New System.Drawing.Point(116, 302)
+        Me.btn_M1_AddDataToProductionList.Location = New System.Drawing.Point(116, 303)
         Me.btn_M1_AddDataToProductionList.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_M1_AddDataToProductionList.Name = "btn_M1_AddDataToProductionList"
         Me.btn_M1_AddDataToProductionList.Size = New System.Drawing.Size(153, 50)
@@ -881,7 +905,7 @@ Partial Class Form1
         '
         'btn_M1_Clean
         '
-        Me.btn_M1_Clean.Location = New System.Drawing.Point(12, 302)
+        Me.btn_M1_Clean.Location = New System.Drawing.Point(8, 303)
         Me.btn_M1_Clean.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_M1_Clean.Name = "btn_M1_Clean"
         Me.btn_M1_Clean.Size = New System.Drawing.Size(100, 29)
@@ -1004,7 +1028,7 @@ Partial Class Form1
         'txt_M1_lineID
         '
         Me.txt_M1_lineID.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_lineID.Location = New System.Drawing.Point(63, 232)
+        Me.txt_M1_lineID.Location = New System.Drawing.Point(63, 239)
         Me.txt_M1_lineID.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_lineID.Name = "txt_M1_lineID"
         Me.txt_M1_lineID.ReadOnly = True
@@ -1014,18 +1038,18 @@ Partial Class Form1
         'lab_M1_lineID
         '
         Me.lab_M1_lineID.AutoSize = True
-        Me.lab_M1_lineID.Font = New System.Drawing.Font("新細明體", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_lineID.Location = New System.Drawing.Point(4, 236)
+        Me.lab_M1_lineID.Font = New System.Drawing.Font("新細明體", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M1_lineID.Location = New System.Drawing.Point(4, 241)
         Me.lab_M1_lineID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_lineID.Name = "lab_M1_lineID"
-        Me.lab_M1_lineID.Size = New System.Drawing.Size(61, 19)
+        Me.lab_M1_lineID.Size = New System.Drawing.Size(54, 17)
         Me.lab_M1_lineID.TabIndex = 112
         Me.lab_M1_lineID.Text = "LineID"
         '
         'txt_M1_procCode
         '
         Me.txt_M1_procCode.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_procCode.Location = New System.Drawing.Point(63, 198)
+        Me.txt_M1_procCode.Location = New System.Drawing.Point(63, 208)
         Me.txt_M1_procCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_procCode.Name = "txt_M1_procCode"
         Me.txt_M1_procCode.ReadOnly = True
@@ -1035,18 +1059,18 @@ Partial Class Form1
         'lab_M1_procCode
         '
         Me.lab_M1_procCode.AutoSize = True
-        Me.lab_M1_procCode.Font = New System.Drawing.Font("新細明體", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_procCode.Location = New System.Drawing.Point(4, 201)
+        Me.lab_M1_procCode.Font = New System.Drawing.Font("新細明體", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M1_procCode.Location = New System.Drawing.Point(4, 210)
         Me.lab_M1_procCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_procCode.Name = "lab_M1_procCode"
-        Me.lab_M1_procCode.Size = New System.Drawing.Size(47, 19)
+        Me.lab_M1_procCode.Size = New System.Drawing.Size(42, 17)
         Me.lab_M1_procCode.TabIndex = 110
         Me.lab_M1_procCode.Text = "站別"
         '
         'txt_M1_machineNo
         '
         Me.txt_M1_machineNo.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_machineNo.Location = New System.Drawing.Point(101, 162)
+        Me.txt_M1_machineNo.Location = New System.Drawing.Point(101, 177)
         Me.txt_M1_machineNo.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_machineNo.Name = "txt_M1_machineNo"
         Me.txt_M1_machineNo.ReadOnly = True
@@ -1056,11 +1080,11 @@ Partial Class Form1
         'lab_M1_machineNo
         '
         Me.lab_M1_machineNo.AutoSize = True
-        Me.lab_M1_machineNo.Font = New System.Drawing.Font("新細明體", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_machineNo.Location = New System.Drawing.Point(4, 166)
+        Me.lab_M1_machineNo.Font = New System.Drawing.Font("新細明體", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M1_machineNo.Location = New System.Drawing.Point(4, 179)
         Me.lab_M1_machineNo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_machineNo.Name = "lab_M1_machineNo"
-        Me.lab_M1_machineNo.Size = New System.Drawing.Size(85, 19)
+        Me.lab_M1_machineNo.Size = New System.Drawing.Size(76, 17)
         Me.lab_M1_machineNo.TabIndex = 108
         Me.lab_M1_machineNo.Text = "機台代碼"
         '
@@ -1749,7 +1773,7 @@ Partial Class Form1
         'txt_M1_工號
         '
         Me.txt_M1_工號.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_工號.Location = New System.Drawing.Point(63, 92)
+        Me.txt_M1_工號.Location = New System.Drawing.Point(63, 84)
         Me.txt_M1_工號.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_工號.Name = "txt_M1_工號"
         Me.txt_M1_工號.Size = New System.Drawing.Size(205, 25)
@@ -1758,10 +1782,10 @@ Partial Class Form1
         'lab_M1_barcodeOPID
         '
         Me.lab_M1_barcodeOPID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_barcodeOPID.Location = New System.Drawing.Point(4, 94)
+        Me.lab_M1_barcodeOPID.Location = New System.Drawing.Point(4, 86)
         Me.lab_M1_barcodeOPID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_barcodeOPID.Name = "lab_M1_barcodeOPID"
-        Me.lab_M1_barcodeOPID.Size = New System.Drawing.Size(37, 38)
+        Me.lab_M1_barcodeOPID.Size = New System.Drawing.Size(47, 28)
         Me.lab_M1_barcodeOPID.TabIndex = 38
         Me.lab_M1_barcodeOPID.Text = "工號ID"
         '
@@ -1769,7 +1793,7 @@ Partial Class Form1
         '
         Me.txt_M1_barcodeJobNo.Enabled = False
         Me.txt_M1_barcodeJobNo.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_barcodeJobNo.Location = New System.Drawing.Point(63, 128)
+        Me.txt_M1_barcodeJobNo.Location = New System.Drawing.Point(63, 115)
         Me.txt_M1_barcodeJobNo.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_barcodeJobNo.Name = "txt_M1_barcodeJobNo"
         Me.txt_M1_barcodeJobNo.Size = New System.Drawing.Size(205, 25)
@@ -1778,18 +1802,18 @@ Partial Class Form1
         'lab_M1_barcodeJobNo
         '
         Me.lab_M1_barcodeJobNo.AutoSize = True
-        Me.lab_M1_barcodeJobNo.Font = New System.Drawing.Font("新細明體", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_barcodeJobNo.Location = New System.Drawing.Point(4, 131)
+        Me.lab_M1_barcodeJobNo.Font = New System.Drawing.Font("新細明體", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M1_barcodeJobNo.Location = New System.Drawing.Point(4, 117)
         Me.lab_M1_barcodeJobNo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_barcodeJobNo.Name = "lab_M1_barcodeJobNo"
-        Me.lab_M1_barcodeJobNo.Size = New System.Drawing.Size(60, 19)
+        Me.lab_M1_barcodeJobNo.Size = New System.Drawing.Size(54, 17)
         Me.lab_M1_barcodeJobNo.TabIndex = 35
         Me.lab_M1_barcodeJobNo.Text = "JobNo."
         '
         'txt_M1_批號
         '
         Me.txt_M1_批號.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M1_批號.Location = New System.Drawing.Point(63, 58)
+        Me.txt_M1_批號.Location = New System.Drawing.Point(63, 53)
         Me.txt_M1_批號.Margin = New System.Windows.Forms.Padding(4)
         Me.txt_M1_批號.Name = "txt_M1_批號"
         Me.txt_M1_批號.Size = New System.Drawing.Size(205, 25)
@@ -1807,7 +1831,7 @@ Partial Class Form1
         'lab_M1_barcodeLotID
         '
         Me.lab_M1_barcodeLotID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M1_barcodeLotID.Location = New System.Drawing.Point(4, 59)
+        Me.lab_M1_barcodeLotID.Location = New System.Drawing.Point(4, 55)
         Me.lab_M1_barcodeLotID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M1_barcodeLotID.Name = "lab_M1_barcodeLotID"
         Me.lab_M1_barcodeLotID.Size = New System.Drawing.Size(49, 32)
@@ -1844,7 +1868,7 @@ Partial Class Form1
         Me.TabPage2.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage2.Name = "TabPage2"
         Me.TabPage2.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage2.Size = New System.Drawing.Size(1148, 945)
+        Me.TabPage2.Size = New System.Drawing.Size(1798, 1619)
         Me.TabPage2.TabIndex = 1
         Me.TabPage2.Text = "TabPage2"
         Me.TabPage2.UseVisualStyleBackColor = True
@@ -3112,7 +3136,7 @@ Partial Class Form1
         Me.TabPage3.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage3.Name = "TabPage3"
         Me.TabPage3.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage3.Size = New System.Drawing.Size(1148, 945)
+        Me.TabPage3.Size = New System.Drawing.Size(1798, 1619)
         Me.TabPage3.TabIndex = 2
         Me.TabPage3.Text = "TabPage3"
         Me.TabPage3.UseVisualStyleBackColor = True
@@ -4380,7 +4404,7 @@ Partial Class Form1
         Me.TabPage4.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage4.Name = "TabPage4"
         Me.TabPage4.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage4.Size = New System.Drawing.Size(1148, 945)
+        Me.TabPage4.Size = New System.Drawing.Size(1798, 1619)
         Me.TabPage4.TabIndex = 3
         Me.TabPage4.Text = "TabPage4"
         Me.TabPage4.UseVisualStyleBackColor = True
@@ -6213,4 +6237,6 @@ Partial Class Form1
     Friend WithEvents btn_DetailSQL As Button
     Friend WithEvents btn_RP_Test As Button
     Friend WithEvents btn_TestCheckin As Button
+    Friend WithEvents txt_M1_CarrierID As TextBox
+    Friend WithEvents lab_M1_CarrierID As Label
 End Class

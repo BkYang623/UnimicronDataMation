@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -458,6 +458,27 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="ARMS_Lotinfo_ABFPRC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_Lotinfo_ABFPRCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_Lotinfo_ABFPRCResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="ARMS_WIPinfo">
         <s:complexType>
           <s:sequence>
@@ -550,6 +571,37 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="ARMS_MachineCheck_LTH">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_MachineCheck_LTHResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_MachineCheck_LTHResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckCarrier">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CarrierID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ARMS_CheckCarrierResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckCarrierResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="TRA_SplitLot">
         <s:complexType>
           <s:sequence>
@@ -620,6 +672,17 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="WriteSysLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="s_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Err" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WriteSysLogResponse">
+        <s:complexType />
+      </s:element>
       <s:element name="Check_func_Version">
         <s:complexType>
           <s:sequence>
@@ -675,6 +738,20 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="Get_QueryQntyNGOKResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_QuerySAU">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PartNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_QuerySAUResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_QuerySAUResult" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -820,6 +897,12 @@
   <wsdl:message name="ARMS_Lotinfo_ABFPOSSoapOut">
     <wsdl:part name="parameters" element="tns:ARMS_Lotinfo_ABFPOSResponse" />
   </wsdl:message>
+  <wsdl:message name="ARMS_Lotinfo_ABFPRCSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_Lotinfo_ABFPRC" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_Lotinfo_ABFPRCSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_Lotinfo_ABFPRCResponse" />
+  </wsdl:message>
   <wsdl:message name="ARMS_WIPinfoSoapIn">
     <wsdl:part name="parameters" element="tns:ARMS_WIPinfo" />
   </wsdl:message>
@@ -844,6 +927,18 @@
   <wsdl:message name="ARMS_Get_ProcessTimeSoapOut">
     <wsdl:part name="parameters" element="tns:ARMS_Get_ProcessTimeResponse" />
   </wsdl:message>
+  <wsdl:message name="ARMS_MachineCheck_LTHSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_MachineCheck_LTH" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_MachineCheck_LTHSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_MachineCheck_LTHResponse" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckCarrierSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckCarrier" />
+  </wsdl:message>
+  <wsdl:message name="ARMS_CheckCarrierSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckCarrierResponse" />
+  </wsdl:message>
   <wsdl:message name="TRA_SplitLotSoapIn">
     <wsdl:part name="parameters" element="tns:TRA_SplitLot" />
   </wsdl:message>
@@ -862,6 +957,12 @@
   <wsdl:message name="Get_Part_OPSoapOut">
     <wsdl:part name="parameters" element="tns:Get_Part_OPResponse" />
   </wsdl:message>
+  <wsdl:message name="WriteSysLogSoapIn">
+    <wsdl:part name="parameters" element="tns:WriteSysLog" />
+  </wsdl:message>
+  <wsdl:message name="WriteSysLogSoapOut">
+    <wsdl:part name="parameters" element="tns:WriteSysLogResponse" />
+  </wsdl:message>
   <wsdl:message name="Check_func_VersionSoapIn">
     <wsdl:part name="parameters" element="tns:Check_func_Version" />
   </wsdl:message>
@@ -879,6 +980,12 @@
   </wsdl:message>
   <wsdl:message name="Get_QueryQntyNGOKSoapOut">
     <wsdl:part name="parameters" element="tns:Get_QueryQntyNGOKResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_QuerySAUSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_QuerySAU" />
+  </wsdl:message>
+  <wsdl:message name="Get_QuerySAUSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_QuerySAUResponse" />
   </wsdl:message>
   <wsdl:message name="Query_NCNSoapIn">
     <wsdl:part name="parameters" element="tns:Query_NCN" />
@@ -990,6 +1097,11 @@
       <wsdl:input message="tns:ARMS_Lotinfo_ABFPOSSoapIn" />
       <wsdl:output message="tns:ARMS_Lotinfo_ABFPOSSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPRC">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Get Lot Infomation</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_Lotinfo_ABFPRCSoapIn" />
+      <wsdl:output message="tns:ARMS_Lotinfo_ABFPRCSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS Get WIP Infomation</wsdl:documentation>
       <wsdl:input message="tns:ARMS_WIPinfoSoapIn" />
@@ -1010,6 +1122,16 @@
       <wsdl:input message="tns:ARMS_Get_ProcessTimeSoapIn" />
       <wsdl:output message="tns:ARMS_Get_ProcessTimeSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="ARMS_MachineCheck_LTH">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS MachineCheck EPL 通用防呆</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_MachineCheck_LTHSoapIn" />
+      <wsdl:output message="tns:ARMS_MachineCheck_LTHSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckCarrier">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS CheckCarrier 驗證機台與載具防呆卡關</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckCarrierSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckCarrierSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="TRA_SplitLot">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get FVITRA CheckIn Infomation </wsdl:documentation>
       <wsdl:input message="tns:TRA_SplitLotSoapIn" />
@@ -1025,6 +1147,11 @@
       <wsdl:input message="tns:Get_Part_OPSoapIn" />
       <wsdl:output message="tns:Get_Part_OPSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="WriteSysLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">WriteSysLog export Log </wsdl:documentation>
+      <wsdl:input message="tns:WriteSysLogSoapIn" />
+      <wsdl:output message="tns:WriteSysLogSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="Check_func_Version">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check_func_Version</wsdl:documentation>
       <wsdl:input message="tns:Check_func_VersionSoapIn" />
@@ -1039,6 +1166,11 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get_QueryQntyNGOK</wsdl:documentation>
       <wsdl:input message="tns:Get_QueryQntyNGOKSoapIn" />
       <wsdl:output message="tns:Get_QueryQntyNGOKSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_QuerySAU">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get_QuerySAU</wsdl:documentation>
+      <wsdl:input message="tns:Get_QuerySAUSoapIn" />
+      <wsdl:output message="tns:Get_QuerySAUSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="Query_NCN">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check NCN Data; Y=have ncn no,N= NO ncn no</wsdl:documentation>
@@ -1237,6 +1369,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPRC">
+      <soap:operation soapAction="http://tempuri.org/ARMS_Lotinfo_ABFPRC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <soap:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
       <wsdl:input>
@@ -1273,6 +1414,24 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_MachineCheck_LTH">
+      <soap:operation soapAction="http://tempuri.org/ARMS_MachineCheck_LTH" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckCarrier">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckCarrier" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="TRA_SplitLot">
       <soap:operation soapAction="http://tempuri.org/TRA_SplitLot" style="document" />
       <wsdl:input>
@@ -1300,6 +1459,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="WriteSysLog">
+      <soap:operation soapAction="http://tempuri.org/WriteSysLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="Check_func_Version">
       <soap:operation soapAction="http://tempuri.org/Check_func_Version" style="document" />
       <wsdl:input>
@@ -1320,6 +1488,15 @@
     </wsdl:operation>
     <wsdl:operation name="Get_QueryQntyNGOK">
       <soap:operation soapAction="http://tempuri.org/Get_QueryQntyNGOK" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_QuerySAU">
+      <soap:operation soapAction="http://tempuri.org/Get_QuerySAU" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1528,6 +1705,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_Lotinfo_ABFPRC">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_Lotinfo_ABFPRC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ARMS_WIPinfo">
       <soap12:operation soapAction="http://tempuri.org/ARMS_WIPinfo" style="document" />
       <wsdl:input>
@@ -1564,6 +1750,24 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ARMS_MachineCheck_LTH">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_MachineCheck_LTH" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ARMS_CheckCarrier">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckCarrier" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="TRA_SplitLot">
       <soap12:operation soapAction="http://tempuri.org/TRA_SplitLot" style="document" />
       <wsdl:input>
@@ -1584,6 +1788,15 @@
     </wsdl:operation>
     <wsdl:operation name="Get_Part_OP">
       <soap12:operation soapAction="http://tempuri.org/Get_Part_OP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WriteSysLog">
+      <soap12:operation soapAction="http://tempuri.org/WriteSysLog" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -1618,6 +1831,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Get_QuerySAU">
+      <soap12:operation soapAction="http://tempuri.org/Get_QuerySAU" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="Query_NCN">
       <soap12:operation soapAction="http://tempuri.org/Query_NCN" style="document" />
       <wsdl:input>
@@ -1630,10 +1852,10 @@
   </wsdl:binding>
   <wsdl:service name="Service1">
     <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
-      <soap:address location="http://10.112.65.111/ws_querysql/Service1.asmx" />
+      <soap:address location="http://localhost:64458/WS_QuerySQL/Service1.asmx" />
     </wsdl:port>
     <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
-      <soap12:address location="http://10.112.65.111/ws_querysql/Service1.asmx" />
+      <soap12:address location="http://localhost:64458/WS_QuerySQL/Service1.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
