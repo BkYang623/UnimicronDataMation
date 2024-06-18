@@ -1,4 +1,5 @@
 ﻿Imports log4net
+Imports Microsoft.VisualBasic.Logging
 
 Public Class UtmcWebService
 
@@ -385,5 +386,12 @@ Public Class UtmcWebService
             myTextLogger.Info(dtRecipe.Columns(i).ColumnName & ":" & dtRecipe.Rows(0).Item(i).ToString)
         Next
     End Sub
+
+    Public Function webserviceCheckCarrier(carrierID As String, tmpProducingTable As DataTable) As String
+        Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient ' ByVal dtInsertEPLAlertSpecLog As DataTable
+        Dim rtn_read = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("Operator"), tmpProducingTable.Rows(0).Item("LotNo"), carrierID)
+
+        Return rtn_read
+    End Function
 
 End Class

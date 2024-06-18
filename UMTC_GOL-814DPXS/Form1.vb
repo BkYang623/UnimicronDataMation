@@ -902,6 +902,14 @@ Public Class Form1
                     '    Exit Sub
                     'End If
 
+                    ''檢查Carrier
+                    Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
+                    If rtnCarrier <> "OK" Then
+                        Panel_M1_Auth.Visible = False
+                        lab_M1_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                        Exit Sub
+                    End If
+
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
                         Dim unused18 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -1309,6 +1317,14 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
+                ''檢查Carrier
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M2_Auth.Visible = False
+                    lab_M2_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                    Exit Sub
+                End If
+
                 ''檢查混批
                 If isCrossLot(M2tmpProducingTable) Then
                     Dim unused19 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -1707,6 +1723,14 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
+                ''檢查Carrier
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M3_Auth.Visible = False
+                    lab_M3_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                    Exit Sub
+                End If
+
                 ''檢查混批
                 If isCrossLot(M3tmpProducingTable) Then
                     Dim unused19 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
@@ -2104,6 +2128,14 @@ Public Class Form1
                 '    Panel_M4_Auth.Visible = False
                 '    Exit Sub
                 'End If
+
+                ''檢查Carrier
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M4_Auth.Visible = False
+                    lab_M4_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                    Exit Sub
+                End If
 
                 ''檢查混批
                 If isCrossLot(M4tmpProducingTable) Then
