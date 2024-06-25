@@ -141,6 +141,8 @@ Partial Class Form1
         Me.btn_M1_EnforcingCheckout = New System.Windows.Forms.Button()
         Me.TabPage2 = New System.Windows.Forms.TabPage()
         Me.gb_M2_Recipe = New System.Windows.Forms.GroupBox()
+        Me.lab_M2_CarrierID = New System.Windows.Forms.Label()
+        Me.txt_M2_CarrierID = New System.Windows.Forms.TextBox()
         Me.txt_M2_InputPiece = New System.Windows.Forms.TextBox()
         Me.lab_M2_InputPiece = New System.Windows.Forms.Label()
         Me.btn_M2_AddDataToProductionList = New System.Windows.Forms.Button()
@@ -258,6 +260,8 @@ Partial Class Form1
         Me.Combo_M3_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M3_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M3_Recipe = New System.Windows.Forms.GroupBox()
+        Me.lab_M3_CarrierID = New System.Windows.Forms.Label()
+        Me.txt_M3_CarrierID = New System.Windows.Forms.TextBox()
         Me.btn_M3_AddDataToProductionList = New System.Windows.Forms.Button()
         Me.txt_M3_InputPiece = New System.Windows.Forms.TextBox()
         Me.lab_M3_InputPiece = New System.Windows.Forms.Label()
@@ -364,6 +368,8 @@ Partial Class Form1
         Me.Combo_M4_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M4_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M4_Recipe = New System.Windows.Forms.GroupBox()
+        Me.lab_M4_CarrierID = New System.Windows.Forms.Label()
+        Me.txt_M4_CarrierID = New System.Windows.Forms.TextBox()
         Me.btn_M4_AddDataToProductionList = New System.Windows.Forms.Button()
         Me.txt_M4_InputPiece = New System.Windows.Forms.TextBox()
         Me.lab_M4_InputPiece = New System.Windows.Forms.Label()
@@ -467,12 +473,6 @@ Partial Class Form1
         Me.btn_DetailSQL = New System.Windows.Forms.Button()
         Me.btn_RP_Test = New System.Windows.Forms.Button()
         Me.btn_TestCheckin = New System.Windows.Forms.Button()
-        Me.lab_M2_CarrierID = New System.Windows.Forms.Label()
-        Me.txt_M2_CarrierID = New System.Windows.Forms.TextBox()
-        Me.lab_M3_CarrierID = New System.Windows.Forms.Label()
-        Me.txt_M3_CarrierID = New System.Windows.Forms.TextBox()
-        Me.lab_M4_CarrierID = New System.Windows.Forms.Label()
-        Me.txt_M4_CarrierID = New System.Windows.Forms.TextBox()
         Me.Tabcontrol1.SuspendLayout()
         Me.TabPage1.SuspendLayout()
         Me.gb_M1_Datamation.SuspendLayout()
@@ -517,7 +517,7 @@ Partial Class Form1
         Me.btn_Machine4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine4.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
         Me.btn_Machine4.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.btn_Machine4.Location = New System.Drawing.Point(2140, 643)
+        Me.btn_Machine4.Location = New System.Drawing.Point(1161, 329)
         Me.btn_Machine4.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine4.Name = "btn_Machine4"
         Me.btn_Machine4.Size = New System.Drawing.Size(171, 100)
@@ -528,7 +528,7 @@ Partial Class Form1
         '
         Me.btn_Machine2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine2.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.btn_Machine2.Location = New System.Drawing.Point(1908, 179)
+        Me.btn_Machine2.Location = New System.Drawing.Point(1161, 114)
         Me.btn_Machine2.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine2.Name = "btn_Machine2"
         Me.btn_Machine2.Size = New System.Drawing.Size(171, 100)
@@ -539,7 +539,7 @@ Partial Class Form1
         '
         Me.btn_Machine3.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine3.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.btn_Machine3.Location = New System.Drawing.Point(1908, 345)
+        Me.btn_Machine3.Location = New System.Drawing.Point(1161, 221)
         Me.btn_Machine3.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine3.Name = "btn_Machine3"
         Me.btn_Machine3.Size = New System.Drawing.Size(171, 100)
@@ -551,7 +551,7 @@ Partial Class Form1
         Me.btn_Machine1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btn_Machine1.Font = New System.Drawing.Font("新細明體", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
         Me.btn_Machine1.ForeColor = System.Drawing.Color.Red
-        Me.btn_Machine1.Location = New System.Drawing.Point(1908, 10)
+        Me.btn_Machine1.Location = New System.Drawing.Point(1161, 6)
         Me.btn_Machine1.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_Machine1.Name = "btn_Machine1"
         Me.btn_Machine1.Size = New System.Drawing.Size(171, 100)
@@ -1978,6 +1978,26 @@ Partial Class Form1
         Me.gb_M2_Recipe.TabStop = False
         Me.gb_M2_Recipe.Text = "Recipe"
         '
+        'lab_M2_CarrierID
+        '
+        Me.lab_M2_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M2_CarrierID.Location = New System.Drawing.Point(4, 148)
+        Me.lab_M2_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M2_CarrierID.Name = "lab_M2_CarrierID"
+        Me.lab_M2_CarrierID.Size = New System.Drawing.Size(49, 31)
+        Me.lab_M2_CarrierID.TabIndex = 132
+        Me.lab_M2_CarrierID.Text = "載具Carrier"
+        '
+        'txt_M2_CarrierID
+        '
+        Me.txt_M2_CarrierID.Enabled = False
+        Me.txt_M2_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M2_CarrierID.Location = New System.Drawing.Point(63, 146)
+        Me.txt_M2_CarrierID.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M2_CarrierID.Name = "txt_M2_CarrierID"
+        Me.txt_M2_CarrierID.Size = New System.Drawing.Size(205, 25)
+        Me.txt_M2_CarrierID.TabIndex = 131
+        '
         'txt_M2_InputPiece
         '
         Me.txt_M2_InputPiece.ImeMode = System.Windows.Forms.ImeMode.Disable
@@ -3391,6 +3411,26 @@ Partial Class Form1
         Me.gb_M3_Recipe.TabStop = False
         Me.gb_M3_Recipe.Text = "Recipe"
         '
+        'lab_M3_CarrierID
+        '
+        Me.lab_M3_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M3_CarrierID.Location = New System.Drawing.Point(4, 148)
+        Me.lab_M3_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M3_CarrierID.Name = "lab_M3_CarrierID"
+        Me.lab_M3_CarrierID.Size = New System.Drawing.Size(49, 31)
+        Me.lab_M3_CarrierID.TabIndex = 135
+        Me.lab_M3_CarrierID.Text = "載具Carrier"
+        '
+        'txt_M3_CarrierID
+        '
+        Me.txt_M3_CarrierID.Enabled = False
+        Me.txt_M3_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M3_CarrierID.Location = New System.Drawing.Point(63, 146)
+        Me.txt_M3_CarrierID.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M3_CarrierID.Name = "txt_M3_CarrierID"
+        Me.txt_M3_CarrierID.Size = New System.Drawing.Size(205, 25)
+        Me.txt_M3_CarrierID.TabIndex = 134
+        '
         'btn_M3_AddDataToProductionList
         '
         Me.btn_M3_AddDataToProductionList.Location = New System.Drawing.Point(116, 303)
@@ -3588,7 +3628,7 @@ Partial Class Form1
         Me.lab_M3_lineID.Location = New System.Drawing.Point(4, 241)
         Me.lab_M3_lineID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M3_lineID.Name = "lab_M3_lineID"
-        Me.lab_M3_lineID.Size = New System.Drawing.Size(68, 21)
+        Me.lab_M3_lineID.Size = New System.Drawing.Size(54, 17)
         Me.lab_M3_lineID.TabIndex = 118
         Me.lab_M3_lineID.Text = "LineID"
         '
@@ -3609,7 +3649,7 @@ Partial Class Form1
         Me.lab_M3_procCode.Location = New System.Drawing.Point(4, 210)
         Me.lab_M3_procCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M3_procCode.Name = "lab_M3_procCode"
-        Me.lab_M3_procCode.Size = New System.Drawing.Size(53, 21)
+        Me.lab_M3_procCode.Size = New System.Drawing.Size(42, 17)
         Me.lab_M3_procCode.TabIndex = 116
         Me.lab_M3_procCode.Text = "站別"
         '
@@ -3630,7 +3670,7 @@ Partial Class Form1
         Me.lab_M3_machineNo.Location = New System.Drawing.Point(4, 179)
         Me.lab_M3_machineNo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M3_machineNo.Name = "lab_M3_machineNo"
-        Me.lab_M3_machineNo.Size = New System.Drawing.Size(95, 21)
+        Me.lab_M3_machineNo.Size = New System.Drawing.Size(76, 17)
         Me.lab_M3_machineNo.TabIndex = 114
         Me.lab_M3_machineNo.Text = "機台代碼"
         '
@@ -4662,6 +4702,26 @@ Partial Class Form1
         Me.gb_M4_Recipe.TabStop = False
         Me.gb_M4_Recipe.Text = "Recipe"
         '
+        'lab_M4_CarrierID
+        '
+        Me.lab_M4_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M4_CarrierID.Location = New System.Drawing.Point(4, 148)
+        Me.lab_M4_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M4_CarrierID.Name = "lab_M4_CarrierID"
+        Me.lab_M4_CarrierID.Size = New System.Drawing.Size(49, 31)
+        Me.lab_M4_CarrierID.TabIndex = 137
+        Me.lab_M4_CarrierID.Text = "載具Carrier"
+        '
+        'txt_M4_CarrierID
+        '
+        Me.txt_M4_CarrierID.Enabled = False
+        Me.txt_M4_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M4_CarrierID.Location = New System.Drawing.Point(63, 146)
+        Me.txt_M4_CarrierID.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M4_CarrierID.Name = "txt_M4_CarrierID"
+        Me.txt_M4_CarrierID.Size = New System.Drawing.Size(205, 25)
+        Me.txt_M4_CarrierID.TabIndex = 136
+        '
         'btn_M4_AddDataToProductionList
         '
         Me.btn_M4_AddDataToProductionList.Location = New System.Drawing.Point(116, 303)
@@ -4859,7 +4919,7 @@ Partial Class Form1
         Me.lab_M4_lineID.Location = New System.Drawing.Point(4, 241)
         Me.lab_M4_lineID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M4_lineID.Name = "lab_M4_lineID"
-        Me.lab_M4_lineID.Size = New System.Drawing.Size(68, 21)
+        Me.lab_M4_lineID.Size = New System.Drawing.Size(54, 17)
         Me.lab_M4_lineID.TabIndex = 118
         Me.lab_M4_lineID.Text = "LineID"
         '
@@ -4880,7 +4940,7 @@ Partial Class Form1
         Me.lab_M4_procCode.Location = New System.Drawing.Point(4, 210)
         Me.lab_M4_procCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M4_procCode.Name = "lab_M4_procCode"
-        Me.lab_M4_procCode.Size = New System.Drawing.Size(53, 21)
+        Me.lab_M4_procCode.Size = New System.Drawing.Size(42, 17)
         Me.lab_M4_procCode.TabIndex = 116
         Me.lab_M4_procCode.Text = "站別"
         '
@@ -4901,7 +4961,7 @@ Partial Class Form1
         Me.lab_M4_machineNo.Location = New System.Drawing.Point(4, 179)
         Me.lab_M4_machineNo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lab_M4_machineNo.Name = "lab_M4_machineNo"
-        Me.lab_M4_machineNo.Size = New System.Drawing.Size(95, 21)
+        Me.lab_M4_machineNo.Size = New System.Drawing.Size(76, 17)
         Me.lab_M4_machineNo.TabIndex = 114
         Me.lab_M4_machineNo.Text = "機台代碼"
         '
@@ -5743,66 +5803,6 @@ Partial Class Form1
         Me.btn_TestCheckin.Text = "Checkin"
         Me.btn_TestCheckin.UseVisualStyleBackColor = True
         Me.btn_TestCheckin.Visible = False
-        '
-        'lab_M2_CarrierID
-        '
-        Me.lab_M2_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M2_CarrierID.Location = New System.Drawing.Point(4, 148)
-        Me.lab_M2_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.lab_M2_CarrierID.Name = "lab_M2_CarrierID"
-        Me.lab_M2_CarrierID.Size = New System.Drawing.Size(49, 31)
-        Me.lab_M2_CarrierID.TabIndex = 132
-        Me.lab_M2_CarrierID.Text = "載具Carrier"
-        '
-        'txt_M2_CarrierID
-        '
-        Me.txt_M2_CarrierID.Enabled = False
-        Me.txt_M2_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M2_CarrierID.Location = New System.Drawing.Point(63, 146)
-        Me.txt_M2_CarrierID.Margin = New System.Windows.Forms.Padding(4)
-        Me.txt_M2_CarrierID.Name = "txt_M2_CarrierID"
-        Me.txt_M2_CarrierID.Size = New System.Drawing.Size(205, 25)
-        Me.txt_M2_CarrierID.TabIndex = 131
-        '
-        'lab_M3_CarrierID
-        '
-        Me.lab_M3_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M3_CarrierID.Location = New System.Drawing.Point(4, 148)
-        Me.lab_M3_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.lab_M3_CarrierID.Name = "lab_M3_CarrierID"
-        Me.lab_M3_CarrierID.Size = New System.Drawing.Size(49, 31)
-        Me.lab_M3_CarrierID.TabIndex = 135
-        Me.lab_M3_CarrierID.Text = "載具Carrier"
-        '
-        'txt_M3_CarrierID
-        '
-        Me.txt_M3_CarrierID.Enabled = False
-        Me.txt_M3_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M3_CarrierID.Location = New System.Drawing.Point(63, 146)
-        Me.txt_M3_CarrierID.Margin = New System.Windows.Forms.Padding(4)
-        Me.txt_M3_CarrierID.Name = "txt_M3_CarrierID"
-        Me.txt_M3_CarrierID.Size = New System.Drawing.Size(205, 25)
-        Me.txt_M3_CarrierID.TabIndex = 134
-        '
-        'lab_M4_CarrierID
-        '
-        Me.lab_M4_CarrierID.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M4_CarrierID.Location = New System.Drawing.Point(4, 148)
-        Me.lab_M4_CarrierID.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.lab_M4_CarrierID.Name = "lab_M4_CarrierID"
-        Me.lab_M4_CarrierID.Size = New System.Drawing.Size(49, 31)
-        Me.lab_M4_CarrierID.TabIndex = 137
-        Me.lab_M4_CarrierID.Text = "載具Carrier"
-        '
-        'txt_M4_CarrierID
-        '
-        Me.txt_M4_CarrierID.Enabled = False
-        Me.txt_M4_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M4_CarrierID.Location = New System.Drawing.Point(63, 146)
-        Me.txt_M4_CarrierID.Margin = New System.Windows.Forms.Padding(4)
-        Me.txt_M4_CarrierID.Name = "txt_M4_CarrierID"
-        Me.txt_M4_CarrierID.Size = New System.Drawing.Size(205, 25)
-        Me.txt_M4_CarrierID.TabIndex = 136
         '
         'Form1
         '
