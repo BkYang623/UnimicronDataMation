@@ -565,11 +565,11 @@ Partial Class Form1
         Me.Tabcontrol1.Controls.Add(Me.TabPage2)
         Me.Tabcontrol1.Controls.Add(Me.TabPage3)
         Me.Tabcontrol1.Controls.Add(Me.TabPage4)
-        Me.Tabcontrol1.Location = New System.Drawing.Point(87, -44)
+        Me.Tabcontrol1.Location = New System.Drawing.Point(-3, -28)
         Me.Tabcontrol1.Margin = New System.Windows.Forms.Padding(4)
         Me.Tabcontrol1.Name = "Tabcontrol1"
         Me.Tabcontrol1.SelectedIndex = 0
-        Me.Tabcontrol1.Size = New System.Drawing.Size(1806, 1648)
+        Me.Tabcontrol1.Size = New System.Drawing.Size(1156, 974)
         Me.Tabcontrol1.TabIndex = 13
         '
         'TabPage1
