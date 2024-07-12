@@ -389,7 +389,9 @@ Public Class UtmcWebService
 
     Public Function webserviceCheckCarrier(carrierID As String, tmpProducingTable As DataTable) As String
         Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient ' ByVal dtInsertEPLAlertSpecLog As DataTable
-        Dim rtn_read = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("Operator"), tmpProducingTable.Rows(0).Item("LotNo"), carrierID)
+        Dim rtn_read = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("CheckinMachineNo"),
+                                                         tmpProducingTable.Rows(0).Item("LotNo"), carrierID,
+                                                         tmpProducingTable.Rows(0).Item("InputPiece"))
 
         Return rtn_read
     End Function

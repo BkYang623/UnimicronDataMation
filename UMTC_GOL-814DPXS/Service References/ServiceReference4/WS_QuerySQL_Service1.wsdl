@@ -571,18 +571,19 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="ARMS_MachineCheck_LTH">
+      <s:element name="ARMS_CheckMachine_Cards">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EQName" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="ARMS_MachineCheck_LTHResponse">
+      <s:element name="ARMS_CheckMachine_CardsResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="ARMS_MachineCheck_LTHResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ARMS_CheckMachine_CardsResult" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -592,6 +593,7 @@
             <s:element minOccurs="0" maxOccurs="1" name="MachineNo" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="Lot_Number" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="CarrierID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Qnty" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -927,11 +929,11 @@
   <wsdl:message name="ARMS_Get_ProcessTimeSoapOut">
     <wsdl:part name="parameters" element="tns:ARMS_Get_ProcessTimeResponse" />
   </wsdl:message>
-  <wsdl:message name="ARMS_MachineCheck_LTHSoapIn">
-    <wsdl:part name="parameters" element="tns:ARMS_MachineCheck_LTH" />
+  <wsdl:message name="ARMS_CheckMachine_CardsSoapIn">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckMachine_Cards" />
   </wsdl:message>
-  <wsdl:message name="ARMS_MachineCheck_LTHSoapOut">
-    <wsdl:part name="parameters" element="tns:ARMS_MachineCheck_LTHResponse" />
+  <wsdl:message name="ARMS_CheckMachine_CardsSoapOut">
+    <wsdl:part name="parameters" element="tns:ARMS_CheckMachine_CardsResponse" />
   </wsdl:message>
   <wsdl:message name="ARMS_CheckCarrierSoapIn">
     <wsdl:part name="parameters" element="tns:ARMS_CheckCarrier" />
@@ -1122,10 +1124,10 @@
       <wsdl:input message="tns:ARMS_Get_ProcessTimeSoapIn" />
       <wsdl:output message="tns:ARMS_Get_ProcessTimeSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="ARMS_MachineCheck_LTH">
-      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS MachineCheck EPL 通用防呆</wsdl:documentation>
-      <wsdl:input message="tns:ARMS_MachineCheck_LTHSoapIn" />
-      <wsdl:output message="tns:ARMS_MachineCheck_LTHSoapOut" />
+    <wsdl:operation name="ARMS_CheckMachine_Cards">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS CheckMachine EPL 通用防呆方法</wsdl:documentation>
+      <wsdl:input message="tns:ARMS_CheckMachine_CardsSoapIn" />
+      <wsdl:output message="tns:ARMS_CheckMachine_CardsSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="ARMS_CheckCarrier">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ARMS CheckCarrier 驗證機台與載具防呆卡關</wsdl:documentation>
@@ -1414,8 +1416,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="ARMS_MachineCheck_LTH">
-      <soap:operation soapAction="http://tempuri.org/ARMS_MachineCheck_LTH" style="document" />
+    <wsdl:operation name="ARMS_CheckMachine_Cards">
+      <soap:operation soapAction="http://tempuri.org/ARMS_CheckMachine_Cards" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1750,8 +1752,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="ARMS_MachineCheck_LTH">
-      <soap12:operation soapAction="http://tempuri.org/ARMS_MachineCheck_LTH" style="document" />
+    <wsdl:operation name="ARMS_CheckMachine_Cards">
+      <soap12:operation soapAction="http://tempuri.org/ARMS_CheckMachine_Cards" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

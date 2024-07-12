@@ -201,19 +201,19 @@ Namespace ServiceReference4
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_Get_ProcessTime", ReplyAction:="*")>  _
         Function ARMS_Get_ProcessTimeAsync(ByVal Lot_Number As String, ByVal procname As String, ByVal status As String) As System.Threading.Tasks.Task(Of System.Data.DataSet)
         
-        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MachineCheck_LTH", ReplyAction:="*"),  _
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_CheckMachine_Cards", ReplyAction:="*"),  _
          System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
-        Function ARMS_MachineCheck_LTH(ByVal MachineNo As String, ByVal Lot_Number As String) As String
+        Function ARMS_CheckMachine_Cards(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal EQName As String) As String
         
-        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_MachineCheck_LTH", ReplyAction:="*")>  _
-        Function ARMS_MachineCheck_LTHAsync(ByVal MachineNo As String, ByVal Lot_Number As String) As System.Threading.Tasks.Task(Of String)
+        <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_CheckMachine_Cards", ReplyAction:="*")>  _
+        Function ARMS_CheckMachine_CardsAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal EQName As String) As System.Threading.Tasks.Task(Of String)
         
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_CheckCarrier", ReplyAction:="*"),  _
          System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
-        Function ARMS_CheckCarrier(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String) As String
+        Function ARMS_CheckCarrier(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String, ByVal Qnty As Integer) As String
         
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/ARMS_CheckCarrier", ReplyAction:="*")>  _
-        Function ARMS_CheckCarrierAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String) As System.Threading.Tasks.Task(Of String)
+        Function ARMS_CheckCarrierAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String, ByVal Qnty As Integer) As System.Threading.Tasks.Task(Of String)
         
         <System.ServiceModel.OperationContractAttribute(Action:="http://tempuri.org/TRA_SplitLot", ReplyAction:="*"),  _
          System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults:=true)>  _
@@ -518,20 +518,20 @@ Namespace ServiceReference4
             Return MyBase.Channel.ARMS_Get_ProcessTimeAsync(Lot_Number, procname, status)
         End Function
         
-        Public Function ARMS_MachineCheck_LTH(ByVal MachineNo As String, ByVal Lot_Number As String) As String Implements ServiceReference4.Service1Soap.ARMS_MachineCheck_LTH
-            Return MyBase.Channel.ARMS_MachineCheck_LTH(MachineNo, Lot_Number)
+        Public Function ARMS_CheckMachine_Cards(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal EQName As String) As String Implements ServiceReference4.Service1Soap.ARMS_CheckMachine_Cards
+            Return MyBase.Channel.ARMS_CheckMachine_Cards(MachineNo, Lot_Number, EQName)
         End Function
         
-        Public Function ARMS_MachineCheck_LTHAsync(ByVal MachineNo As String, ByVal Lot_Number As String) As System.Threading.Tasks.Task(Of String) Implements ServiceReference4.Service1Soap.ARMS_MachineCheck_LTHAsync
-            Return MyBase.Channel.ARMS_MachineCheck_LTHAsync(MachineNo, Lot_Number)
+        Public Function ARMS_CheckMachine_CardsAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal EQName As String) As System.Threading.Tasks.Task(Of String) Implements ServiceReference4.Service1Soap.ARMS_CheckMachine_CardsAsync
+            Return MyBase.Channel.ARMS_CheckMachine_CardsAsync(MachineNo, Lot_Number, EQName)
         End Function
         
-        Public Function ARMS_CheckCarrier(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String) As String Implements ServiceReference4.Service1Soap.ARMS_CheckCarrier
-            Return MyBase.Channel.ARMS_CheckCarrier(MachineNo, Lot_Number, CarrierID)
+        Public Function ARMS_CheckCarrier(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String, ByVal Qnty As Integer) As String Implements ServiceReference4.Service1Soap.ARMS_CheckCarrier
+            Return MyBase.Channel.ARMS_CheckCarrier(MachineNo, Lot_Number, CarrierID, Qnty)
         End Function
         
-        Public Function ARMS_CheckCarrierAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String) As System.Threading.Tasks.Task(Of String) Implements ServiceReference4.Service1Soap.ARMS_CheckCarrierAsync
-            Return MyBase.Channel.ARMS_CheckCarrierAsync(MachineNo, Lot_Number, CarrierID)
+        Public Function ARMS_CheckCarrierAsync(ByVal MachineNo As String, ByVal Lot_Number As String, ByVal CarrierID As String, ByVal Qnty As Integer) As System.Threading.Tasks.Task(Of String) Implements ServiceReference4.Service1Soap.ARMS_CheckCarrierAsync
+            Return MyBase.Channel.ARMS_CheckCarrierAsync(MachineNo, Lot_Number, CarrierID, Qnty)
         End Function
         
         Public Function TRA_SplitLot(ByVal part_Number As String, ByVal lot_Number As String) As System.Data.DataSet Implements ServiceReference4.Service1Soap.TRA_SplitLot
