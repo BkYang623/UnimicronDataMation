@@ -843,7 +843,6 @@ Partial Class Form1
         '
         'txt_M1_CarrierID
         '
-        Me.txt_M1_CarrierID.Enabled = False
         Me.txt_M1_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
         Me.txt_M1_CarrierID.Location = New System.Drawing.Point(63, 146)
         Me.txt_M1_CarrierID.Margin = New System.Windows.Forms.Padding(4)
@@ -1990,7 +1989,6 @@ Partial Class Form1
         '
         'txt_M2_CarrierID
         '
-        Me.txt_M2_CarrierID.Enabled = False
         Me.txt_M2_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
         Me.txt_M2_CarrierID.Location = New System.Drawing.Point(63, 146)
         Me.txt_M2_CarrierID.Margin = New System.Windows.Forms.Padding(4)
@@ -3423,7 +3421,6 @@ Partial Class Form1
         '
         'txt_M3_CarrierID
         '
-        Me.txt_M3_CarrierID.Enabled = False
         Me.txt_M3_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
         Me.txt_M3_CarrierID.Location = New System.Drawing.Point(63, 146)
         Me.txt_M3_CarrierID.Margin = New System.Windows.Forms.Padding(4)
@@ -4714,7 +4711,6 @@ Partial Class Form1
         '
         'txt_M4_CarrierID
         '
-        Me.txt_M4_CarrierID.Enabled = False
         Me.txt_M4_CarrierID.ImeMode = System.Windows.Forms.ImeMode.Disable
         Me.txt_M4_CarrierID.Location = New System.Drawing.Point(63, 146)
         Me.txt_M4_CarrierID.Margin = New System.Windows.Forms.Padding(4)
@@ -5792,6 +5788,7 @@ Partial Class Form1
         Me.btn_RP_Test.TabIndex = 20
         Me.btn_RP_Test.Text = "Recipe"
         Me.btn_RP_Test.UseVisualStyleBackColor = True
+        Me.btn_RP_Test.Visible = False
         '
         'btn_TestCheckin
         '
