@@ -876,7 +876,7 @@ Partial Class Form1
         Me.btn_M1_AddDataToProductionList.Name = "btn_M1_AddDataToProductionList"
         Me.btn_M1_AddDataToProductionList.Size = New System.Drawing.Size(153, 50)
         Me.btn_M1_AddDataToProductionList.TabIndex = 120
-        Me.btn_M1_AddDataToProductionList.Text = "加入生產列表    Add to Production list"
+        Me.btn_M1_AddDataToProductionList.Text = "加入生產列表       Add to Production list"
         Me.btn_M1_AddDataToProductionList.UseVisualStyleBackColor = True
         '
         'dv_M1_ProductionList
@@ -2022,7 +2022,7 @@ Partial Class Form1
         Me.btn_M2_AddDataToProductionList.Name = "btn_M2_AddDataToProductionList"
         Me.btn_M2_AddDataToProductionList.Size = New System.Drawing.Size(153, 50)
         Me.btn_M2_AddDataToProductionList.TabIndex = 126
-        Me.btn_M2_AddDataToProductionList.Text = "加入生產列表    Add to Production list"
+        Me.btn_M2_AddDataToProductionList.Text = "加入生產列表       Add to Production list"
         Me.btn_M2_AddDataToProductionList.UseVisualStyleBackColor = True
         '
         'dv_M2_ProductionList
@@ -3435,7 +3435,7 @@ Partial Class Form1
         Me.btn_M3_AddDataToProductionList.Name = "btn_M3_AddDataToProductionList"
         Me.btn_M3_AddDataToProductionList.Size = New System.Drawing.Size(153, 50)
         Me.btn_M3_AddDataToProductionList.TabIndex = 133
-        Me.btn_M3_AddDataToProductionList.Text = "加入生產列表    Add to Production list"
+        Me.btn_M3_AddDataToProductionList.Text = "加入生產列表       Add to Production list"
         Me.btn_M3_AddDataToProductionList.UseVisualStyleBackColor = True
         '
         'txt_M3_InputPiece
@@ -4725,7 +4725,7 @@ Partial Class Form1
         Me.btn_M4_AddDataToProductionList.Name = "btn_M4_AddDataToProductionList"
         Me.btn_M4_AddDataToProductionList.Size = New System.Drawing.Size(153, 50)
         Me.btn_M4_AddDataToProductionList.TabIndex = 133
-        Me.btn_M4_AddDataToProductionList.Text = "加入生產列表    Add to Production list"
+        Me.btn_M4_AddDataToProductionList.Text = "加入生產列表       Add to Production list"
         Me.btn_M4_AddDataToProductionList.UseVisualStyleBackColor = True
         '
         'txt_M4_InputPiece

@@ -4581,67 +4581,43 @@ Public Class Form1
     '==========================================================
 #Region "Btn_Machine"
     Private Sub btn_Machine1_Click(sender As Object, e As EventArgs) Handles btn_Machine1.Click
+        Tabcontrol1.SelectedTab = TabPage1
 
-        Dim MID = InputBox("請刷爐門1條碼", "請刷爐門條碼")
-        If (MID = "gp") Or (MID = btn_Machine1.Text) Then
-            Tabcontrol1.SelectedTab = TabPage1
-
-            '
-            btn_Machine1.ForeColor = Color.Red
-            btn_Machine2.ForeColor = Color.Black
-            btn_Machine3.ForeColor = Color.Black
-            btn_Machine4.ForeColor = Color.Black
-        Else
-            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        End If
+        '
+        btn_Machine1.ForeColor = Color.Red
+        btn_Machine2.ForeColor = Color.Black
+        btn_Machine3.ForeColor = Color.Black
+        btn_Machine4.ForeColor = Color.Black
     End Sub
 
     Private Sub btn_Machine2_Click(sender As Object, e As EventArgs) Handles btn_Machine2.Click
+        Tabcontrol1.SelectedTab = TabPage2
 
-        Dim MID = InputBox("請刷爐門2條碼", "請刷爐門條碼")
-        If (MID = "gp") Or (MID = btn_Machine2.Text) Then
-            Tabcontrol1.SelectedTab = TabPage2
-
-            '
-            btn_Machine1.ForeColor = Color.Black
-            btn_Machine2.ForeColor = Color.Red
-            btn_Machine3.ForeColor = Color.Black
-            btn_Machine4.ForeColor = Color.Black
-        Else
-            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        End If
+        '
+        btn_Machine1.ForeColor = Color.Black
+        btn_Machine2.ForeColor = Color.Red
+        btn_Machine3.ForeColor = Color.Black
+        btn_Machine4.ForeColor = Color.Black
     End Sub
 
     Private Sub btn_Machine3_Click(sender As Object, e As EventArgs) Handles btn_Machine3.Click
+        Tabcontrol1.SelectedTab = TabPage3
 
-        Dim MID = InputBox("請刷爐門3條碼", "請刷爐門條碼")
-        If (MID = "gp") Or (MID = btn_Machine3.Text) Then
-            Tabcontrol1.SelectedTab = TabPage3
-
-            '
-            btn_Machine1.ForeColor = Color.Black
-            btn_Machine2.ForeColor = Color.Black
-            btn_Machine3.ForeColor = Color.Red
-            btn_Machine4.ForeColor = Color.Black
-        Else
-            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        End If
+        '
+        btn_Machine1.ForeColor = Color.Black
+        btn_Machine2.ForeColor = Color.Black
+        btn_Machine3.ForeColor = Color.Red
+        btn_Machine4.ForeColor = Color.Black
     End Sub
 
     Private Sub btn_Machine4_Click(sender As Object, e As EventArgs) Handles btn_Machine4.Click
+        Tabcontrol1.SelectedTab = TabPage4
 
-        Dim MID = InputBox("請刷爐門4條碼", "請刷爐門條碼")
-        If (MID = "gp") Or (MID = btn_Machine4.Text) Then
-            Tabcontrol1.SelectedTab = TabPage4
-
-            '
-            btn_Machine1.ForeColor = Color.Black
-            btn_Machine2.ForeColor = Color.Black
-            btn_Machine3.ForeColor = Color.Black
-            btn_Machine4.ForeColor = Color.Red
-        Else
-            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        End If
+        '
+        btn_Machine1.ForeColor = Color.Black
+        btn_Machine2.ForeColor = Color.Black
+        btn_Machine3.ForeColor = Color.Black
+        btn_Machine4.ForeColor = Color.Red
     End Sub
 
 #End Region
