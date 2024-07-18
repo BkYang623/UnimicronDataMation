@@ -131,6 +131,7 @@ Public Class Form1
     Private M1IsReStart As Boolean = False
     Private M1CanRemoveData As Boolean = False
     Private M1ReportCH As String
+    Private M1Door2DCode As String
     Private M1ProcName As String
     Private M1RecipeEQstate() As String
     Private M1input As String = Nothing '剩餘片數
@@ -193,6 +194,7 @@ Public Class Form1
     Private M2IsReStart As Boolean = False
     Private M2CanRemoveData As Boolean = False
     Private M2ReportCH As String
+    Private M2Door2DCode As String
     Private M2ProcName As String
     Private M2RecipeEQstate() As String
     Private M2input As String
@@ -255,6 +257,7 @@ Public Class Form1
     Private M3IsReStart As Boolean = False
     Private M3CanRemoveData As Boolean = False
     Private M3ReportCH As String
+    Private M3Door2DCode As String
     Private M3ProcName As String
     Private M3RecipeEQstate() As String
     Private M3input As String
@@ -317,6 +320,7 @@ Public Class Form1
     Private M4IsReStart As Boolean = False
     Private M4CanRemoveData As Boolean = False
     Private M4ReportCH As String
+    Private M4Door2DCode As String
     Private M4ProcName As String
     Private M4RecipeEQstate() As String
     Private M4input As String
@@ -432,6 +436,12 @@ Public Class Form1
         M2ReportCH = dtReportCH.Rows(0).Item("CH2")
         M3ReportCH = dtReportCH.Rows(0).Item("CH3")
         M4ReportCH = dtReportCH.Rows(0).Item("CH4")
+        Dim dtDoor2DCode As New DataTable
+        dtDoor2DCode = dsDefaultConfig.Tables("Door2DCode")
+        M1Door2DCode = dtDoor2DCode.Rows(0).Item("CH1")
+        M2Door2DCode = dtDoor2DCode.Rows(0).Item("CH2")
+        M3Door2DCode = dtDoor2DCode.Rows(0).Item("CH3")
+        M4Door2DCode = dtDoor2DCode.Rows(0).Item("CH4")
 
         If dtChEnable.Rows(0).Item("CH4") <> "1" Then
             btn_Machine4.Visible = False
@@ -1190,6 +1200,7 @@ Public Class Form1
         txt_M1_工號.Text = ""
         txt_M1_barcodeJobNo.Text = ""
         txt_M1_InputPiece.Text = ""
+        txt_M1_Door2DCode.Text = ""
     End Sub
 
 #End Region
@@ -1595,6 +1606,7 @@ Public Class Form1
         txt_M2_工號.Text = ""
         txt_M2_barcodeJobNo.Text = ""
         txt_M2_InputPiece.Text = ""
+        txt_M2_Door2DCode.Text = ""
     End Sub
 
 #End Region
@@ -2001,6 +2013,7 @@ Public Class Form1
         txt_M3_工號.Text = ""
         txt_M3_barcodeJobNo.Text = ""
         txt_M3_InputPiece.Text = ""
+        txt_M3_Door2DCode.Text = ""
     End Sub
 
 #End Region
@@ -2407,6 +2420,7 @@ Public Class Form1
         txt_M4_工號.Text = ""
         txt_M4_barcodeJobNo.Text = ""
         txt_M4_InputPiece.Text = ""
+        txt_M4_Door2DCode.Text = ""
     End Sub
 
 #End Region
@@ -6893,6 +6907,11 @@ Public Class Form1
 #End Region
 
     Private Sub btn_M1_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M1_AddDataToProductionList.Click
+        If Not CompareDoor2D(txt_M1_Door2DCode.Text, M1Door2DCode) Then
+            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
         LimitInputPiece(txt_M1_批號, txt_M1_InputPiece, M1input)
 
         If M1tmpProducingTable.Rows.Count = 0 Then
@@ -6988,6 +7007,11 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M2_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M2_AddDataToProductionList.Click
+        If Not CompareDoor2D(txt_M2_Door2DCode.Text, M2Door2DCode) Then
+            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
         LimitInputPiece(txt_M2_批號, txt_M2_InputPiece, M2input)
 
         If M2tmpProducingTable.Rows.Count = 0 Then
@@ -7083,6 +7107,11 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M3_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M3_AddDataToProductionList.Click
+        If Not CompareDoor2D(txt_M3_Door2DCode.Text, M3Door2DCode) Then
+            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
         LimitInputPiece(txt_M3_批號, txt_M3_InputPiece, M3input)
 
         If M3tmpProducingTable.Rows.Count = 0 Then
@@ -7178,6 +7207,11 @@ Public Class Form1
     End Sub
 
     Private Sub btn_M4_AddDataToProductionList_Click(sender As Object, e As EventArgs) Handles btn_M4_AddDataToProductionList.Click
+        If Not CompareDoor2D(txt_M4_Door2DCode.Text, M4Door2DCode) Then
+            MessageBox.Show("爐門條碼錯誤", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
         LimitInputPiece(txt_M4_批號, txt_M4_InputPiece, M4input)
 
         If M4tmpProducingTable.Rows.Count = 0 Then
@@ -7921,6 +7955,10 @@ Public Class Form1
             myTextLogger.Info(ex.ToString)
         End Try
     End Sub
+
+    Private Function CompareDoor2D(ByVal tb As String, ByVal ch As String) As Boolean
+        Return tb = ch
+    End Function
 
     Private Sub btn_TestCheckin_Click(sender As Object, e As EventArgs) Handles btn_TestCheckin.Click
         Dim rtn_checkInOK As String = myUtmcWebService.webserviceCheckIn("admin", "123", "198U9027-01-030",
