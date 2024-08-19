@@ -9596,23 +9596,15 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 Dim unused4 = MessageBox.Show("溫度超過預熱下限, 請檢查." & vbCrLf & "Temperature is down of limit.", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return False
             Else
-                'UpdateEqpRecipeTableValue(plc, tmpEqpRpList)
-
-                'Dim TmpRpIndex As Short
-                'TmpRpIndex = CompareRp(WebRpName, WebRecipe, dsMachineRp)
-
                 If TmpRpIndex <> -1 Then
+                    plc.SetDevice("M52", 1) 'PC -> PLC 切手動
                     Dim unused3 = plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
                     Dim unused2 = plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
                     Dim unused1 = plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("D4564, 配方選定:" + TmpRpIndex.ToString + " ,OK")
                     'Threading.SpinWait.SpinUntil(Function() False, 2000)
                     'myTextLogger.Info("PC等待2sec.")
-                    'plc.SetDevice("M50", 1) '手動切自動20150415
-                    'plc.SetDevice("M1", 1) '烤箱自動啟動
                     Dim unused = plc.SetDevice("M7500", 0) '烤箱程式結束訊號Flag
-                    'myTextLogger.Info("PLC" + plc.StationNumber.ToString() + " START M7500 OFF.")
-                    'myTextLogger.Info("M7500:" & Get_DM_Value(plc, "M7500") & " M718:" & Get_DM_Value(plc, "M718"))
                     result = True
                 Else
                     myTextLogger.Info("TmpRpIndex:" + TmpRpIndex.ToString)
