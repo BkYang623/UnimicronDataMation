@@ -9527,47 +9527,47 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
             '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString + " ,段數比對不合")
             'MessageBox.Show(WebRpName + " ,段數比對不合", "配方比對異常", MessageBoxButtons.OK)
-            myTextLogger.Info("段數比對不合:" + D700RpListResult(0).ToString + " ," + WebRpTable.Rows(0).Item("段數").ToString)
+            myTextLogger.Info("段數比對不合:" & D700RpListResult(0).ToString & " ," & WebRpTable.Rows(0).Item("段數").ToString)
             Return -1
         End If
 
-        If D700Item2 <> "D0" & D700RpListResult(1).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify) Then
-            myTextLogger.Info("降溫時間比對不合:" + D700RpListResult(1).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify))
+        If D700Item2 <> "D0" & D700RpListResult(1).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify).ToString Then
+            myTextLogger.Info("降溫時間比對不合:" & D700RpListResult(1).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify))
             Return -1
         End If
 
         If D700Item3 <> "D0" & D700RpListResult(2).ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
-            myTextLogger.Info("模式比對不合:" + D700RpListResult(2).ToString + " ," + WebRpTable.Rows(0).Item("模式").ToString)
+            myTextLogger.Info("模式比對不合:" & D700RpListResult(2).ToString & " ," & WebRpTable.Rows(0).Item("模式").ToString)
             Return -1
         End If
 
-        If D700Item4 <> "D0" & D700RpListResult(3).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify) Then
-            myTextLogger.Info("第1段_目標溫度比對不合:" + D700RpListResult(3).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify))
+        If D700Item4 <> "D0" & D700RpListResult(3).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify).ToString Then
+            myTextLogger.Info("第1段_目標溫度比對不合:" & D700RpListResult(3).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify))
             Return -1
         End If
 
-        If D700Item5 <> "D0" & D700RpListResult(4).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify) Then
-            myTextLogger.Info("第2段_目標溫度比對不合:" + D700RpListResult(4).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify))
+        If D700Item5 <> "D0" & D700RpListResult(4).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify).ToString Then
+            myTextLogger.Info("第2段_目標溫度比對不合:" & D700RpListResult(4).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify))
             Return -1
         End If
 
-        If D700Item6 <> "D0" & D700RpListResult(5).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify) Then
-            myTextLogger.Info("第3段_目標溫度比對不合:" + D700RpListResult(5).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify))
+        If D700Item6 <> "D0" & D700RpListResult(5).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify).ToString Then
+            myTextLogger.Info("第3段_目標溫度比對不合:" & D700RpListResult(5).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify))
             Return -1
         End If
 
-        If D700Item7 <> "D0" & D700RpListResult(6).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TimeMagnify) Then
-            myTextLogger.Info("第1段_恆溫時間比對不合:" + D700RpListResult(6).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TemperatureMagnify))
+        If D700Item7 <> "D0" & D700RpListResult(6).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TimeMagnify).ToString Then
+            myTextLogger.Info("第1段_恆溫時間比對不合:" & D700RpListResult(6).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TemperatureMagnify))
             Return -1
         End If
 
-        If D700Item8 <> "D0" & D700RpListResult(7).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TimeMagnify) Then
-            myTextLogger.Info("第2段_恆溫時間比對不合:" + D700RpListResult(7).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TemperatureMagnify))
+        If D700Item8 <> "D0" & D700RpListResult(7).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TimeMagnify).ToString Then
+            myTextLogger.Info("第2段_恆溫時間比對不合:" & D700RpListResult(7).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TemperatureMagnify))
             Return -1
         End If
 
-        If D700Item9 <> "D0" & D700RpListResult(8).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TimeMagnify) Then
-            myTextLogger.Info("第3段_恆溫時間比對不合:" + D700RpListResult(8).ToString + " ," + (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TemperatureMagnify))
+        If D700Item9 <> "D0" & D700RpListResult(8).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TimeMagnify).ToString Then
+            myTextLogger.Info("第3段_恆溫時間比對不合:" & D700RpListResult(8).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TemperatureMagnify))
             Return -1
         End If
 
