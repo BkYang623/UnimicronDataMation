@@ -264,6 +264,8 @@ Partial Class Form1
         Me.Combo_M3_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M3_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M3_Recipe = New System.Windows.Forms.GroupBox()
+        Me.txt_M3_Door2DCode = New System.Windows.Forms.TextBox()
+        Me.lab_M3_Door2DCode = New System.Windows.Forms.Label()
         Me.lab_M3_CarrierID = New System.Windows.Forms.Label()
         Me.txt_M3_CarrierID = New System.Windows.Forms.TextBox()
         Me.btn_M3_AddDataToProductionList = New System.Windows.Forms.Button()
@@ -372,6 +374,8 @@ Partial Class Form1
         Me.Combo_M4_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M4_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M4_Recipe = New System.Windows.Forms.GroupBox()
+        Me.txt_M4_Door2DCode = New System.Windows.Forms.TextBox()
+        Me.lab_M4_Door2DCode = New System.Windows.Forms.Label()
         Me.lab_M4_CarrierID = New System.Windows.Forms.Label()
         Me.txt_M4_CarrierID = New System.Windows.Forms.TextBox()
         Me.btn_M4_AddDataToProductionList = New System.Windows.Forms.Button()
@@ -477,10 +481,6 @@ Partial Class Form1
         Me.btn_DetailSQL = New System.Windows.Forms.Button()
         Me.btn_RP_Test = New System.Windows.Forms.Button()
         Me.btn_TestCheckin = New System.Windows.Forms.Button()
-        Me.txt_M3_Door2DCode = New System.Windows.Forms.TextBox()
-        Me.lab_M3_Door2DCode = New System.Windows.Forms.Label()
-        Me.txt_M4_Door2DCode = New System.Windows.Forms.TextBox()
-        Me.lab_M4_Door2DCode = New System.Windows.Forms.Label()
         Me.Tabcontrol1.SuspendLayout()
         Me.TabPage1.SuspendLayout()
         Me.gb_M1_Datamation.SuspendLayout()
@@ -588,7 +588,7 @@ Partial Class Form1
         Me.TabPage1.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage1.Name = "TabPage1"
         Me.TabPage1.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage1.Size = New System.Drawing.Size(1798, 1619)
+        Me.TabPage1.Size = New System.Drawing.Size(1148, 945)
         Me.TabPage1.TabIndex = 0
         Me.TabPage1.Text = "TabPage1"
         Me.TabPage1.UseVisualStyleBackColor = True
@@ -1902,7 +1902,7 @@ Partial Class Form1
         Me.TabPage2.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage2.Name = "TabPage2"
         Me.TabPage2.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage2.Size = New System.Drawing.Size(1798, 1619)
+        Me.TabPage2.Size = New System.Drawing.Size(1148, 945)
         Me.TabPage2.TabIndex = 1
         Me.TabPage2.Text = "TabPage2"
         Me.TabPage2.UseVisualStyleBackColor = True
@@ -3212,7 +3212,7 @@ Partial Class Form1
         Me.TabPage3.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage3.Name = "TabPage3"
         Me.TabPage3.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage3.Size = New System.Drawing.Size(1798, 1619)
+        Me.TabPage3.Size = New System.Drawing.Size(1148, 945)
         Me.TabPage3.TabIndex = 2
         Me.TabPage3.Text = "TabPage3"
         Me.TabPage3.UseVisualStyleBackColor = True
@@ -3460,6 +3460,25 @@ Partial Class Form1
         Me.gb_M3_Recipe.TabIndex = 25
         Me.gb_M3_Recipe.TabStop = False
         Me.gb_M3_Recipe.Text = "Recipe"
+        '
+        'txt_M3_Door2DCode
+        '
+        Me.txt_M3_Door2DCode.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M3_Door2DCode.Location = New System.Drawing.Point(101, 265)
+        Me.txt_M3_Door2DCode.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M3_Door2DCode.Name = "txt_M3_Door2DCode"
+        Me.txt_M3_Door2DCode.Size = New System.Drawing.Size(167, 25)
+        Me.txt_M3_Door2DCode.TabIndex = 136
+        '
+        'lab_M3_Door2DCode
+        '
+        Me.lab_M3_Door2DCode.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M3_Door2DCode.Location = New System.Drawing.Point(2, 267)
+        Me.lab_M3_Door2DCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M3_Door2DCode.Name = "lab_M3_Door2DCode"
+        Me.lab_M3_Door2DCode.Size = New System.Drawing.Size(89, 30)
+        Me.lab_M3_Door2DCode.TabIndex = 137
+        Me.lab_M3_Door2DCode.Text = "爐門條碼Door2D"
         '
         'lab_M3_CarrierID
         '
@@ -4503,7 +4522,7 @@ Partial Class Form1
         Me.TabPage4.Margin = New System.Windows.Forms.Padding(4)
         Me.TabPage4.Name = "TabPage4"
         Me.TabPage4.Padding = New System.Windows.Forms.Padding(4)
-        Me.TabPage4.Size = New System.Drawing.Size(1798, 1619)
+        Me.TabPage4.Size = New System.Drawing.Size(1148, 945)
         Me.TabPage4.TabIndex = 3
         Me.TabPage4.Text = "TabPage4"
         Me.TabPage4.UseVisualStyleBackColor = True
@@ -4752,6 +4771,25 @@ Partial Class Form1
         Me.gb_M4_Recipe.TabIndex = 25
         Me.gb_M4_Recipe.TabStop = False
         Me.gb_M4_Recipe.Text = "Recipe"
+        '
+        'txt_M4_Door2DCode
+        '
+        Me.txt_M4_Door2DCode.ImeMode = System.Windows.Forms.ImeMode.Disable
+        Me.txt_M4_Door2DCode.Location = New System.Drawing.Point(101, 265)
+        Me.txt_M4_Door2DCode.Margin = New System.Windows.Forms.Padding(4)
+        Me.txt_M4_Door2DCode.Name = "txt_M4_Door2DCode"
+        Me.txt_M4_Door2DCode.Size = New System.Drawing.Size(167, 25)
+        Me.txt_M4_Door2DCode.TabIndex = 138
+        '
+        'lab_M4_Door2DCode
+        '
+        Me.lab_M4_Door2DCode.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lab_M4_Door2DCode.Location = New System.Drawing.Point(2, 267)
+        Me.lab_M4_Door2DCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lab_M4_Door2DCode.Name = "lab_M4_Door2DCode"
+        Me.lab_M4_Door2DCode.Size = New System.Drawing.Size(89, 30)
+        Me.lab_M4_Door2DCode.TabIndex = 139
+        Me.lab_M4_Door2DCode.Text = "爐門條碼Door2D"
         '
         'lab_M4_CarrierID
         '
@@ -5854,44 +5892,6 @@ Partial Class Form1
         Me.btn_TestCheckin.Text = "Checkin"
         Me.btn_TestCheckin.UseVisualStyleBackColor = True
         Me.btn_TestCheckin.Visible = False
-        '
-        'txt_M3_Door2DCode
-        '
-        Me.txt_M3_Door2DCode.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M3_Door2DCode.Location = New System.Drawing.Point(101, 265)
-        Me.txt_M3_Door2DCode.Margin = New System.Windows.Forms.Padding(4)
-        Me.txt_M3_Door2DCode.Name = "txt_M3_Door2DCode"
-        Me.txt_M3_Door2DCode.Size = New System.Drawing.Size(167, 25)
-        Me.txt_M3_Door2DCode.TabIndex = 136
-        '
-        'lab_M3_Door2DCode
-        '
-        Me.lab_M3_Door2DCode.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M3_Door2DCode.Location = New System.Drawing.Point(2, 267)
-        Me.lab_M3_Door2DCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.lab_M3_Door2DCode.Name = "lab_M3_Door2DCode"
-        Me.lab_M3_Door2DCode.Size = New System.Drawing.Size(89, 30)
-        Me.lab_M3_Door2DCode.TabIndex = 137
-        Me.lab_M3_Door2DCode.Text = "爐門條碼Door2D"
-        '
-        'txt_M4_Door2DCode
-        '
-        Me.txt_M4_Door2DCode.ImeMode = System.Windows.Forms.ImeMode.Disable
-        Me.txt_M4_Door2DCode.Location = New System.Drawing.Point(101, 265)
-        Me.txt_M4_Door2DCode.Margin = New System.Windows.Forms.Padding(4)
-        Me.txt_M4_Door2DCode.Name = "txt_M4_Door2DCode"
-        Me.txt_M4_Door2DCode.Size = New System.Drawing.Size(167, 25)
-        Me.txt_M4_Door2DCode.TabIndex = 138
-        '
-        'lab_M4_Door2DCode
-        '
-        Me.lab_M4_Door2DCode.Font = New System.Drawing.Font("新細明體", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
-        Me.lab_M4_Door2DCode.Location = New System.Drawing.Point(2, 267)
-        Me.lab_M4_Door2DCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.lab_M4_Door2DCode.Name = "lab_M4_Door2DCode"
-        Me.lab_M4_Door2DCode.Size = New System.Drawing.Size(89, 30)
-        Me.lab_M4_Door2DCode.TabIndex = 139
-        Me.lab_M4_Door2DCode.Text = "爐門條碼Door2D"
         '
         'Form1
         '

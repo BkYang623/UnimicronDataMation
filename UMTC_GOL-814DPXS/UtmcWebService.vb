@@ -389,11 +389,24 @@ Public Class UtmcWebService
 
     Public Function webserviceCheckCarrier(carrierID As String, tmpProducingTable As DataTable) As String
         Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient ' ByVal dtInsertEPLAlertSpecLog As DataTable
-        Dim rtn_read = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("CheckinMachineNo"),
-                                                         tmpProducingTable.Rows(0).Item("LotNo"), carrierID,
-                                                         tmpProducingTable.Rows(0).Item("InputPiece"))
+        'Dim rtn_read = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("CheckinMachineNo"),
+        '                                                 tmpProducingTable.Rows(0).Item("LotNo"), carrierID,
+        '                                                 tmpProducingTable.Rows(0).Item("InputPiece"))
+        Dim rtn_read2 = String.Empty
+        If tmpProducingTable.Rows.Count > 0 Then
+            For i = 0 To tmpProducingTable.Rows.Count - 1
+                myTextLogger.Info("webserviceCheckCarrier CarrierID:" & tmpProducingTable.Rows(i).Item("CarrierID").ToString)
+                rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
+                                                         tmpProducingTable.Rows(i).Item("LotNo"),
+                                                         tmpProducingTable.Rows(i).Item("CarrierID"),
+                                                         tmpProducingTable.Rows(i).Item("InputPiece"))
+                If rtn_read2 <> "OK" Then
+                    Exit For
+                End If
+            Next
+        End If
 
-        Return rtn_read
+        Return rtn_read2
     End Function
 
 End Class

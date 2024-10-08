@@ -56,7 +56,7 @@ Public Class Form1
     Private pEPL_State_CH2 As Short
     Private pEPL_State_CH3 As Short
     Private pEPL_State_CH4 As Short
-    Private myDefaultInputPiece As String
+    Private myDefaultInputPiece, myMaxInput As String
     Private ReadOnly myTextLogger As ILog = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod.DeclaringType)
     Private myMultiOpen As Boolean = False
 
@@ -508,6 +508,7 @@ Public Class Form1
         dtInputPiece = New DataTable
         dtInputPiece = dsDefaultConfig.Tables("DefaultInputPiece")
         myDefaultInputPiece = dtInputPiece.Rows(0).Item("Input")
+        myMaxInput = dtInputPiece.Rows(0).Item("MaxInput")
 
         dtLocal = New DataTable
         dtLocal = dsDefaultConfig.Tables("Local")
@@ -731,6 +732,7 @@ Public Class Form1
         Dim colOperator As New DataColumn("Operator", GetType(String))
         Dim colCheckin As New DataColumn("Checkin", GetType(Date))
         Dim colCheckout As New DataColumn("Checkout", GetType(Date))
+        Dim colCarrierID As New DataColumn("CarrierID", GetType(String))
 
         dt.Columns.Add(colCheckinMachineNo)
         dt.Columns.Add(colcurrProc)
@@ -744,6 +746,7 @@ Public Class Form1
         dt.Columns.Add(colOperator)
         dt.Columns.Add(colCheckin)
         dt.Columns.Add(colCheckout)
+        dt.Columns.Add(colCarrierID)
 
         Return dt
     End Function
@@ -6964,7 +6967,7 @@ Public Class Form1
             If isVisualLot(txt_M1_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M1tmpProducingTable, txt_M1_批號.Text)) Then
                     InsertNewDataToTmpTable(M1tmpProducingTable, txt_M1_machineNo.Text, currProc, txt_M1_料號.Text, txt_M1_批號.Text.ToUpper,
-                                  totalPiece, "0", "0", txt_M1_InputPiece.Text, txt_M1_工號.Text)
+                                  totalPiece, "0", "0", txt_M1_InputPiece.Text, txt_M1_工號.Text, txt_M1_CarrierID.Text)
                 Else
                     Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
@@ -7003,7 +7006,7 @@ Public Class Form1
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M1tmpProducingTable, txt_M1_批號.Text)) Then
                     InsertNewDataToTmpTable(M1tmpProducingTable, txt_M1_machineNo.Text, currProc, txt_M1_料號.Text, txt_M1_批號.Text.ToUpper,
-                                  totalPiece, "0", "0", txt_M1_InputPiece.Text, txt_M1_工號.Text)
+                                  totalPiece, "0", "0", txt_M1_InputPiece.Text, txt_M1_工號.Text, txt_M1_CarrierID.Text)
 
                     myTextLogger.Info(txt_M1_批號.Text & " " & txt_M1_InputPiece.Text & "片加入生產列表.")
 
@@ -7064,7 +7067,7 @@ Public Class Form1
             If isVisualLot(txt_M2_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M2tmpProducingTable, txt_M2_批號.Text)) Then
                     InsertNewDataToTmpTable(M2tmpProducingTable, txt_M2_machineNo.Text, currProc, txt_M2_料號.Text, txt_M2_批號.Text.ToUpper,
-                                  totalPiece, "0", "0", txt_M2_InputPiece.Text, txt_M2_工號.Text)
+                                  totalPiece, "0", "0", txt_M2_InputPiece.Text, txt_M2_工號.Text, txt_M2_CarrierID.Text)
                 Else
                     Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
@@ -7103,7 +7106,7 @@ Public Class Form1
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M2tmpProducingTable, txt_M2_批號.Text)) Then
                     InsertNewDataToTmpTable(M2tmpProducingTable, txt_M2_machineNo.Text, currProc, txt_M2_料號.Text, txt_M2_批號.Text.ToUpper,
-                                      totalPiece, "0", "0", txt_M2_InputPiece.Text, txt_M2_工號.Text)
+                                      totalPiece, "0", "0", txt_M2_InputPiece.Text, txt_M2_工號.Text, txt_M2_CarrierID.Text)
 
                     myTextLogger.Info(txt_M2_批號.Text & " " & txt_M2_InputPiece.Text & "片加入生產列表.")
 
@@ -7164,7 +7167,7 @@ Public Class Form1
             If isVisualLot(txt_M3_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M3tmpProducingTable, txt_M3_批號.Text)) Then
                     InsertNewDataToTmpTable(M3tmpProducingTable, txt_M3_machineNo.Text, currProc, txt_M3_料號.Text, txt_M3_批號.Text.ToUpper,
-                                  totalPiece, "0", "0", txt_M3_InputPiece.Text, txt_M3_工號.Text)
+                                  totalPiece, "0", "0", txt_M3_InputPiece.Text, txt_M3_工號.Text, txt_M3_CarrierID.Text)
                 Else
                     Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
@@ -7203,7 +7206,7 @@ Public Class Form1
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M3tmpProducingTable, txt_M3_批號.Text)) Then
                     InsertNewDataToTmpTable(M3tmpProducingTable, txt_M3_machineNo.Text, currProc, txt_M3_料號.Text, txt_M3_批號.Text.ToUpper,
-                                      totalPiece, "0", "0", txt_M3_InputPiece.Text, txt_M3_工號.Text)
+                                      totalPiece, "0", "0", txt_M3_InputPiece.Text, txt_M3_工號.Text, txt_M3_CarrierID.Text)
 
                     myTextLogger.Info(txt_M3_批號.Text & " " & txt_M3_InputPiece.Text & "片加入生產列表.")
 
@@ -7264,7 +7267,7 @@ Public Class Form1
             If isVisualLot(txt_M4_批號.Text) Then '虛擬批字串裡沒有"-"
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M4tmpProducingTable, txt_M4_批號.Text)) Then
                     InsertNewDataToTmpTable(M4tmpProducingTable, txt_M4_machineNo.Text, currProc, txt_M4_料號.Text, txt_M4_批號.Text.ToUpper,
-                                  totalPiece, "0", "0", txt_M4_InputPiece.Text, txt_M4_工號.Text)
+                                  totalPiece, "0", "0", txt_M4_InputPiece.Text, txt_M4_工號.Text, txt_M4_CarrierID.Text)
                 Else
                     Dim unused6 = MsgBox("批號重覆," & vbCrLf & "LotNo Existence.", 16, "警告")
                 End If
@@ -7303,7 +7306,7 @@ Public Class Form1
 
                 If CheckLotNoIsNew(QueryLotNoFromTmpTable(M4tmpProducingTable, txt_M4_批號.Text)) Then
                     InsertNewDataToTmpTable(M4tmpProducingTable, txt_M4_machineNo.Text, currProc, txt_M4_料號.Text, txt_M4_批號.Text.ToUpper,
-                                      totalPiece, "0", "0", txt_M4_InputPiece.Text, txt_M4_工號.Text)
+                                      totalPiece, "0", "0", txt_M4_InputPiece.Text, txt_M4_工號.Text, txt_M4_CarrierID.Text)
 
                     myTextLogger.Info(txt_M4_批號.Text & " " & txt_M4_InputPiece.Text & "片加入生產列表.")
 
@@ -8041,7 +8044,7 @@ Public Class Form1
     End Function
 
     Private Sub btn_RP_Test_Click(sender As Object, e As EventArgs) Handles btn_RP_Test.Click
-        Dim TestInt As Integer = 1
+        Dim TestInt As Integer = 3
 
         If TestInt = 0 Then
 
@@ -8116,8 +8119,11 @@ Public Class Form1
 #End Region
         ElseIf TestInt = 3 Then
 
-            Dim resule As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK("lot", "layer", "cProcess", "machineNo", "MachineName", False, 99, 0)
+            'Dim resule As String = RecipeService_WS_QuerySql.Get_QueryQntyNGOK("lot", "layer", "cProcess", "machineNo", "MachineName", False, 99, 0)
+            If D700Item3 <> "D0" And TestInt = 3 Then
+                TestInt = 0
 
+            End If
 
 
         End If
@@ -8210,7 +8216,7 @@ Public Class Form1
 
     Private Sub InsertNewDataToTmpTable(ByVal dt As DataTable, ByVal CheckinMachineNo As String, ByVal currProc As String, ByVal PartNo As String,
                                   ByVal LotNo As String, ByVal TotalPiece As String, ByVal FinishPiece As String,
-                                  ByVal ProducingPiece As String, ByVal InputPiece As String, ByVal Operators As String)
+                                  ByVal ProducingPiece As String, ByVal InputPiece As String, ByVal Operators As String, ByVal Carriers As String)
         Dim Dr As DataRow = dt.NewRow
 
         Dr("CheckinMachineNo") = CheckinMachineNo
@@ -8225,6 +8231,7 @@ Public Class Form1
         Dr("Operator") = Operators
         Dr("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss")
         Dr("Checkout") = Now.ToString("yyyy/MM/dd HH:mm:ss")
+        Dr("CarrierID") = Carriers
 
         dt.Rows.Add(Dr)
     End Sub
@@ -9062,7 +9069,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 InsertNewDataToTmpTable(dtTmpProducingTable, dtTmp.Rows(i).Item("CheckinMachineNo"),
                                         dtTmp.Rows(i).Item("currProc"), dtTmp.Rows(i).Item("PartNo"),
                                         dtTmp.Rows(i).Item("LotNo").ToString.ToUpper, dtTmp.Rows(i).Item("TotalPiece"),
-                                        "0", "0", dtTmp.Rows(i).Item("InputPiece"), dtTmp.Rows(i).Item("Operator"))
+                                        "0", "0", dtTmp.Rows(i).Item("InputPiece"), dtTmp.Rows(i).Item("Operator"), dtTmp.Rows(i).Item("CarrierID"))
             Next
         End If
     End Sub
@@ -9526,7 +9533,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         Next
 
         'Compare UseSection
-        If D700Item1 <> "D0" & WTL.Contains("段數") Then
+        If D700Item1 <> "D0" And WTL.Contains("段數") Then
             'myTextLogger.Info("配方比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("段數").ToString + " " +
             '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
             '                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString + " ,段數比對不合")
@@ -9537,56 +9544,56 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             End If
         End If
 
-        If D700Item2 <> "D0" & WTL.Contains("降溫時間") Then
+        If D700Item2 <> "D0" And WTL.Contains("降溫時間") Then
             If D700RpListResult(1).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify).ToString Then
                 myTextLogger.Info("降溫時間比對不合:" & D700RpListResult(1).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("降溫時間").ToString) / TimeMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item3 <> "D0" & WTL.Contains("模式") Then
+        If D700Item3 <> "D0" And WTL.Contains("模式") Then
             If D700RpListResult(2).ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
                 myTextLogger.Info("模式比對不合:" & D700RpListResult(2).ToString & " ," & WebRpTable.Rows(0).Item("模式").ToString)
                 Return -1
             End If
         End If
 
-        If D700Item4 <> "D0" & WTL.Contains("第1段_目標溫度") Then
+        If D700Item4 <> "D0" And WTL.Contains("第1段_目標溫度") Then
             If D700RpListResult(3).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify).ToString Then
                 myTextLogger.Info("第1段_目標溫度比對不合:" & D700RpListResult(3).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_目標溫度").ToString) / TemperatureMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item5 <> "D0" & WTL.Contains("第2段_目標溫度") Then
+        If D700Item5 <> "D0" And WTL.Contains("第2段_目標溫度") Then
             If D700RpListResult(4).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify).ToString Then
                 myTextLogger.Info("第2段_目標溫度比對不合:" & D700RpListResult(4).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_目標溫度").ToString) / TemperatureMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item6 <> "D0" & WTL.Contains("第3段_目標溫度") Then
+        If D700Item6 <> "D0" And WTL.Contains("第3段_目標溫度") Then
             If D700RpListResult(5).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify).ToString Then
                 myTextLogger.Info("第3段_目標溫度比對不合:" & D700RpListResult(5).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_目標溫度").ToString) / TemperatureMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item7 <> "D0" & WTL.Contains("第1段_恆溫時間") Then
+        If D700Item7 <> "D0" And WTL.Contains("第1段_恆溫時間") Then
             If D700RpListResult(6).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TimeMagnify).ToString Then
                 myTextLogger.Info("第1段_恆溫時間比對不合:" & D700RpListResult(6).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第1段_恆溫時間").ToString) / TemperatureMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item8 <> "D0" & WTL.Contains("第2段_恆溫時間") Then
+        If D700Item8 <> "D0" And WTL.Contains("第2段_恆溫時間") Then
             If D700RpListResult(7).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TimeMagnify).ToString Then
                 myTextLogger.Info("第2段_恆溫時間比對不合:" & D700RpListResult(7).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第2段_恆溫時間").ToString) / TemperatureMagnify))
                 Return -1
             End If
         End If
 
-        If D700Item9 <> "D0" & WTL.Contains("第3段_恆溫時間") Then
+        If D700Item9 <> "D0" And WTL.Contains("第3段_恆溫時間") Then
             If D700RpListResult(8).ToString <> (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TimeMagnify).ToString Then
                 myTextLogger.Info("第3段_恆溫時間比對不合:" & D700RpListResult(8).ToString & " ," & (Convert.ToDouble(WebRpTable.Rows(0).Item("第3段_恆溫時間").ToString) / TemperatureMagnify))
                 Return -1
@@ -9622,6 +9629,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                     plc.SetDevice("M52", 1) 'PC -> PLC 切手動
                     Dim unused3 = plc.SetDevice(RpNumber, TmpRpIndex)  'PC -> PLC D4563 配方組別:1~20
                     Dim unused2 = plc.SetDevice(RpSelected, 1)           'PC -> PLC D4564 配方選定:OK->1
+                    Dim unused20 = plc.SetDevice(PlcSelected, 1)           'PLC -> PC D4565 配方選定:OK->1
                     Dim unused1 = plc.SetDevice("D4556", 1) 'PLC防呆0→1
                     myTextLogger.Info("D4564, 配方選定:" + TmpRpIndex.ToString + " ,OK")
                     'Threading.SpinWait.SpinUntil(Function() False, 2000)
@@ -9737,23 +9745,23 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         Dim sum As Integer = 0
 
         Try
-            If Convert.ToInt32(inp) > 72 Then
-                myTextLogger.Info("CheckMax72:inp=" + sum.ToString)
+            If Convert.ToInt32(inp) > Convert.ToInt32(myMaxInput) Then
+                myTextLogger.Info($"CheckMax{myMaxInput}:inp={sum.ToString}")
                 o = 9
                 Return o
             End If
 
             sum += Convert.ToInt32(inp)
-            myTextLogger.Info("CheckMax72 dt:" + dt.Rows.Count.ToString)
+            myTextLogger.Info($"CheckMax72 dt:{dt.Rows.Count.ToString}")
             If dt.Rows.Count > 0 Then
                 For i = 0 To dt.Rows.Count - 1
                     sum += Convert.ToInt32(dt.Rows(i).Item("InputPiece").ToString)
                 Next
 
-                If sum > 72 Then
+                If sum > Convert.ToInt32(myMaxInput) Then
                     o = -1
                 End If
-                myTextLogger.Info("CheckMax72:" + sum.ToString)
+                myTextLogger.Info($"CheckMax{myMaxInput}:{sum.ToString}")
             End If
 
         Catch ex As Exception
