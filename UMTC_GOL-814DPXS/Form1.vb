@@ -7972,7 +7972,15 @@ Public Class Form1
     End Sub
 
     Private Function CompareDoor2D(ByVal tb As String, ByVal ch As String) As Boolean
-        Return tb = ch
+        Dim result = False
+
+        If ch = "NA" Then
+            result = True
+        ElseIf tb = ch Then
+            result = True
+        End If
+
+        Return result
     End Function
 
     Private Sub btn_TestCheckin_Click(sender As Object, e As EventArgs) Handles btn_TestCheckin.Click
