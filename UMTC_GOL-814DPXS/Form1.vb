@@ -928,12 +928,37 @@ Public Class Form1
                     'End If
 
                     ''檢查Carrier
-                    Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
-                    If rtnCarrier <> "OK" Then
-                        Panel_M1_Auth.Visible = False
-                        lab_M1_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                        Exit Sub
+                    Dim tmpRX() As String
+                    tmpRX = txt_M1_CarrierID.Text.Split("RX")
+                    If tmpRX.Count > 0 Then
+                        For Each rx In tmpRX
+                            Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M1tmpProducingTable)
+                            If r0 <> "OK" Then
+                                Panel_M1_Auth.Visible = False
+                                lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
+                                Exit Sub
+                            End If
+                        Next
                     End If
+
+                    Dim tmpDX() As String
+                    tmpDX = txt_M1_CarrierID.Text.Split("DX")
+                    If tmpDX.Count > 0 Then
+                        For Each dx In tmpDX
+                            Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M1tmpProducingTable)
+                            If d0 <> "OK" Then
+                                Panel_M1_Auth.Visible = False
+                                lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
+                                Exit Sub
+                            End If
+                        Next
+                    End If
+                    'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
+                    'If rtnCarrier <> "OK" Then
+                    '    Panel_M1_Auth.Visible = False
+                    '    lab_M1_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                    '    Exit Sub
+                    'End If
 
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
@@ -1344,12 +1369,37 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
-                If rtnCarrier <> "OK" Then
-                    Panel_M2_Auth.Visible = False
-                    lab_M2_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                    Exit Sub
+                Dim tmpRX() As String
+                tmpRX = txt_M2_CarrierID.Text.Split("RX")
+                If tmpRX.Count > 0 Then
+                    For Each rx In tmpRX
+                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M2tmpProducingTable)
+                        If r0 <> "OK" Then
+                            Panel_M2_Auth.Visible = False
+                            lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
+                            Exit Sub
+                        End If
+                    Next
                 End If
+
+                Dim tmpDX() As String
+                tmpDX = txt_M2_CarrierID.Text.Split("DX")
+                If tmpDX.Count > 0 Then
+                    For Each dx In tmpDX
+                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M2tmpProducingTable)
+                        If d0 <> "OK" Then
+                            Panel_M2_Auth.Visible = False
+                            lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
+                            Exit Sub
+                        End If
+                    Next
+                End If
+                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
+                'If rtnCarrier <> "OK" Then
+                '    Panel_M2_Auth.Visible = False
+                '    lab_M2_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M2tmpProducingTable) Then
@@ -1751,12 +1801,37 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
-                If rtnCarrier <> "OK" Then
-                    Panel_M3_Auth.Visible = False
-                    lab_M3_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                    Exit Sub
+                Dim tmpRX() As String
+                tmpRX = txt_M3_CarrierID.Text.Split("RX")
+                If tmpRX.Count > 0 Then
+                    For Each rx In tmpRX
+                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M3tmpProducingTable)
+                        If r0 <> "OK" Then
+                            Panel_M3_Auth.Visible = False
+                            lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
+                            Exit Sub
+                        End If
+                    Next
                 End If
+
+                Dim tmpDX() As String
+                tmpDX = txt_M3_CarrierID.Text.Split("DX")
+                If tmpDX.Count > 0 Then
+                    For Each dx In tmpDX
+                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M3tmpProducingTable)
+                        If d0 <> "OK" Then
+                            Panel_M3_Auth.Visible = False
+                            lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
+                            Exit Sub
+                        End If
+                    Next
+                End If
+                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
+                'If rtnCarrier <> "OK" Then
+                '    Panel_M3_Auth.Visible = False
+                '    lab_M3_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M3tmpProducingTable) Then
@@ -2158,12 +2233,37 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
-                If rtnCarrier <> "OK" Then
-                    Panel_M4_Auth.Visible = False
-                    lab_M4_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                    Exit Sub
+                Dim tmpRX() As String
+                tmpRX = txt_M4_CarrierID.Text.Split("RX")
+                If tmpRX.Count > 0 Then
+                    For Each rx In tmpRX
+                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M4tmpProducingTable)
+                        If r0 <> "OK" Then
+                            Panel_M4_Auth.Visible = False
+                            lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
+                            Exit Sub
+                        End If
+                    Next
                 End If
+
+                Dim tmpDX() As String
+                tmpDX = txt_M4_CarrierID.Text.Split("DX")
+                If tmpDX.Count > 0 Then
+                    For Each dx In tmpDX
+                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M4tmpProducingTable)
+                        If d0 <> "OK" Then
+                            Panel_M4_Auth.Visible = False
+                            lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
+                            Exit Sub
+                        End If
+                    Next
+                End If
+                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
+                'If rtnCarrier <> "OK" Then
+                '    Panel_M4_Auth.Visible = False
+                '    lab_M4_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
+                '    Exit Sub
+                'End If
 
                 ''檢查混批
                 If isCrossLot(M4tmpProducingTable) Then
