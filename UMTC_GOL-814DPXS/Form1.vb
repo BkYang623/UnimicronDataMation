@@ -2,6 +2,7 @@
 Imports System.Math
 Imports System.ServiceModel
 Imports System.Text
+Imports System.Text.RegularExpressions
 Imports log4net
 
 Public Class Form1
@@ -928,31 +929,18 @@ Public Class Form1
                     'End If
 
                     ''檢查Carrier
-                    Dim tmpRX() As String
-                    tmpRX = txt_M1_CarrierID.Text.Split("RX")
-                    If tmpRX.Count > 0 Then
-                        For Each rx In tmpRX
-                            Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M1tmpProducingTable)
-                            If r0 <> "OK" Then
-                                Panel_M1_Auth.Visible = False
-                                lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
-                                Exit Sub
-                            End If
-                        Next
-                    End If
+                    Dim input As String = txt_M1_CarrierID.Text
+                    Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                    Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                    For Each tmp In matches
+                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M1tmpProducingTable)
+                        If r0 <> "OK" Then
+                            Panel_M1_Auth.Visible = False
+                            lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                            Exit Sub
+                        End If
+                    Next
 
-                    Dim tmpDX() As String
-                    tmpDX = txt_M1_CarrierID.Text.Split("DX")
-                    If tmpDX.Count > 0 Then
-                        For Each dx In tmpDX
-                            Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M1tmpProducingTable)
-                            If d0 <> "OK" Then
-                                Panel_M1_Auth.Visible = False
-                                lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
-                                Exit Sub
-                            End If
-                        Next
-                    End If
                     'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
                     'If rtnCarrier <> "OK" Then
                     '    Panel_M1_Auth.Visible = False
@@ -962,233 +950,233 @@ Public Class Form1
 
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
-                        Dim unused18 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
-                        Panel_M1_Auth.Visible = False
-                        Exit Sub
-                    End If
-
-                    ''檢查是否為虛擬批
-                    If isVisualLot(txt_M1_批號.Text) Then '虛擬批字串裡沒有"-"
-                        isVisualLotM1 = True
-                        Dim tmpFirstCurrPoc() As String
-                        tmpFirstCurrPoc = txt_M1_procCode.Text.Split("'")
-
-                        For i = 0 To M1tmpRow.Count - 1
-                            '取得Recipe
-                            Dim rtn_TypeName As String = Nothing
-
-
-                            RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        0, tmpFirstCurrPoc(1),
-                                                        dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
-                                                        txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
-
-                            myTextLogger.Info(RecipeSpec)
-                            tmpRecipeAry = Nothing
-                            tmpRecipeAry = RecipeSpec.Split(",")
-                            rtn_TypeName = tmpRecipeAry(3)
-                            M1RecipeEQstate(i) = tmpRecipeAry(7)
-
-                            isByPassM1 = tmpRecipeAry(1) <> "False"
-
-                            Dim errorMessage = tmpRecipeAry(6)
-                            If errorMessage <> "" Then
-                                Dim unused17 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "網頁服務器訊息:" & tmpRecipeAry(6), 16, "警告_Webservice")
-                                lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
-                                Panel_M1_Auth.Visible = False
-                                myTextLogger.Info("Webservice:" & errorMessage)
-                                Exit Sub
-                            End If
-
-                            If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
-                        Next
-                        lab_M1_CheckInResult.Text = tmpRecipeAry(3)
-                        M1checkOK = True
-                    Else
-                        isVisualLotM1 = False
-                        For i = 0 To M1tmpRow.Count - 1
-                            '取得CurrProc
-                            Dim rtn_WIPinfo As DataSet
-                            rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M1tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
-                            WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
-                            WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
-
-
-
-
-
-                            '取得Recipe
-                            Dim rtn_TypeName As String = Nothing
-                            RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
-                                                        0, WIPCurrPoc,
-                                                        dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
-                                                        txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
-
-                            myTextLogger.Info(RecipeSpec)
-                            tmpRecipeAry = Nothing
-                            tmpRecipeAry = RecipeSpec.Split(",")
-                            rtn_TypeName = tmpRecipeAry(3)
-
-                            isByPassM1 = tmpRecipeAry(1) <> "False"
-
-                            '1:正常生產 2:虛擬批 3:NG
-                            If tmpRecipeAry(0) <> "1" Then
-                                Dim unused16 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
-
-                            '比對站點
-                            If Not isOkProcName(txt_M1_procCode.Text, WIPCurrPoc) Then
-                                Dim unused15 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
-
-                            Dim errorMessage = tmpRecipeAry(6)
-                            If errorMessage <> "" Then
-                                Dim unused14 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
-                                lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
-                                Panel_M1_Auth.Visible = False
-                                myTextLogger.Info("Webservice:" & errorMessage)
-                                Exit Sub
-                            End If
-
-                            If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
-                                Panel_M1_Auth.Visible = False
-                                Exit Sub
-                            End If
-                        Next
-
-                        ''2022/09/05
-                        Dim iGet As Integer
-                        TmpRpIndex = CompareRpBeforeCheckin(M1recipeName, M1dtRecipe, myPLC_Mitsubishi_M1)
-                        If TmpRpIndex = -1 Then
-                            Dim unused13 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                            Dim unused18 = MsgBox("正常批不可與虛擬批一起生產.," & vbCrLf & "VisualLot Can't Producing with NormalLot.", 16, "警告")
+                            Panel_M1_Auth.Visible = False
                             Exit Sub
-                        Else
-                            'iGet = Get_QueryQntyNGOK(M1tmpRow, M1machimeName)
-                            'If iGet = -1 Then '1 checkin, 2 not checkin
-                            '    Exit Sub
-                            'End If
                         End If
 
-                        If defaultCheckIn = 1 Then
-                            myTextLogger.Info("AutoCheckin")
-                            ''AutoCheckin
+                        ''檢查是否為虛擬批
+                        If isVisualLot(txt_M1_批號.Text) Then '虛擬批字串裡沒有"-"
+                            isVisualLotM1 = True
+                            Dim tmpFirstCurrPoc() As String
+                            tmpFirstCurrPoc = txt_M1_procCode.Text.Split("'")
+
                             For i = 0 To M1tmpRow.Count - 1
-                                iGet = Get_QueryQntyNGOK(M1tmpRow(i), M1machimeName)
-                                If iGet < 0 Then
+                                '取得Recipe
+                                Dim rtn_TypeName As String = Nothing
+
+
+                                RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
+                                                            0, tmpFirstCurrPoc(1),
+                                                            dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
+                                                            txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
+
+                                myTextLogger.Info(RecipeSpec)
+                                tmpRecipeAry = Nothing
+                                tmpRecipeAry = RecipeSpec.Split(",")
+                                rtn_TypeName = tmpRecipeAry(3)
+                                M1RecipeEQstate(i) = tmpRecipeAry(7)
+
+                                isByPassM1 = tmpRecipeAry(1) <> "False"
+
+                                Dim errorMessage = tmpRecipeAry(6)
+                                If errorMessage <> "" Then
+                                    Dim unused17 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "網頁服務器訊息:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                                    lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
+                                    Panel_M1_Auth.Visible = False
+                                    myTextLogger.Info("Webservice:" & errorMessage)
                                     Exit Sub
                                 End If
-                                If iGet <> 1 Then '1 checkin, 2 not checkin
-                                    myTextLogger.Info("AutoCheckin Continue For. " + M1tmpRow(i).Item("LotNo"))
-                                    Continue For
-                                End If
 
-                                rtn_checkInOK = Nothing
-                                Try
-                                    rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
-                                                                    M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
-                                    If rtn_checkInOK = "OK" Then
-                                        If M1tmpRow(i).Item("Checkin").ToString = "" Then
-                                            M1tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
-                                        End If
-
-                                        myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
-                                        lab_M1_CheckInResult.Text = "自動CheckIn成功/AutoCheckIn OK"
-                                    Else
-                                        lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
-                                        myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
-                                        Dim unused12 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
-                                        Panel_M1_Auth.Visible = False
-                                        Exit Sub
-                                    End If
-                                Catch ex As Exception
-                                    lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
-                                    myTextLogger.Info("CheckinException " & rtn_checkInOK)
-                                    myTextLogger.Info(ex.ToString)
+                                If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
+                                    Panel_M1_Auth.Visible = False
                                     Exit Sub
-                                End Try
+                                End If
                             Next
-                            lab_M1_CheckInResult.Text = rtn_checkInOK
+                            lab_M1_CheckInResult.Text = tmpRecipeAry(3)
                             M1checkOK = True
                         Else
-                            M1checkOK = True '不做Checkin
-                        End If
-                    End If
+                            isVisualLotM1 = False
+                            For i = 0 To M1tmpRow.Count - 1
+                                '取得CurrProc
+                                Dim rtn_WIPinfo As DataSet
+                                rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M1tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
+                                WIPCurrPoc = rtn_WIPinfo.Tables(0).Rows(0).Item("currProc")
+                                WIPinfoToLogfile(rtn_WIPinfo.Tables(0))
 
-                    If isByPassM1 = False Then
-                        '設定配方
-                        If M1checkOK Then
-                            M1RecipeTextBoxInitial()
 
-                            'Connect to PLC
-                            'myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
-                            Dim unused11 = myPLC_Mitsubishi_M1.Disconnect()
-                            Dim unused10 = myPLC_Mitsubishi_M1.Connect()
 
-                            If myPLC_Mitsubishi_M1.CommLineOpen = True Then
-                                If M1nowStatus = 5 Then
-                                    Dim unused9 = MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M1nowStatus <> 8 Then
-                                    Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                Else
-                                    '2020/07/18群策孫婷婷要求移除
-                                    'For i = 0 To M1tmpRow.Count - 1
-                                    '    If isVisualLot(M1tmpRow(i).Item("LotNo")) Then
-                                    '        Exit For
-                                    '    End If
-                                    '    'Inssert Data To DB
-                                    '    ConnectToDB() 'update dtProducingDB
-                                    '    If Not InsertDataToAccess(M1tmpRow(i)) Then
-                                    '        myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
-                                    '        MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
-                                    '        Panel_M1_Auth.Visible = False
-                                    '        Exit Sub
-                                    '    End If
 
-                                    '    ConnectToDetailDB()
-                                    '    If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
-                                    '        myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
-                                    '    End If
-                                    'Next
 
-                                    'If Not M1SetRecipe(isVisualLotM1) Then
-                                    '    Panel_M1_Auth.Visible = False
-                                    '    Exit Sub
-                                    'End If
+                                '取得Recipe
+                                Dim rtn_TypeName As String = Nothing
+                                RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M1tmpRow(i).Item("LotNo").Substring(0, 14),
+                                                            0, WIPCurrPoc,
+                                                            dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
+                                                            txt_M1_UID.Text, txt_M1_PWD.Text) '群策層別強制0 M1tmpRow(i).Item("LotNo").Remove(0, 14)
 
-                                    RecordRecipeToLogfile(M1dtRecipe)
+                                myTextLogger.Info(RecipeSpec)
+                                tmpRecipeAry = Nothing
+                                tmpRecipeAry = RecipeSpec.Split(",")
+                                rtn_TypeName = tmpRecipeAry(3)
 
-                                    If SetRecipe_SZ(M1recipeName, M1dtRecipe, M1nowTmp, myPLC_Mitsubishi_M1) Then
-                                        M1SetLabelValue(isVisualLotM1)
-                                        Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                                    Else
-                                        Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                                        Panel_M1_Auth.Visible = False
+                                isByPassM1 = tmpRecipeAry(1) <> "False"
+
+                                '1:正常生產 2:虛擬批 3:NG
+                                If tmpRecipeAry(0) <> "1" Then
+                                    Dim unused16 = MsgBox("網頁服務器訊息:批號異常" & tmpRecipeAry(0) & tmpRecipeAry(6) & ", 請檢察批號." & vbCrLf & "Webservice:Lot NG, Plz Check Lot.", 16, "警告_Webservice")
+                                    Panel_M1_Auth.Visible = False
+                                    Exit Sub
+                                End If
+
+                                '比對站點
+                                If Not isOkProcName(txt_M1_procCode.Text, WIPCurrPoc) Then
+                                    Dim unused15 = MsgBox("網頁服務器訊息:站點異常" & WIPCurrPoc & ", 請檢察站點." & vbCrLf & "Webservice:ProcName NG, Plz Check ProcName.", 16, "警告_Webservice")
+                                    Panel_M1_Auth.Visible = False
+                                    Exit Sub
+                                End If
+
+                                Dim errorMessage = tmpRecipeAry(6)
+                                If errorMessage <> "" Then
+                                    Dim unused14 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "Webservice:" & tmpRecipeAry(6), 16, "警告_Webservice")
+                                    lab_M1_CheckInResult.Text = "網頁服務器訊息:" & errorMessage
+                                    Panel_M1_Auth.Visible = False
+                                    myTextLogger.Info("Webservice:" & errorMessage)
+                                    Exit Sub
+                                End If
+
+                                If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
+                                    Panel_M1_Auth.Visible = False
+                                    Exit Sub
+                                End If
+                            Next
+
+                            ''2022/09/05
+                            Dim iGet As Integer
+                            TmpRpIndex = CompareRpBeforeCheckin(M1recipeName, M1dtRecipe, myPLC_Mitsubishi_M1)
+                            If TmpRpIndex = -1 Then
+                                Dim unused13 = MessageBox.Show("配方比對異常", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                Exit Sub
+                            Else
+                                'iGet = Get_QueryQntyNGOK(M1tmpRow, M1machimeName)
+                                'If iGet = -1 Then '1 checkin, 2 not checkin
+                                '    Exit Sub
+                                'End If
+                            End If
+
+                            If defaultCheckIn = 1 Then
+                                myTextLogger.Info("AutoCheckin")
+                                ''AutoCheckin
+                                For i = 0 To M1tmpRow.Count - 1
+                                    iGet = Get_QueryQntyNGOK(M1tmpRow(i), M1machimeName)
+                                    If iGet < 0 Then
                                         Exit Sub
                                     End If
+                                    If iGet <> 1 Then '1 checkin, 2 not checkin
+                                        myTextLogger.Info("AutoCheckin Continue For. " + M1tmpRow(i).Item("LotNo"))
+                                        Continue For
+                                    End If
 
-                                    M1IsReStart = False
-                                    M1IsEXE = True
+                                    rtn_checkInOK = Nothing
+                                    Try
+                                        rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
+                                                                        M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text) ' dtUnimicronInsertEPLAlertSpecLog
+                                        If rtn_checkInOK = "OK" Then
+                                            If M1tmpRow(i).Item("Checkin").ToString = "" Then
+                                                M1tmpRow(i).Item("Checkin") = Now.ToString("yyyy/MM/dd HH:mm:ss") 'Update Checkin Time.
+                                            End If
+
+                                            myTextLogger.Info(M1tmpRow(i).Item("LotNo") & " AutoCheckIn OK")
+                                            lab_M1_CheckInResult.Text = "自動CheckIn成功/AutoCheckIn OK"
+                                        Else
+                                            lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & " CheckinError."
+                                            myTextLogger.Info("愉進Webservice:" & rtn_checkInOK)
+                                            Dim unused12 = MsgBox("網頁服務器訊息:" & rtn_checkInOK & "請到愉進系統確認.", MsgBoxStyle.Information, "警告_Webservice")
+                                            Panel_M1_Auth.Visible = False
+                                            Exit Sub
+                                        End If
+                                    Catch ex As Exception
+                                        lab_M1_CheckInResult.Text = M1tmpRow(i).Item("LotNo") & " " & rtn_checkInOK & (" CheckinException:" + ex.ToString)
+                                        myTextLogger.Info("CheckinException " & rtn_checkInOK)
+                                        myTextLogger.Info(ex.ToString)
+                                        Exit Sub
+                                    End Try
+                                Next
+                                lab_M1_CheckInResult.Text = rtn_checkInOK
+                                M1checkOK = True
+                            Else
+                                M1checkOK = True '不做Checkin
+                            End If
+                        End If
+
+                        If isByPassM1 = False Then
+                            '設定配方
+                            If M1checkOK Then
+                                M1RecipeTextBoxInitial()
+
+                                'Connect to PLC
+                                'myPLC_Mitsubishi_M1 = New PLC_MITSUBISHI(Combo_M1_StationNo.Text)
+                                Dim unused11 = myPLC_Mitsubishi_M1.Disconnect()
+                                Dim unused10 = myPLC_Mitsubishi_M1.Connect()
+
+                                If myPLC_Mitsubishi_M1.CommLineOpen = True Then
+                                    If M1nowStatus = 5 Then
+                                        Dim unused9 = MsgBox("機台生產中不可設定配方.", 16, "警告")
+                                    ElseIf M1nowStatus <> 8 Then
+                                        Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Else
+                                        '2020/07/18群策孫婷婷要求移除
+                                        'For i = 0 To M1tmpRow.Count - 1
+                                        '    If isVisualLot(M1tmpRow(i).Item("LotNo")) Then
+                                        '        Exit For
+                                        '    End If
+                                        '    'Inssert Data To DB
+                                        '    ConnectToDB() 'update dtProducingDB
+                                        '    If Not InsertDataToAccess(M1tmpRow(i)) Then
+                                        '        myTextLogger.Info("M1網路連線異常,生產前更新資料庫失敗,機台不可啟動. " & M1tmpRow(i).Item("LotNo"))
+                                        '        MsgBox("網路連線異常,生產前更新資料庫失敗,機台不可啟動." & vbCrLf & "ProducingDb Connect Error.", MsgBoxStyle.Information, "警告")
+                                        '        Panel_M1_Auth.Visible = False
+                                        '        Exit Sub
+                                        '    End If
+
+                                        '    ConnectToDetailDB()
+                                        '    If Not UpdateRecipeNameProducingTimeToDetailsAccess(M1tmpRow(i).Item("LotNo"), M1tmpRow(i).Item("currProc"), txt_M1_machineNo.Text, M1ReportCH, M1recipeName, GetProducingTime(M1dtRecipe)) Then
+                                        '        myTextLogger.Info("M1網路連線異常,生產前更新Details資料庫失敗. " & M1tmpRow(i).Item("LotNo"))
+                                        '    End If
+                                        'Next
+
+                                        'If Not M1SetRecipe(isVisualLotM1) Then
+                                        '    Panel_M1_Auth.Visible = False
+                                        '    Exit Sub
+                                        'End If
+
+                                        RecordRecipeToLogfile(M1dtRecipe)
+
+                                        If SetRecipe_SZ(M1recipeName, M1dtRecipe, M1nowTmp, myPLC_Mitsubishi_M1) Then
+                                            M1SetLabelValue(isVisualLotM1)
+                                            Dim unused7 = MessageBox.Show("配方比對完成,可以啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                        Else
+                                            Dim unused6 = MessageBox.Show("配方比對有誤,無法啟動烤箱", "提示", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                                            Panel_M1_Auth.Visible = False
+                                            Exit Sub
+                                        End If
+
+                                        M1IsReStart = False
+                                        M1IsEXE = True
+                                    End If
+                                Else
+                                    Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
                                 End If
                             Else
-                                Dim unused5 = MsgBox("無可連接PLC" & vbCrLf & "PLC connect Error.", 16, "警告")
+                                Dim unused4 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
                             End If
                         Else
-                            Dim unused4 = MsgBox("AutoCheckin未過" & vbCrLf & "AutoCheckin unsuccessful.", 64, "訊息")
+                            Dim unused3 = myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
+                            Dim unused2 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 64, "訊息")
                         End If
-                    Else
-                        Dim unused3 = myPLC_Mitsubishi_M1.SetDevice("D4556", 1) 'PLC防呆0→1
-                        Dim unused2 = MsgBox("網頁服務器訊息:ByPass 選用機台內建配方生產. " & txt_M1_批號.Text, 64, "訊息")
-                    End If
-                Else
-                    Dim unused1 = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
-                    Exit Sub
+                        Else
+                        Dim unused1 = MsgBox("未輸入生產資料" & vbCrLf & "Please scan runcard barcode.", 64, "訊息")
+                        Exit Sub
                 End If
 
             Catch ex As Exception
@@ -1369,31 +1357,18 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim tmpRX() As String
-                tmpRX = txt_M2_CarrierID.Text.Split("RX")
-                If tmpRX.Count > 0 Then
-                    For Each rx In tmpRX
-                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M2tmpProducingTable)
-                        If r0 <> "OK" Then
-                            Panel_M2_Auth.Visible = False
-                            lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
+                Dim input As String = txt_M2_CarrierID.Text
+                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                For Each tmp In matches
+                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M2tmpProducingTable)
+                    If r0 <> "OK" Then
+                        Panel_M2_Auth.Visible = False
+                        lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                        Exit Sub
+                    End If
+                Next
 
-                Dim tmpDX() As String
-                tmpDX = txt_M2_CarrierID.Text.Split("DX")
-                If tmpDX.Count > 0 Then
-                    For Each dx In tmpDX
-                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M2tmpProducingTable)
-                        If d0 <> "OK" Then
-                            Panel_M2_Auth.Visible = False
-                            lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
                 '    Panel_M2_Auth.Visible = False
@@ -1801,31 +1776,18 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim tmpRX() As String
-                tmpRX = txt_M3_CarrierID.Text.Split("RX")
-                If tmpRX.Count > 0 Then
-                    For Each rx In tmpRX
-                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M3tmpProducingTable)
-                        If r0 <> "OK" Then
-                            Panel_M3_Auth.Visible = False
-                            lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
+                Dim input As String = txt_M3_CarrierID.Text
+                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                For Each tmp In matches
+                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M3tmpProducingTable)
+                    If r0 <> "OK" Then
+                        Panel_M3_Auth.Visible = False
+                        lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                        Exit Sub
+                    End If
+                Next
 
-                Dim tmpDX() As String
-                tmpDX = txt_M3_CarrierID.Text.Split("DX")
-                If tmpDX.Count > 0 Then
-                    For Each dx In tmpDX
-                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M3tmpProducingTable)
-                        If d0 <> "OK" Then
-                            Panel_M3_Auth.Visible = False
-                            lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
                 '    Panel_M3_Auth.Visible = False
@@ -2233,31 +2195,18 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim tmpRX() As String
-                tmpRX = txt_M4_CarrierID.Text.Split("RX")
-                If tmpRX.Count > 0 Then
-                    For Each rx In tmpRX
-                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(rx, M4tmpProducingTable)
-                        If r0 <> "OK" Then
-                            Panel_M4_Auth.Visible = False
-                            lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {rx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
+                Dim input As String = txt_M4_CarrierID.Text
+                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                For Each tmp In matches
+                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M4tmpProducingTable)
+                    If r0 <> "OK" Then
+                        Panel_M4_Auth.Visible = False
+                        lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                        Exit Sub
+                    End If
+                Next
 
-                Dim tmpDX() As String
-                tmpDX = txt_M4_CarrierID.Text.Split("DX")
-                If tmpDX.Count > 0 Then
-                    For Each dx In tmpDX
-                        Dim d0 = myUtmcWebService.webserviceCheckCarrier(dx, M4tmpProducingTable)
-                        If d0 <> "OK" Then
-                            Panel_M4_Auth.Visible = False
-                            lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{d0} {dx}"
-                            Exit Sub
-                        End If
-                    Next
-                End If
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
                 '    Panel_M4_Auth.Visible = False
