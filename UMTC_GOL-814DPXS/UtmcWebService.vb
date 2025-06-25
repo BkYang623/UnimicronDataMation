@@ -393,7 +393,7 @@ Public Class UtmcWebService
         If tmpProducingTable.Rows.Count > 0 Then
             myTextLogger.Info($"webserviceCheckCarrier CarrierID:{carrierID}")
             For i = 0 To tmpProducingTable.Rows.Count - 1
-                If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains("carrierID") Then
+                If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains(carrierID) Then
                     myTextLogger.Info($"CarrierID:{carrierID} == {tmpProducingTable.Rows(i).Item("CarrierID").ToString}")
                     rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
                                                          tmpProducingTable.Rows(i).Item("LotNo"),
