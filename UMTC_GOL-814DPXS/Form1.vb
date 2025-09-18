@@ -9493,14 +9493,20 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         End If
 
         'Compare N2Mode
-        If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
-            myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
-                                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
-                                  MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
-            Return -1
+        Dim result As Integer = If(WebRpTable.Columns.Contains("模式"), 1, 0)
+        'Dim output As Object
+        If result = 1 Then
+            'output = M1dtRecipe.Rows(0).Item("模式")
+            If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
+                myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
+                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
+                MessageBox.Show(WebRpName + " ,模式比對異常", "配方比對異常", MessageBoxButtons.OK)
+                Return -1
+            End If
+        Else
+            'output = 0
         End If
-        'If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString = "1" Then
-        'End If
 
         'Compare UseSection
         If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("UseSection").ToString <> WebRpTable.Rows(0).Item("段數").ToString Then
@@ -9608,10 +9614,12 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             End If
         End If
 
-        If D700Item3 <> "D0" And WTL.Contains("模式") Then
-            If D700RpListResult(2).ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
-                myTextLogger.Info("模式比對不合:" & D700RpListResult(2).ToString & " ," & WebRpTable.Rows(0).Item("模式").ToString)
-                Return -1
+        If WebRpTable.Columns.Contains("模式") Then
+            If D700Item3 <> "D0" And WTL.Contains("模式") Then
+                If D700RpListResult(2).ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
+                    myTextLogger.Info("模式比對不合:" & D700RpListResult(2).ToString & " ," & WebRpTable.Rows(0).Item("模式").ToString)
+                    Return -1
+                End If
             End If
         End If
 
