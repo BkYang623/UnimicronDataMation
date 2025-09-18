@@ -44,6 +44,7 @@ Partial Class Form1
         Me.Combo_M1_StationNo = New System.Windows.Forms.ComboBox()
         Me.lab_M1_plcStationNo = New System.Windows.Forms.Label()
         Me.gb_M1_Recipe = New System.Windows.Forms.GroupBox()
+        Me.M1_TrigerWriteRecpie = New System.Windows.Forms.CheckBox()
         Me.txt_M1_Door2DCode = New System.Windows.Forms.TextBox()
         Me.lab_M1_Door2DCode = New System.Windows.Forms.Label()
         Me.lab_M1_CarrierID = New System.Windows.Forms.Label()
@@ -742,6 +743,7 @@ Partial Class Form1
         '
         'gb_M1_Recipe
         '
+        Me.gb_M1_Recipe.Controls.Add(Me.M1_TrigerWriteRecpie)
         Me.gb_M1_Recipe.Controls.Add(Me.txt_M1_Door2DCode)
         Me.gb_M1_Recipe.Controls.Add(Me.lab_M1_Door2DCode)
         Me.gb_M1_Recipe.Controls.Add(Me.lab_M1_CarrierID)
@@ -840,6 +842,16 @@ Partial Class Form1
         Me.gb_M1_Recipe.TabIndex = 23
         Me.gb_M1_Recipe.TabStop = False
         Me.gb_M1_Recipe.Text = "Recipe"
+        '
+        'M1_TrigerWriteRecpie
+        '
+        Me.M1_TrigerWriteRecpie.AutoSize = True
+        Me.M1_TrigerWriteRecpie.Location = New System.Drawing.Point(292, 310)
+        Me.M1_TrigerWriteRecpie.Name = "M1_TrigerWriteRecpie"
+        Me.M1_TrigerWriteRecpie.Size = New System.Drawing.Size(104, 19)
+        Me.M1_TrigerWriteRecpie.TabIndex = 133
+        Me.M1_TrigerWriteRecpie.Text = "重新取配方"
+        Me.M1_TrigerWriteRecpie.UseVisualStyleBackColor = True
         '
         'txt_M1_Door2DCode
         '
@@ -6414,4 +6426,5 @@ Partial Class Form1
     Friend WithEvents lab_M3_Door2DCode As Label
     Friend WithEvents txt_M4_Door2DCode As TextBox
     Friend WithEvents lab_M4_Door2DCode As Label
+    Friend WithEvents M1_TrigerWriteRecpie As CheckBox
 End Class

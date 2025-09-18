@@ -5,6 +5,7 @@
         None = 0
         M = 1
         D = 2
+        W = 3
     End Enum
 
 
@@ -94,6 +95,8 @@
             End If
         ElseIf DeviceType = "D" Then
             result = comActEasyIF.SetDevice2(deviceName, value)
+        ElseIf DeviceType = "W" Then
+            result = comActEasyIF.SetDevice2(deviceName, value)
         End If
 
         Return result
@@ -158,6 +161,8 @@
             ResultCode = Me.ReadDeviceBlock16TypeM(deviceName, size, ReadValues)
         ElseIf deviceType = PLC_MITSUBISHI.DeviceType.D Then
             ResultCode = Me.ReadDeviceBlock16TypeD(deviceName, size, ReadValues)
+        ElseIf deviceType = PLC_MITSUBISHI.DeviceType.W Then
+            ResultCode = Me.ReadDeviceBlock16TypeD(deviceName, size, ReadValues)
         End If
 
         Return ResultCode
@@ -190,6 +195,8 @@
         deviceType = GetDeviceType(deviceName)
         If deviceType = PLC_MITSUBISHI.DeviceType.D Then
             resultCode = comActEasyIF.WriteDeviceBlock2(deviceName, size, values(0))
+        ElseIf deviceType = PLC_MITSUBISHI.DeviceType.W Then
+            resultCode = comActEasyIF.WriteDeviceBlock2(deviceName, size, values(0))
         End If
 
         Return resultCode
@@ -209,6 +216,8 @@
                 Return DeviceType.M
             Case "D"
                 Return DeviceType.D
+            Case "W"
+                Return DeviceType.W
             Case Else
                 Return DeviceType.None
         End Select
@@ -299,6 +308,8 @@
         ReDim ResultValues(size - 1)
 
         If deviceType = "D" Then
+            ResultCode = comActEasyIF.ReadDeviceBlock2(StartDevice, size, ResultValues(0))
+        ElseIf deviceType = "W" Then
             ResultCode = comActEasyIF.ReadDeviceBlock2(StartDevice, size, ResultValues(0))
         End If
 
