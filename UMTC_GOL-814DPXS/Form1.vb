@@ -72,7 +72,7 @@ Public Class Form1
     Private ReadOnly D700RpList As New List(Of String)
     Private D700RpListResult As Short()
     Private D700Item1, D700Item2, D700Item3, D700Item4, D700Item5, D700Item6, D700Item7, D700Item8, D700Item9 As String
-    Private M1LotID, M2LotID, M1UID, M2UID, M1CarrierID, M2CarrierID, M1CanWriteRecpie, M2CanWriteRecpie, M1PcSetAutoRun, M2PcSetAutoRun As String
+    Private M1LotID1, M1LotID2, M1LotID3, M1LotID4, M1LotID5, M2LotID1, M2LotID2, M2LotID3, M2LotID4, M2LotID5, M1UID, M2UID, M1CarrierID, M2CarrierID, M1CanWriteRecpie, M2CanWriteRecpie, M1PcSetAutoRun, M2PcSetAutoRun As String
     Private RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
             , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
     Private TemperatureMagnify, TimeMagnify As Double
@@ -479,16 +479,24 @@ Public Class Form1
         D700Item9 = dtD700.Rows(0).Item("Item9")
         Dim dtAGVData As New DataTable
         dtAGVData = dsDefaultConfig.Tables("AGVData")
-        M1LotID = dtAGVData.Rows(0).Item(0)
+        M1LotID1 = dtAGVData.Rows(0).Item(0)
         M1UID = dtAGVData.Rows(0).Item(1)
         M1CarrierID = dtAGVData.Rows(0).Item(2)
         M1CanWriteRecpie = dtAGVData.Rows(0).Item(3)
         M1PcSetAutoRun = dtAGVData.Rows(0).Item(4)
-        M2LotID = dtAGVData.Rows(0).Item(5)
+        M2LotID1 = dtAGVData.Rows(0).Item(5)
         M2UID = dtAGVData.Rows(0).Item(6)
         M2CarrierID = dtAGVData.Rows(0).Item(7)
         M2CanWriteRecpie = dtAGVData.Rows(0).Item(8)
         M2PcSetAutoRun = dtAGVData.Rows(0).Item(9)
+        M1LotID2 = dtAGVData.Rows(0).Item(10)
+        M1LotID3 = dtAGVData.Rows(0).Item(11)
+        M1LotID4 = dtAGVData.Rows(0).Item(12)
+        M1LotID5 = dtAGVData.Rows(0).Item(13)
+        M2LotID2 = dtAGVData.Rows(0).Item(14)
+        M2LotID3 = dtAGVData.Rows(0).Item(15)
+        M2LotID4 = dtAGVData.Rows(0).Item(16)
+        M2LotID5 = dtAGVData.Rows(0).Item(17)
 
         If dtChEnable.Rows(0).Item("CH4") <> "1" Then
             btn_Machine4.Visible = False
@@ -2927,18 +2935,52 @@ Public Class Form1
                 M1M6227old = M1M6227
                 If M1M6227 = 1 Then
                     myTextLogger.Info($"{M1CanWriteRecpie} = 1")
-                    Dim LotIDshortArray(7) As Short
+                    Dim LotIDshortArray(6) As Short
                     Dim UIDshortArray(4) As Short
                     'Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceRandom(strArray, shortArray)
-                    Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID, LotIDshortArray.Length - 1, LotIDshortArray)
-                    Dim w2 = ASCIIfromShorts(LotIDshortArray)
+                    Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID1, LotIDshortArray.Length, LotIDshortArray)
+                    Dim w2 = ASCIIfromShorts(LotIDshortArray).Trim()
                     Dim w3 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1UID, UIDshortArray.Length - 1, UIDshortArray)
-                    Dim w4 = ASCIIfromShorts(UIDshortArray)
+                    Dim w4 = ASCIIfromShorts(UIDshortArray).Trim()
+
+                    Dim unused321 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID2, LotIDshortArray.Length, LotIDshortArray)
+                    Dim w5 = ASCIIfromShorts(LotIDshortArray).Trim()
+                    Dim unused322 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID3, LotIDshortArray.Length, LotIDshortArray)
+                    Dim w6 = ASCIIfromShorts(LotIDshortArray).Trim()
+                    Dim unused323 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID4, LotIDshortArray.Length, LotIDshortArray)
+                    Dim w7 = ASCIIfromShorts(LotIDshortArray).Trim()
+                    Dim unused324 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID5, LotIDshortArray.Length, LotIDshortArray)
+                    Dim w8 = ASCIIfromShorts(LotIDshortArray).Trim()
 
                     txt_M1_批號.Text = w2
                     txt_M1_工號.Text = w4
 
-                    myTextLogger.Info($"定時Timer6 M1LotID {M1LotID}={w2} M1UID {M1UID}={w4}")
+                    Dim recipeList As New List(Of String)
+                    If w2.Length > 0 Then
+                        recipeList.Add(w2)
+                    End If
+
+                    If w5.Length > 0 Then
+                        recipeList.Add(w5)
+                    End If
+
+                    If w6.Length > 0 Then
+                        recipeList.Add(w6)
+                    End If
+
+                    If w7.Length > 0 Then
+                        recipeList.Add(w7)
+                    End If
+
+                    If w8.Length > 0 Then
+                        recipeList.Add(w8)
+                    End If
+
+                    myTextLogger.Info($"定時Timer6 M1LotID {M1LotID1}={w2} M1UID {M1UID}={w4}")
+                    myTextLogger.Info($"定時Timer6 M2LotID {M1LotID2}={w5}")
+                    myTextLogger.Info($"定時Timer6 M3LotID {M1LotID3}={w6}")
+                    myTextLogger.Info($"定時Timer6 M4LotID {M1LotID4}={w7}")
+                    myTextLogger.Info($"定時Timer6 M5LotID {M1LotID5}={w8}")
                     '取得Recipe
                     Dim tmpFirstCurrPoc() As String = txt_M1_procCode.Text.Split("'")
                     Dim rtn_TypeName As String = Nothing
@@ -2956,6 +2998,22 @@ Public Class Form1
                     myTextLogger.Info($"定時Timer7 recipeName={M1recipeName}")
                     isByPassM1 = tmpRecipeAry(1) <> "False"
 
+                    For i = 0 To recipeList.Count - 1
+                        Dim RecipeSpec2345 As String = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(recipeList(i),
+                                                    0, tmpFirstCurrPoc(1),
+                                                    dtMachineSetting.Rows(0).Item("MachineNo"), M1machimeName + "_" + M1ReportCH, False,
+                                                    w4, "PWD")
+                        Dim Spec2345 As String() = RecipeSpec2345.Split(",")
+
+                        If Spec2345(9) <> M1recipeName Then
+                            myTextLogger.Info($"定時Timer71 recipeName={M1recipeName} <> {Spec2345(9)} Lot:{recipeList(i)}")
+                            lab_M1_CheckInResult.Text = $"配方比對異常:{M1recipeName} <> {Spec2345(9)} Lot:{recipeList(i)}"
+                            Exit Sub
+                        End If
+
+                        Threading.SpinWait.SpinUntil(Function() False, 500)
+                    Next
+
                     Dim errorMessage = tmpRecipeAry(6)
                     If errorMessage <> "" Then
                         Dim unused17 = MsgBox("網頁服務器訊息:" & tmpRecipeAry(6) & vbCrLf & "網頁服務器訊息:" & tmpRecipeAry(6), 16, "警告_Webservice")
@@ -2964,6 +3022,7 @@ Public Class Form1
                         myTextLogger.Info("Webservice:" & errorMessage)
                         Exit Sub
                     End If
+
                     myTextLogger.Info("定時Timer8")
                     M1dtRecipe = GetRecipeTable(tmpRecipeAry)
                     'If Not M1CheckRecipe(M1tmpRow(i), i, tmpRecipeAry, isVisualLotM1) Then
@@ -2986,7 +3045,10 @@ Public Class Form1
                         M1IsReStart = False
                         M1IsEXE = True
                         myTextLogger.Info("定時Timer10")
-                        DoCheckin(w4, "", w2, txt_M1_machineNo.Text, dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text)
+                        For i = 0 To recipeList.Count - 1
+                            DoCheckin(w4, "", recipeList(i), txt_M1_machineNo.Text, dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text)
+                            Threading.SpinWait.SpinUntil(Function() False, 500)
+                        Next
                     Else
                         myTextLogger.Info("配方比對有錯誤")
                     End If
@@ -8580,7 +8642,7 @@ Public Class Form1
             Dim LotIDshortArray(7) As Short
             Dim UIDshortArray(4) As Short
             'Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceRandom(strArray, shortArray)
-            Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID, LotIDshortArray.Length, LotIDshortArray)
+            Dim w1 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1LotID1, LotIDshortArray.Length, LotIDshortArray)
             Dim w2 = ASCIIfromShorts(LotIDshortArray)
             Dim w3 = myPLC_Mitsubishi_M1.ReadDeviceBlock(M1UID, UIDshortArray.Length, UIDshortArray)
             Dim w4 = ASCIIfromShorts(UIDshortArray)
