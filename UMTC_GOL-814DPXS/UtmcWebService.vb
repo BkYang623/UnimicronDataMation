@@ -392,18 +392,20 @@ Public Class UtmcWebService
         Dim rtn_read2 = String.Empty
         If tmpProducingTable.Rows.Count > 0 Then
             myTextLogger.Info($"webserviceCheckCarrier CarrierID:{carrierID}")
-            For i = 0 To tmpProducingTable.Rows.Count - 1
-                If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains(carrierID) Then
-                    myTextLogger.Info($"CarrierID:{carrierID} == {tmpProducingTable.Rows(i).Item("CarrierID").ToString}")
-                    rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
-                                                         tmpProducingTable.Rows(i).Item("LotNo"),
-                                                         carrierID,'tmpProducingTable.Rows(i).Item("CarrierID"),
-                                                         tmpProducingTable.Rows(i).Item("InputPiece"))
-                    If rtn_read2 <> "OK" Then
-                        Exit For
+            If carrierID.StartsWith("RX") Or carrierID.StartsWith("DX") Then
+                For i = 0 To tmpProducingTable.Rows.Count - 1
+                    If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains(carrierID) Then
+                        myTextLogger.Info($"CarrierID:{carrierID} == {tmpProducingTable.Rows(i).Item("CarrierID").ToString}")
+                        rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
+                                                             tmpProducingTable.Rows(i).Item("LotNo"),
+                                                             carrierID,'tmpProducingTable.Rows(i).Item("CarrierID"),
+                                                             tmpProducingTable.Rows(i).Item("InputPiece"))
+                        If rtn_read2 <> "OK" Then
+                            Exit For
+                        End If
                     End If
-                End If
-            Next
+                Next
+            End If
         End If
 
         Return rtn_read2
