@@ -48,6 +48,24 @@ Public Class DataMationFileOutput
         myLastIndex += 1
     End Sub
 
+    Public Sub AppendToCsvFileTranspose2(ByVal content As DataTable)
+        ' 取日期欄位並去掉斜線
+        Dim dateValue As String = content.Rows(1).Item("Value").ToString().Replace("/", "")
+
+        ' 計算每一列的 Value × Rate
+        Dim values = content.Rows.Cast(Of DataRow)() _
+                  .Select(Function(row) Convert.ToInt32(row("Value")) * Convert.ToInt32(row("Rate")))
+
+        ' 用逗號串接所有結果
+        Dim rowString As String = String.Join(",", values)
+
+        ' 輸出到 CSV
+        Dim fileName As String = myOutputPath & "\" & dateValue & ".csv"
+        CsvFileIO.WriteToCsv(fileName, rowString)
+
+        myLastIndex += 1
+    End Sub
+
 #Region "Older"
 
     Public Shared Function GetFileNameByDate() As String

@@ -929,17 +929,17 @@ Public Class Form1
                     'End If
 
                     ''檢查Carrier
-                    Dim input As String = txt_M1_CarrierID.Text
-                    Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                    Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                    For Each tmp In matches
-                        Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M1tmpProducingTable)
-                        If r0 <> "OK" Then
-                            Panel_M1_Auth.Visible = False
-                            lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                            Exit Sub
-                        End If
-                    Next
+                    'Dim input As String = txt_M1_CarrierID.Text
+                    'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                    'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                    'For Each tmp In matches
+                    '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M1tmpProducingTable)
+                    '    If r0 <> "OK" Then
+                    '        Panel_M1_Auth.Visible = False
+                    '        lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                    '        Exit Sub
+                    '    End If
+                    'Next
 
                     'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
                     'If rtnCarrier <> "OK" Then
@@ -1123,7 +1123,9 @@ Public Class Form1
                                 If M1nowStatus = 5 Then
                                     Dim unused9 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M1nowStatus <> 8 Then
-                                    Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    'Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused4 = myPLC_Mitsubishi_M1.SetDevice("M60", 1) '切手動
+                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M1tmpRow.Count - 1
@@ -1357,17 +1359,17 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim input As String = txt_M2_CarrierID.Text
-                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                For Each tmp In matches
-                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M2tmpProducingTable)
-                    If r0 <> "OK" Then
-                        Panel_M2_Auth.Visible = False
-                        lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                        Exit Sub
-                    End If
-                Next
+                'Dim input As String = txt_M2_CarrierID.Text
+                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                'For Each tmp In matches
+                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M2tmpProducingTable)
+                '    If r0 <> "OK" Then
+                '        Panel_M2_Auth.Visible = False
+                '        lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                '        Exit Sub
+                '    End If
+                'Next
 
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
@@ -1542,7 +1544,9 @@ Public Class Form1
                                 If M2nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M2nowStatus <> 8 Then
-                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused4 = myPLC_Mitsubishi_M2.SetDevice("M60", 1) '切手動
+                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M2tmpRow.Count - 1
@@ -1776,17 +1780,17 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim input As String = txt_M3_CarrierID.Text
-                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                For Each tmp In matches
-                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M3tmpProducingTable)
-                    If r0 <> "OK" Then
-                        Panel_M3_Auth.Visible = False
-                        lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                        Exit Sub
-                    End If
-                Next
+                'Dim input As String = txt_M3_CarrierID.Text
+                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                'For Each tmp In matches
+                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M3tmpProducingTable)
+                '    If r0 <> "OK" Then
+                '        Panel_M3_Auth.Visible = False
+                '        lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                '        Exit Sub
+                '    End If
+                'Next
 
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
@@ -1961,7 +1965,9 @@ Public Class Form1
                                 If M3nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M3nowStatus <> 8 Then
-                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused4 = myPLC_Mitsubishi_M3.SetDevice("M60", 1) '切手動
+                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M3tmpRow.Count - 1
@@ -2195,17 +2201,17 @@ Public Class Form1
                 'End If
 
                 ''檢查Carrier
-                Dim input As String = txt_M4_CarrierID.Text
-                Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                For Each tmp In matches
-                    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M4tmpProducingTable)
-                    If r0 <> "OK" Then
-                        Panel_M4_Auth.Visible = False
-                        lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                        Exit Sub
-                    End If
-                Next
+                'Dim input As String = txt_M4_CarrierID.Text
+                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
+                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
+                'For Each tmp In matches
+                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M4tmpProducingTable)
+                '    If r0 <> "OK" Then
+                '        Panel_M4_Auth.Visible = False
+                '        lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
+                '        Exit Sub
+                '    End If
+                'Next
 
                 'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
                 'If rtnCarrier <> "OK" Then
@@ -2380,7 +2386,9 @@ Public Class Form1
                                 If M4nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
                                 ElseIf M4nowStatus <> 8 Then
-                                    Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
+                                    Dim unused4 = myPLC_Mitsubishi_M4.SetDevice("M60", 1) '切手動
+                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M4tmpRow.Count - 1
@@ -9839,5 +9847,36 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
 
         Return o
     End Function
+
+    ' 宣告一個 Timer
+    Private WithEvents delayTimer As New Timer() With {.Interval = 500, .Enabled = False}
+    ' 用來記錄最後觸發的 TextBox
+    Private lastTextBox As Windows.Forms.TextBox
+
+    ' 共用的 TextChanged 事件處理器
+    Private Sub TextBox_TextChanged(sender As Object, e As EventArgs) _
+        Handles txt_M1_CarrierID.TextChanged, txt_M2_CarrierID.TextChanged, txt_M3_CarrierID.TextChanged, txt_M4_CarrierID.TextChanged
+
+        ' 記錄是哪個 TextBox 觸發
+        lastTextBox = DirectCast(sender, Windows.Forms.TextBox)
+
+        ' 每次文字改變時，重新啟動 Timer
+        delayTimer.Stop()
+        delayTimer.Start()
+    End Sub
+
+    Private Sub delayTimer_Tick(sender As Object, e As EventArgs) Handles delayTimer.Tick
+        ' 停止 Timer，避免重複觸發
+        delayTimer.Stop()
+
+        ' 在字串最後加逗號（如果沒有的話）
+        If lastTextBox IsNot Nothing AndAlso
+           Not String.IsNullOrEmpty(lastTextBox.Text) AndAlso
+           Not lastTextBox.Text.EndsWith(",") Then
+
+            lastTextBox.Text &= ","
+            lastTextBox.SelectionStart = lastTextBox.Text.Length
+        End If
+    End Sub
 
 End Class
