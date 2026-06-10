@@ -928,25 +928,13 @@ Public Class Form1
                     '    Exit Sub
                     'End If
 
-                    ''檢查Carrier
-                    'Dim input As String = txt_M1_CarrierID.Text
-                    'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                    'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                    'For Each tmp In matches
-                    '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M1tmpProducingTable)
-                    '    If r0 <> "OK" Then
-                    '        Panel_M1_Auth.Visible = False
-                    '        lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                    '        Exit Sub
-                    '    End If
-                    'Next
-
-                    'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, M1tmpProducingTable)
-                    'If rtnCarrier <> "OK" Then
-                    '    Panel_M1_Auth.Visible = False
-                    '    lab_M1_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                    '    Exit Sub
-                    'End If
+                    ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
+                    Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M1tmpProducingTable)
+                    If rtnCarrier <> "OK" Then
+                        Panel_M1_Auth.Visible = False
+                        lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M1_CarrierID.Text}"
+                        Exit Sub
+                    End If
 
                     ''檢查混批
                     If isCrossLot(M1tmpProducingTable) Then
@@ -1358,25 +1346,13 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
-                ''檢查Carrier
-                'Dim input As String = txt_M2_CarrierID.Text
-                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                'For Each tmp In matches
-                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M2tmpProducingTable)
-                '    If r0 <> "OK" Then
-                '        Panel_M2_Auth.Visible = False
-                '        lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                '        Exit Sub
-                '    End If
-                'Next
-
-                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, M2tmpProducingTable)
-                'If rtnCarrier <> "OK" Then
-                '    Panel_M2_Auth.Visible = False
-                '    lab_M2_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                '    Exit Sub
-                'End If
+                ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M2tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M2_Auth.Visible = False
+                    lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M2_CarrierID.Text}"
+                    Exit Sub
+                End If
 
                 ''檢查混批
                 If isCrossLot(M2tmpProducingTable) Then
@@ -1779,25 +1755,13 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
-                ''檢查Carrier
-                'Dim input As String = txt_M3_CarrierID.Text
-                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                'For Each tmp In matches
-                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M3tmpProducingTable)
-                '    If r0 <> "OK" Then
-                '        Panel_M3_Auth.Visible = False
-                '        lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                '        Exit Sub
-                '    End If
-                'Next
-
-                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, M3tmpProducingTable)
-                'If rtnCarrier <> "OK" Then
-                '    Panel_M3_Auth.Visible = False
-                '    lab_M3_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                '    Exit Sub
-                'End If
+                ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M3tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M3_Auth.Visible = False
+                    lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M3_CarrierID.Text}"
+                    Exit Sub
+                End If
 
                 ''檢查混批
                 If isCrossLot(M3tmpProducingTable) Then
@@ -2200,25 +2164,13 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
-                ''檢查Carrier
-                'Dim input As String = txt_M4_CarrierID.Text
-                'Dim pattern As String = "(RX\d+|DX\d+)" ' 定義正則表達式模式 
-                'Dim matches As MatchCollection = Regex.Matches(input, pattern) ' 使用 Regex.Matches 找出符合的字串 
-                'For Each tmp In matches
-                '    Dim r0 = myUtmcWebService.webserviceCheckCarrier(tmp.Value, M4tmpProducingTable)
-                '    If r0 <> "OK" Then
-                '        Panel_M4_Auth.Visible = False
-                '        lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{r0} {tmp.Value}"
-                '        Exit Sub
-                '    End If
-                'Next
-
-                'Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, M4tmpProducingTable)
-                'If rtnCarrier <> "OK" Then
-                '    Panel_M4_Auth.Visible = False
-                '    lab_M4_CheckInResult.Text = "ARMS_CheckCarrier NG:" & rtnCarrier
-                '    Exit Sub
-                'End If
+                ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M4tmpProducingTable)
+                If rtnCarrier <> "OK" Then
+                    Panel_M4_Auth.Visible = False
+                    lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M4_CarrierID.Text}"
+                    Exit Sub
+                End If
 
                 ''檢查混批
                 If isCrossLot(M4tmpProducingTable) Then

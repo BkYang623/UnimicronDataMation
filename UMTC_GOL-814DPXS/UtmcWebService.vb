@@ -1,4 +1,5 @@
-﻿Imports log4net
+﻿Imports System.Text.RegularExpressions
+Imports log4net
 Imports Microsoft.VisualBasic.Logging
 
 Public Class UtmcWebService
@@ -387,26 +388,64 @@ Public Class UtmcWebService
         Next
     End Sub
 
-    Public Function webserviceCheckCarrier(carrierID As String, tmpProducingTable As DataTable) As String
+    'Public Function webserviceCheckCarrier(carrierID As String, tmpProducingTable As DataTable) As String
+    '    '一次把txt裡面的送出去, 不拆逗號, 等IT回覆
+    '    Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient
+    '    Dim rtn_read2 = String.Empty
+    '    If tmpProducingTable.Rows.Count > 0 Then
+    '        myTextLogger.Info($"webserviceCheckCarrier CarrierID:{carrierID}")
+    '        If carrierID.StartsWith("RX") Or carrierID.StartsWith("DX") Then
+    '            For i = 0 To tmpProducingTable.Rows.Count - 1
+    '                If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains(carrierID) Then
+    '                    myTextLogger.Info($"CarrierID:{carrierID} == {tmpProducingTable.Rows(i).Item("CarrierID").ToString}")
+    '                    rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
+    '                                                         tmpProducingTable.Rows(i).Item("LotNo"),
+    '                                                         carrierID,'tmpProducingTable.Rows(i).Item("CarrierID"),
+    '                                                         tmpProducingTable.Rows(i).Item("InputPiece"))
+    '                    If rtn_read2 <> "OK" Then
+    '                        Exit For
+    '                    End If
+    '                End If
+    '            Next
+    '        End If
+    '    End If
+
+    '    Return rtn_read2
+    'End Function
+
+    Public Function webserviceCheckCarrier(carrierID As String, IsMatchStartWith As String, tmpProducingTable As DataTable) As String
         Dim xml_WS_QuerySql As New ServiceReference4.Service1SoapClient
         Dim rtn_read2 = String.Empty
-        If tmpProducingTable.Rows.Count > 0 Then
-            myTextLogger.Info($"webserviceCheckCarrier CarrierID:{carrierID}")
-            If carrierID.StartsWith("RX") Or carrierID.StartsWith("DX") Then
-                For i = 0 To tmpProducingTable.Rows.Count - 1
-                    If tmpProducingTable.Rows(i).Item("CarrierID").ToString.Contains(carrierID) Then
-                        myTextLogger.Info($"CarrierID:{carrierID} == {tmpProducingTable.Rows(i).Item("CarrierID").ToString}")
-                        rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(i).Item("CheckinMachineNo"),
-                                                             tmpProducingTable.Rows(i).Item("LotNo"),
-                                                             carrierID,'tmpProducingTable.Rows(i).Item("CarrierID"),
-                                                             tmpProducingTable.Rows(i).Item("InputPiece"))
-                        If rtn_read2 <> "OK" Then
-                            Exit For
-                        End If
-                    End If
-                Next
-            End If
+        Dim Input As String = carrierID
+
+        ' 去掉尾端逗號
+        If Input.EndsWith(",") Then
+            Input = Input.TrimEnd(","c)
         End If
+
+        ' 以逗號分割字串
+        Dim carriers() As String = Input.Split(","c)
+
+        For Each carrier As String In carriers
+            ' 檢查是否符合 RX|DX|R4X|C2A|RZ
+            If Not Regex.IsMatch(carrier, IsMatchStartWith) Then '"^(RX|DX|R4X|C2A|RZ)"
+                myTextLogger.Info($"Carrier 格式錯誤: {carrier}")
+                Return $"Carrier 格式錯誤: {carrier}"
+                Exit Function
+            End If
+        Next
+
+        myTextLogger.Info($"webserviceCheckCarrier CarrierID:{carrierID}")
+        If tmpProducingTable.Rows.Count = 0 Then
+            myTextLogger.Info($"webserviceCheckCarrier tmpProducingTable is empty.")
+            Return "生產列表沒有加入 tmpProducingTable is empty."
+            Exit Function
+        End If
+
+        rtn_read2 = xml_WS_QuerySql.ARMS_CheckCarrier(tmpProducingTable.Rows(0).Item("CheckinMachineNo"),
+                                                     tmpProducingTable.Rows(0).Item("LotNo"),
+                                                     carrierID,
+                                                     tmpProducingTable.Rows(0).Item("InputPiece"))
 
         Return rtn_read2
     End Function
