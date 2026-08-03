@@ -4,6 +4,7 @@ Imports System.ServiceModel
 Imports System.Text
 Imports System.Text.RegularExpressions
 Imports log4net
+Imports Microsoft.VisualBasic.Logging
 
 Public Class Form1
 
@@ -73,7 +74,7 @@ Public Class Form1
     Private D700RpListResult As Short()
     Private D700Item1, D700Item2, D700Item3, D700Item4, D700Item5, D700Item6, D700Item7, D700Item8, D700Item9 As String
     Private RpCount, RpSpacing, RpNameMaxLength, RpSection, RpName, SectionSpacing, TargetTemperature _
-            , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode As Integer
+            , ThermostaticTemperature, ThermostaticTime, ColdingTime, UseSection, RpTableSort, N2Mode, RpO2Percent, RpO2Ppm As Integer
     Private TemperatureMagnify, TimeMagnify As Double
     Private RpNumber, RpSelected, PlcSelected As String
     Private TmpRpIndex As Short
@@ -902,7 +903,7 @@ Public Class Form1
         Panel_M1_Auth.Visible = False
     End Sub
 
-    Private Sub btn_M1_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M1_cmd_Auth.Click
+    Private Async Sub btn_M1_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M1_cmd_Auth.Click
         btn_M1_cmd_Auth.Enabled = False
         ReDim M1tmpRow(M1tmpProducingTable.Rows.Count - 1)
         ReDim M1RecipeEQstate(M1tmpRow.Count - 1)
@@ -929,7 +930,7 @@ Public Class Form1
                     'End If
 
                     ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
-                    Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M1tmpProducingTable)
+                    Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M1tmpProducingTable)
                     If rtnCarrier <> "OK" Then
                         Panel_M1_Auth.Visible = False
                         lab_M1_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M1_CarrierID.Text}"
@@ -950,6 +951,7 @@ Public Class Form1
                         tmpFirstCurrPoc = txt_M1_procCode.Text.Split("'")
 
                         For i = 0 To M1tmpRow.Count - 1
+                            Await Task.Delay(TimeSpan.FromSeconds(1))
                             '取得Recipe
                             Dim rtn_TypeName As String = Nothing
 
@@ -986,6 +988,7 @@ Public Class Form1
                     Else
                         isVisualLotM1 = False
                         For i = 0 To M1tmpRow.Count - 1
+                            Await Task.Delay(TimeSpan.FromSeconds(1))
                             '取得CurrProc
                             Dim rtn_WIPinfo As DataSet
                             rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M1tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M1tmpRow(i).Item("LotNo").Remove(0, 14))
@@ -1110,10 +1113,6 @@ Public Class Form1
                             If myPLC_Mitsubishi_M1.CommLineOpen = True Then
                                 If M1nowStatus = 5 Then
                                     Dim unused9 = MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M1nowStatus <> 8 Then
-                                    'Dim unused8 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                    Dim unused4 = myPLC_Mitsubishi_M1.SetDevice("M60", 1) '切手動
-                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M1tmpRow.Count - 1
@@ -1139,6 +1138,10 @@ Public Class Form1
                                     '    Panel_M1_Auth.Visible = False
                                     '    Exit Sub
                                     'End If
+                                    If M1nowStatus <> 8 Then
+                                        Dim unused4 = myPLC_Mitsubishi_M1.SetDevice("M60", 1) '切手動
+                                        myTextLogger.Info("請把機台設定為手動狀態.")
+                                    End If
 
                                     RecordRecipeToLogfile(M1dtRecipe)
 
@@ -1206,10 +1209,26 @@ Public Class Form1
             End If
 
             Panel_M1_Auth.Visible = False
-
         End If
+
         isVisualLotM1 = False
         btn_M1_cmd_Auth.Enabled = True
+
+        '10秒後再檢查一次Checkin
+        Await Task.Delay(TimeSpan.FromSeconds(10))
+        If M1CheckInSW Then
+            If M1tmpRow.Count > 0 Then
+                For i = 0 To M1tmpRow.Count - 1
+                    Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
+                    Dim rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M1tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0)
+                    If rtn_WIPinfo.Tables(0).Rows(0).Item("status") = "MoveIn" Then
+                        Dim rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M1tmpRow(i).Item("Operator"), M1tmpRow(i).Item("PartNo"), M1tmpRow(i).Item("LotNo"),
+                                                                        M1tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M1ReportCH, M1ProcName, txt_M1_procCode.Text)
+                        myTextLogger.Info($"DO ARMS_CheckIn btn_M1_cmd_Auth. {rtn_checkInOK}")
+                    End If
+                Next
+            End If
+        End If
     End Sub
 
     Private Sub btn_M1_Clean_Click(sender As Object, e As EventArgs) Handles btn_M1_Clean.Click
@@ -1324,7 +1343,7 @@ Public Class Form1
         Panel_M2_Auth.Visible = False
     End Sub
 
-    Private Sub btn_M2_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M2_cmd_Auth.Click
+    Private Async Sub btn_M2_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M2_cmd_Auth.Click
         btn_M2_cmd_Auth.Enabled = False
         ReDim M2tmpRow(M2tmpProducingTable.Rows.Count - 1)
         ReDim M2RecipeEQstate(M2tmpRow.Count - 1)
@@ -1347,7 +1366,7 @@ Public Class Form1
                 'End If
 
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M2tmpProducingTable)
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M2tmpProducingTable)
                 If rtnCarrier <> "OK" Then
                     Panel_M2_Auth.Visible = False
                     lab_M2_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M2_CarrierID.Text}"
@@ -1369,6 +1388,7 @@ Public Class Form1
                     tmpFirstCurrPoc = txt_M2_procCode.Text.Split("'")
 
                     For i = 0 To M2tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M2tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(1).Item("MachineNo"), M2machimeName + "_" + M2ReportCH, False,
@@ -1401,6 +1421,7 @@ Public Class Form1
                 Else
                     isVisualLotM2 = False
                     For i = 0 To M2tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
                         rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M2tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M2tmpRow(i).Item("LotNo").Remove(0, 14))
@@ -1519,10 +1540,6 @@ Public Class Form1
                             If myPLC_Mitsubishi_M2.CommLineOpen = True Then
                                 If M2nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M2nowStatus <> 8 Then
-                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                    Dim unused4 = myPLC_Mitsubishi_M2.SetDevice("M60", 1) '切手動
-                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M2tmpRow.Count - 1
@@ -1548,6 +1565,10 @@ Public Class Form1
                                     '    Panel_M2_Auth.Visible = False
                                     '    Exit Sub
                                     'End If
+                                    If M2nowStatus <> 8 Then
+                                        Dim unused4 = myPLC_Mitsubishi_M2.SetDevice("M60", 1) '切手動
+                                        myTextLogger.Info("請把機台設定為手動狀態.")
+                                    End If
 
                                     RecordRecipeToLogfile(M2dtRecipe)
 
@@ -1616,8 +1637,25 @@ Public Class Form1
             Panel_M2_Auth.Visible = False
 
         End If
+
         isVisualLotM2 = False
         btn_M2_cmd_Auth.Enabled = True
+
+        '10秒後再檢查一次Checkin
+        Await Task.Delay(TimeSpan.FromSeconds(10))
+        If M2CheckInSW Then
+            If M2tmpRow.Count > 0 Then
+                For i = 0 To M2tmpRow.Count - 1
+                    Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
+                    Dim rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M2tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0)
+                    If rtn_WIPinfo.Tables(0).Rows(0).Item("status") = "MoveIn" Then
+                        Dim rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M2tmpRow(i).Item("Operator"), M2tmpRow(i).Item("PartNo"), M2tmpRow(i).Item("LotNo"),
+                                                                        M2tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M2ReportCH, M2ProcName, txt_M2_procCode.Text)
+                        myTextLogger.Info($"DO ARMS_CheckIn btn_M2_cmd_Auth. {rtn_checkInOK}")
+                    End If
+                Next
+            End If
+        End If
     End Sub
 
     Private Sub btn_M2_Clean_Click(sender As Object, e As EventArgs) Handles btn_M2_Clean.Click
@@ -1733,7 +1771,7 @@ Public Class Form1
         Panel_M3_Auth.Visible = False
     End Sub
 
-    Private Sub btn_M3_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M3_cmd_Auth.Click
+    Private Async Sub btn_M3_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M3_cmd_Auth.Click
         btn_M3_cmd_Auth.Enabled = False
         ReDim M3tmpRow(M3tmpProducingTable.Rows.Count - 1)
         ReDim M3RecipeEQstate(M3tmpRow.Count - 1)
@@ -1756,7 +1794,7 @@ Public Class Form1
                 'End If
 
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M3tmpProducingTable)
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M3tmpProducingTable)
                 If rtnCarrier <> "OK" Then
                     Panel_M3_Auth.Visible = False
                     lab_M3_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M3_CarrierID.Text}"
@@ -1778,6 +1816,7 @@ Public Class Form1
                     tmpFirstCurrPoc = txt_M3_procCode.Text.Split("'")
 
                     For i = 0 To M3tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M3tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(2).Item("MachineNo"), M3machimeName + "_" + M3ReportCH, False,
@@ -1810,6 +1849,7 @@ Public Class Form1
                 Else
                     isVisualLotM3 = False
                     For i = 0 To M3tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
                         rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M3tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M3tmpRow(i).Item("LotNo").Remove(0, 14))
@@ -1928,10 +1968,6 @@ Public Class Form1
                             If myPLC_Mitsubishi_M3.CommLineOpen = True Then
                                 If M3nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M3nowStatus <> 8 Then
-                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                    Dim unused4 = myPLC_Mitsubishi_M3.SetDevice("M60", 1) '切手動
-                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M3tmpRow.Count - 1
@@ -1957,6 +1993,10 @@ Public Class Form1
                                     '    Panel_M3_Auth.Visible = False
                                     '    Exit Sub
                                     'End If
+                                    If M3nowStatus <> 8 Then
+                                        Dim unused4 = myPLC_Mitsubishi_M3.SetDevice("M60", 1) '切手動
+                                        myTextLogger.Info("請把機台設定為手動狀態.")
+                                    End If
 
                                     RecordRecipeToLogfile(M3dtRecipe)
 
@@ -2025,8 +2065,25 @@ Public Class Form1
             Panel_M3_Auth.Visible = False
 
         End If
+
         isVisualLotM3 = False
         btn_M3_cmd_Auth.Enabled = True
+
+        '10秒後再檢查一次Checkin
+        Await Task.Delay(TimeSpan.FromSeconds(10))
+        If M3CheckInSW Then
+            If M3tmpRow.Count > 0 Then
+                For i = 0 To M3tmpRow.Count - 1
+                    Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
+                    Dim rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M3tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0)
+                    If rtn_WIPinfo.Tables(0).Rows(0).Item("status") = "MoveIn" Then
+                        Dim rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M3tmpRow(i).Item("Operator"), M3tmpRow(i).Item("PartNo"), M3tmpRow(i).Item("LotNo"),
+                                                                        M3tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M3ReportCH, M3ProcName, txt_M3_procCode.Text)
+                        myTextLogger.Info($"DO ARMS_CheckIn btn_M3_cmd_Auth. {rtn_checkInOK}")
+                    End If
+                Next
+            End If
+        End If
     End Sub
 
     Private Sub btn_M3_Clean_Click(sender As Object, e As EventArgs) Handles btn_M3_Clean.Click
@@ -2142,7 +2199,7 @@ Public Class Form1
         Panel_M4_Auth.Visible = False
     End Sub
 
-    Private Sub btn_M4_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M4_cmd_Auth.Click
+    Private Async Sub btn_M4_cmd_Auth_Click(sender As Object, e As EventArgs) Handles btn_M4_cmd_Auth.Click
         btn_M4_cmd_Auth.Enabled = False
         ReDim M4tmpRow(M4tmpProducingTable.Rows.Count - 1)
         ReDim M4RecipeEQstate(M4tmpRow.Count - 1)
@@ -2165,7 +2222,7 @@ Public Class Form1
                 'End If
 
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
-                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ)", M4tmpProducingTable)
+                Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M4tmpProducingTable)
                 If rtnCarrier <> "OK" Then
                     Panel_M4_Auth.Visible = False
                     lab_M4_CheckInResult.Text = $"ARMS_CheckCarrier NG:{rtnCarrier} {txt_M4_CarrierID.Text}"
@@ -2187,6 +2244,7 @@ Public Class Form1
                     tmpFirstCurrPoc = txt_M4_procCode.Text.Split("'")
 
                     For i = 0 To M4tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))
                         RecipeSpec = RecipeService_WS_Baking.CheckExperimentLotAndGetRecipeSpec(M4tmpRow(i).Item("LotNo").Substring(0, 14),
                                                     0, tmpFirstCurrPoc(1),
                                                     dtMachineSetting.Rows(3).Item("MachineNo"), M4machimeName + "_" + M4ReportCH, False,
@@ -2219,6 +2277,7 @@ Public Class Form1
                 Else
                     isVisualLotM4 = False
                     For i = 0 To M4tmpRow.Count - 1
+                        Await Task.Delay(TimeSpan.FromSeconds(1))
                         '取得CurrProc
                         Dim rtn_WIPinfo As DataSet
                         rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M4tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0) '群策層別強制0 CInt(M4tmpRow(i).Item("LotNo").Remove(0, 14))
@@ -2337,10 +2396,6 @@ Public Class Form1
                             If myPLC_Mitsubishi_M4.CommLineOpen = True Then
                                 If M4nowStatus = 5 Then
                                     Dim unused10 = MsgBox("機台生產中不可設定配方.", 16, "警告")
-                                ElseIf M4nowStatus <> 8 Then
-                                    'Dim unused9 = MsgBox("請把機台設定為手動狀態." & vbCrLf & "Machine state set manual.", 16, "警告")
-                                    Dim unused4 = myPLC_Mitsubishi_M4.SetDevice("M60", 1) '切手動
-                                    myTextLogger.Info("請把機台設定為手動狀態.")
                                 Else
                                     '2020/07/18群策孫婷婷要求移除
                                     'For i = 0 To M4tmpRow.Count - 1
@@ -2366,6 +2421,10 @@ Public Class Form1
                                     '    Panel_M4_Auth.Visible = False
                                     '    Exit Sub
                                     'End If
+                                    If M4nowStatus <> 8 Then
+                                        Dim unused4 = myPLC_Mitsubishi_M4.SetDevice("M60", 1) '切手動
+                                        myTextLogger.Info("請把機台設定為手動狀態.")
+                                    End If
 
                                     RecordRecipeToLogfile(M4dtRecipe)
 
@@ -2434,8 +2493,25 @@ Public Class Form1
             Panel_M4_Auth.Visible = False
 
         End If
+
         isVisualLotM4 = False
         btn_M4_cmd_Auth.Enabled = True
+
+        '10秒後再檢查一次Checkin
+        Await Task.Delay(TimeSpan.FromSeconds(10))
+        If M4CheckInSW Then
+            If M4tmpRow.Count > 0 Then
+                For i = 0 To M4tmpRow.Count - 1
+                    Await Task.Delay(TimeSpan.FromSeconds(1))  ' 非同步延遲，不會卡 UI
+                    Dim rtn_WIPinfo = RecipeService_WS_QuerySql.ARMS_WIPinfo(M4tmpRow(i).Item("LotNo").Substring(0, 14).ToString, 0)
+                    If rtn_WIPinfo.Tables(0).Rows(0).Item("status") = "MoveIn" Then
+                        Dim rtn_checkInOK = myUtmcWebService.webserviceCheckIn(M4tmpRow(i).Item("Operator"), M4tmpRow(i).Item("PartNo"), M4tmpRow(i).Item("LotNo"),
+                                                                        M4tmpRow(i).Item("CheckinMachineNo"), dtFormName.Rows(0).Item("SetName"), M4ReportCH, M4ProcName, txt_M4_procCode.Text)
+                        myTextLogger.Info($"DO ARMS_CheckIn btn_M4_cmd_Auth. {rtn_checkInOK}")
+                    End If
+                Next
+            End If
+        End If
     End Sub
 
     Private Sub btn_M4_Clean_Click(sender As Object, e As EventArgs) Handles btn_M4_Clean.Click
@@ -9214,6 +9290,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
         PlcSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(16)
         N2Mode = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(17)
+        RpO2Percent = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(18)
+        RpO2Ppm = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(19)
 
         If RpTableSort = 0 Then
             For i = 0 To RpCount - 1
@@ -9221,7 +9299,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
-
+                tmpEqpRpList.Add("D" & (RpO2Percent + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (RpO2Ppm + (i * RpSpacing)))
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
                     tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
@@ -9239,7 +9318,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 Dim unused9 = dt.Columns.Add("TargetTemperature")
                 Dim unused8 = dt.Columns.Add("ThermostaticTemperature")
                 Dim unused7 = dt.Columns.Add("ThermostaticTime")
-
+                Dim unused6 = dt.Columns.Add("RpO2Percent")
+                Dim unused5 = dt.Columns.Add("RpO2Ppm")
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
                     If j = 0 Then
@@ -9247,6 +9327,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                         dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
                         dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
                         dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+                        dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                        dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
@@ -9267,6 +9349,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (RpO2Percent + (i * RpSpacing)))
+                tmpEqpRpList.Add("D" & (RpO2Ppm + (i * RpSpacing)))
 
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + j)))
@@ -9289,6 +9373,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 Dim unused2 = dt.Columns.Add("TargetTemperature")
                 Dim unused1 = dt.Columns.Add("ThermostaticTemperature")
                 Dim unused = dt.Columns.Add("ThermostaticTime")
+                Dim unused61 = dt.Columns.Add("RpO2Percent")
+                Dim unused52 = dt.Columns.Add("RpO2Ppm")
 
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
@@ -9297,6 +9383,8 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                         dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
                         dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
                         dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+                        dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                        dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
@@ -9329,11 +9417,15 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 2))
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Percent") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Ppm") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 5))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Percent") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Ppm") = ""
                     End If
 
                     dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 4))
@@ -9352,11 +9444,15 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 1))
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 2))
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Percent") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Ppm") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 5))
                     Else
                         dsMachineRp.Tables(i).Rows(j).Item("RpName") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("ColdingTime") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("UseSection") = ""
                         dsMachineRp.Tables(i).Rows(j).Item("N2Mode") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Percent") = ""
+                        dsMachineRp.Tables(i).Rows(j).Item("RpO2Ppm") = ""
                     End If
 
                     dsMachineRp.Tables(i).Rows(j).Item("TargetTemperature") = tmpEqpRpListResult((tmpEqpRpList.Count / RpCount * i) + (j + 4))
@@ -9451,6 +9547,55 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             myTextLogger.Info("配方比對異常:" + WebRpName + " ,機台無此配方名稱")
             Return -1
         End If
+
+        ' Compare 含氧量設定
+        Dim webValue As String = WebRpTable.Rows(0).Item("含氧量%").ToString
+
+        ' MachineRp 的含氧量設定 = O2Percent + O2Ppm
+        Dim o2Percent As Double = Convert.ToDouble(MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("O2Percent") * 10000)
+        Dim o2Ppm As Double = Convert.ToDouble(MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("O2Ppm"))
+        Dim machineValue As Double = o2Percent + o2Ppm
+
+        Dim resultO2 As Integer = If(WebRpTable.Columns.Contains("含氧量%"), 1, 0)
+
+        If resultO2 = 1 Then
+            ' 比對 MachineRp 計算值 vs WebRpTable 值
+            If machineValue.ToString() <> webValue Then
+                myTextLogger.Info("含氧量設定比對異常:" + WebRpName + ":" + webValue + " " +
+                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+                          machineValue.ToString() + " ,含氧量設定比對不合")
+
+                ' 在 MessageBox 顯示兩邊的數值
+                MessageBox.Show(WebRpName + " ,含氧量設定比對異常" +
+                        vbCrLf + "WebRpTable 值: " + webValue +
+                        vbCrLf + "MachineRp 值(O2Percent+O2Ppm): " + machineValue.ToString(),
+                        "配方比對異常", MessageBoxButtons.OK)
+
+                Return -1
+            End If
+        Else
+            'output = 0
+        End If
+
+        ''Compare 含氧量設定
+        'Dim webValue As String = WebRpTable.Rows(0).Item("含氧量設定").ToString
+        'Dim machineValue As String = MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString
+        'Dim resultO2 As Integer = If(WebRpTable.Columns.Contains("含氧量設定"), 1, 0)
+        'If resultO2 = 1 Then
+        '    If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString <> WebRpTable.Rows(0).Item("含氧量設定").ToString Then
+        '        myTextLogger.Info("含氧量設定比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("含氧量設定").ToString + " " +
+        '                      MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+        '                      MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString + " ,含氧量設定比對不合")
+        '        ' 在 MessageBox 顯示兩邊的數值
+        '        MessageBox.Show(WebRpName + " ,含氧量設定比對異常" +
+        '                vbCrLf + "WebRpTable 值: " + webValue +
+        '                vbCrLf + "MachineRp 值: " + machineValue,
+        '                "配方比對異常", MessageBoxButtons.OK)
+        '        Return -1
+        '    End If
+        'Else
+        '    'output = 0
+        'End If
 
         'Compare N2Mode
         Dim result As Integer = If(WebRpTable.Columns.Contains("模式"), 1, 0)
@@ -9800,28 +9945,55 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         Return o
     End Function
 
-    ' 宣告一個 Timer
+    ' 第一個 Timer：補逗號（保持原本命名）
     Private WithEvents delayTimer As New Timer() With {.Interval = 500, .Enabled = False}
-    ' 用來記錄最後觸發的 TextBox
+
+    ' 第二個 Timer：檢查字串長度
+    Private WithEvents lengthTimer As New Timer() With {.Interval = 200, .Enabled = False}
+
+    ' 記錄最後觸發的 TextBox
     Private lastTextBox As Windows.Forms.TextBox
 
-    ' 共用的 TextChanged 事件處理器
+    ' 共用 TextChanged 事件
     Private Sub TextBox_TextChanged(sender As Object, e As EventArgs) _
-        Handles txt_M1_CarrierID.TextChanged, txt_M2_CarrierID.TextChanged, txt_M3_CarrierID.TextChanged, txt_M4_CarrierID.TextChanged
+        Handles txt_M1_CarrierID.TextChanged, txt_M2_CarrierID.TextChanged, txt_M3_CarrierID.TextChanged, txt_M4_CarrierID.TextChanged,
+        txt_M1_Door2DCode.TextChanged, txt_M2_Door2DCode.TextChanged, txt_M3_Door2DCode.TextChanged, txt_M4_Door2DCode.TextChanged,
+        txt_M1_批號.TextChanged, txt_M2_批號.TextChanged, txt_M3_批號.TextChanged, txt_M4_批號.TextChanged,
+        txt_M1_料號.TextChanged, txt_M2_料號.TextChanged, txt_M3_料號.TextChanged, txt_M4_料號.TextChanged
 
-        ' 記錄是哪個 TextBox 觸發
         lastTextBox = DirectCast(sender, Windows.Forms.TextBox)
 
-        ' 每次文字改變時，重新啟動 Timer
-        delayTimer.Stop()
-        delayTimer.Start()
+        ' 判斷是哪個 TextBox
+        If lastTextBox Is txt_M1_Door2DCode OrElse
+           lastTextBox Is txt_M2_Door2DCode OrElse
+           lastTextBox Is txt_M3_Door2DCode OrElse
+           lastTextBox Is txt_M4_Door2DCode OrElse
+           lastTextBox Is txt_M1_批號 OrElse
+           lastTextBox Is txt_M2_批號 OrElse
+           lastTextBox Is txt_M3_批號 OrElse
+           lastTextBox Is txt_M4_批號 OrElse
+           lastTextBox Is txt_M1_料號 OrElse
+           lastTextBox Is txt_M2_料號 OrElse
+           lastTextBox Is txt_M3_料號 OrElse
+           lastTextBox Is txt_M4_料號 Then
+
+            ' 只啟動 lengthTimer
+            lengthTimer.Stop()
+            lengthTimer.Start()
+        Else
+            ' 其他 TextBox 同時啟動 delayTimer 和 lengthTimer
+            delayTimer.Stop()
+            delayTimer.Start()
+
+            lengthTimer.Stop()
+            lengthTimer.Start()
+        End If
     End Sub
 
+    ' 第一個 Timer：補逗號
     Private Sub delayTimer_Tick(sender As Object, e As EventArgs) Handles delayTimer.Tick
-        ' 停止 Timer，避免重複觸發
         delayTimer.Stop()
 
-        ' 在字串最後加逗號（如果沒有的話）
         If lastTextBox IsNot Nothing AndAlso
            Not String.IsNullOrEmpty(lastTextBox.Text) AndAlso
            Not lastTextBox.Text.EndsWith(",") Then
@@ -9831,4 +10003,37 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         End If
     End Sub
 
+    ' 第二個 Timer：檢查字串長度
+    Private Sub lengthTimer_Tick(sender As Object, e As EventArgs) Handles lengthTimer.Tick
+        lengthTimer.Stop()
+
+        If lastTextBox IsNot Nothing AndAlso lastTextBox.Text.Length < 5 Then
+            lastTextBox.Text = String.Empty
+        End If
+    End Sub
+
+    ' 共用 KeyDown 事件，阻止 Ctrl+V
+    Private Sub TextBox_KeyDown(sender As Object, e As KeyEventArgs) _
+    Handles txt_M1_CarrierID.KeyDown, txt_M2_CarrierID.KeyDown, txt_M3_CarrierID.KeyDown, txt_M4_CarrierID.KeyDown
+
+        If e.Control AndAlso e.KeyCode = Keys.V Then
+            e.SuppressKeyPress = True
+        End If
+    End Sub
+
+    ' 共用 KeyPress 事件，阻止 Shift+Insert
+    Private Sub TextBox_KeyPress(sender As Object, e As KeyPressEventArgs) _
+    Handles txt_M1_CarrierID.KeyPress, txt_M2_CarrierID.KeyPress, txt_M3_CarrierID.KeyPress, txt_M4_CarrierID.KeyPress
+
+        If e.KeyChar = ChrW(22) Then ' ASCII 22 = Ctrl+V
+            e.Handled = True
+        End If
+    End Sub
+
+    ' 禁止滑鼠右鍵貼上
+    Private Sub TextBox_ContextMenuStripChanged(sender As Object, e As EventArgs) _
+    Handles txt_M1_CarrierID.ContextMenuStripChanged, txt_M2_CarrierID.ContextMenuStripChanged, txt_M3_CarrierID.ContextMenuStripChanged, txt_M4_CarrierID.ContextMenuStripChanged
+
+        DirectCast(sender, TextBox).ContextMenuStrip = New ContextMenuStrip() ' 空白選單
+    End Sub
 End Class
