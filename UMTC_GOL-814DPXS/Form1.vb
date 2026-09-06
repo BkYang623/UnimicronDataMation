@@ -9722,8 +9722,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             ' 比對 MachineRp 計算值 vs WebRpTable 值
             If machineValue.ToString() <> webValue Then
 
-                myTextLogger.Info(
-            "含氧量設定比對異常:" + WebRpName + ":" + webValue + " " +
+                myTextLogger.Info("含氧量設定比對異常:" + WebRpName + ":" + webValue + " " +
             MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
             machineValue.ToString() + " ,含氧量設定比對不合")
 
@@ -9732,8 +9731,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             WebRpName + " ,含氧量設定比對異常" +
             vbCrLf + "WebRpTable 值: " + webValue +
             vbCrLf + "MachineRp 值(O2Percent+O2Ppm): " + machineValue.ToString(),
-            "配方比對異常",
-            MessageBoxButtons.OK)
+            "配方比對異常", MessageBoxButtons.OK)
 
                 Return -1
             End If
