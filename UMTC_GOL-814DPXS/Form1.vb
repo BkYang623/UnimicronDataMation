@@ -929,6 +929,8 @@ Public Class Form1
                     '    Exit Sub
                     'End If
 
+                    ' 移除字串最後面的逗號
+                    txt_M1_CarrierID.Text = txt_M1_CarrierID.Text.TrimEnd(","c)
                     ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
                     Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M1_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M1tmpProducingTable)
                     If rtnCarrier <> "OK" Then
@@ -1365,6 +1367,8 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
+                ' 移除字串最後面的逗號
+                txt_M2_CarrierID.Text = txt_M2_CarrierID.Text.TrimEnd(","c)
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
                 Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M2_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M2tmpProducingTable)
                 If rtnCarrier <> "OK" Then
@@ -1793,6 +1797,8 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
+                ' 移除字串最後面的逗號
+                txt_M3_CarrierID.Text = txt_M3_CarrierID.Text.TrimEnd(","c)
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
                 Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M3_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M3tmpProducingTable)
                 If rtnCarrier <> "OK" Then
@@ -2221,6 +2227,8 @@ Public Class Form1
                 '    Exit Sub
                 'End If
 
+                ' 移除字串最後面的逗號
+                txt_M4_CarrierID.Text = txt_M4_CarrierID.Text.TrimEnd(","c)
                 ' 檢查Carrier 如果全部符合，再呼叫 WebService 檢查
                 Dim rtnCarrier = myUtmcWebService.webserviceCheckCarrier(txt_M4_CarrierID.Text, "^(RX|DX|R4X|C2A|RZ|000)", M4tmpProducingTable)
                 If rtnCarrier <> "OK" Then
@@ -9272,6 +9280,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
         tmpEqpRpList.Clear()
         dsMachineRp.Tables.Clear()
         Dim unused14 = dsDefaultConfig.ReadXml(xmlDefaultConfig)
+
         RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
         RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
         RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(2))
@@ -9301,6 +9310,7 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (RpO2Percent + (i * RpSpacing)))
                 tmpEqpRpList.Add("D" & (RpO2Ppm + (i * RpSpacing)))
+
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
                     tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
@@ -9320,29 +9330,33 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 Dim unused7 = dt.Columns.Add("ThermostaticTime")
                 Dim unused6 = dt.Columns.Add("RpO2Percent")
                 Dim unused5 = dt.Columns.Add("RpO2Ppm")
+                Dim recipeOffset As Integer = (tmpEqpRpList.Count / RpCount) * i
+
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
+
                     If j = 0 Then
-                        dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
-                        dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
-                        dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
-                        dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
-                        dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
-                        dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
+                        dr("RpName") = tmpEqpRpList(recipeOffset + 0)
+                        dr("ColdingTime") = tmpEqpRpList(recipeOffset + 1)
+                        dr("UseSection") = tmpEqpRpList(recipeOffset + 2)
+                        dr("N2Mode") = tmpEqpRpList(recipeOffset + 3)
+                        dr("RpO2Percent") = tmpEqpRpList(recipeOffset + 4)
+                        dr("RpO2Ppm") = tmpEqpRpList(recipeOffset + 5)
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 4))
-                    dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 5))
-                    dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 6))
-
+                    dr("TargetTemperature") = tmpEqpRpList(recipeOffset + ((j * 3) + 6))
+                    dr("ThermostaticTemperature") = tmpEqpRpList(recipeOffset + ((j * 3) + 7))
+                    dr("ThermostaticTime") = tmpEqpRpList(recipeOffset + ((j * 3) + 8))
                     dt.Rows.Add(dr)
                 Next
+
                 dsMachineRp.Tables.Add(dt)
             Next
+
         Else
             For i = 0 To RpCount - 1
                 tmpEqpRpList.Add("D" & (RpName + (i * RpSpacing)))
@@ -9355,11 +9369,13 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 For j = 0 To RpSection - 1
                     tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + j)))
                 Next
+
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
+                    tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + j)))
                 Next
+
                 For j = 0 To RpSection - 1
-                    tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
+                    tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + j)))
                 Next
             Next
 
@@ -9375,33 +9391,173 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
                 Dim unused = dt.Columns.Add("ThermostaticTime")
                 Dim unused61 = dt.Columns.Add("RpO2Percent")
                 Dim unused52 = dt.Columns.Add("RpO2Ppm")
+                Dim recipeOffset As Integer = (tmpEqpRpList.Count / RpCount) * i
 
                 For j = 0 To RpSection - 1
                     Dim dr As DataRow = dt.NewRow
+
                     If j = 0 Then
-                        dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
-                        dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
-                        dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
-                        dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
-                        dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
-                        dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
+                        dr("RpName") = tmpEqpRpList(recipeOffset + 0)
+                        dr("ColdingTime") = tmpEqpRpList(recipeOffset + 1)
+                        dr("UseSection") = tmpEqpRpList(recipeOffset + 2)
+                        dr("N2Mode") = tmpEqpRpList(recipeOffset + 3)
+                        dr("RpO2Percent") = tmpEqpRpList(recipeOffset + 4)
+                        dr("RpO2Ppm") = tmpEqpRpList(recipeOffset + 5)
                     Else
                         dr("RpName") = ""
                         dr("ColdingTime") = ""
                         dr("UseSection") = ""
                     End If
 
-                    dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
-                    dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection))
-                    dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection + RpSection))
-
+                    dr("TargetTemperature") = tmpEqpRpList(recipeOffset + (j + 6))
+                    dr("ThermostaticTemperature") = tmpEqpRpList(recipeOffset + (j + 6 + RpSection))
+                    dr("ThermostaticTime") = tmpEqpRpList(recipeOffset + (j + 6 + RpSection + RpSection))
                     dt.Rows.Add(dr)
                 Next
+
                 dsMachineRp.Tables.Add(dt)
             Next
         End If
 
     End Sub
+#Region "old"
+    'Private Sub InitEqpRecipeTable()
+
+    '    tmpEqpRpList.Clear()
+    '    dsMachineRp.Tables.Clear()
+    '    Dim unused14 = dsDefaultConfig.ReadXml(xmlDefaultConfig)
+    '    RpCount = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(0))
+    '    RpSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(1))
+    '    RpNameMaxLength = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(2))
+    '    RpSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(3))
+    '    RpName = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(4))
+    '    SectionSpacing = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(5))
+    '    TargetTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(6))
+    '    ThermostaticTemperature = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(7))
+    '    ThermostaticTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(8))
+    '    ColdingTime = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(9))
+    '    UseSection = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(10))
+    '    RpTableSort = CInt(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(11))
+    '    TemperatureMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(12))
+    '    TimeMagnify = Convert.ToDouble(dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(13))
+    '    RpNumber = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(14)
+    '    RpSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(15)
+    '    PlcSelected = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(16)
+    '    N2Mode = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(17)
+    '    RpO2Percent = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(18)
+    '    RpO2Ppm = dsDefaultConfig.Tables("EqtRecipeList").Rows(0).Item(19)
+
+    '    If RpTableSort = 0 Then
+    '        For i = 0 To RpCount - 1
+    '            tmpEqpRpList.Add("D" & (RpName + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (RpO2Percent + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (RpO2Ppm + (i * RpSpacing)))
+    '            For j = 0 To RpSection - 1
+    '                tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
+    '                tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + (j * SectionSpacing))))
+    '                tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + (j * SectionSpacing))))
+    '            Next
+    '        Next
+
+    '        For i = 0 To RpCount - 1
+    '            Dim _RpName As String = "GP" & (101 + i)
+    '            Dim dt As New DataTable((i + 1) & "-" & _RpName)
+    '            Dim unused13 = dt.Columns.Add("RpName")
+    '            Dim unused12 = dt.Columns.Add("ColdingTime")
+    '            Dim unused11 = dt.Columns.Add("UseSection")
+    '            Dim unused10 = dt.Columns.Add("N2Mode")
+    '            Dim unused9 = dt.Columns.Add("TargetTemperature")
+    '            Dim unused8 = dt.Columns.Add("ThermostaticTemperature")
+    '            Dim unused7 = dt.Columns.Add("ThermostaticTime")
+    '            Dim unused6 = dt.Columns.Add("RpO2Percent")
+    '            Dim unused5 = dt.Columns.Add("RpO2Ppm")
+    '            For j = 0 To RpSection - 1
+    '                Dim dr As DataRow = dt.NewRow
+    '                If j = 0 Then
+    '                    dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
+    '                    dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+    '                    dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+    '                    dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+    '                    dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+    '                    dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
+    '                Else
+    '                    dr("RpName") = ""
+    '                    dr("ColdingTime") = ""
+    '                    dr("UseSection") = ""
+    '                End If
+
+    '                dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 4))
+    '                dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 5))
+    '                dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + ((j * 3) + 6))
+
+    '                dt.Rows.Add(dr)
+    '            Next
+    '            dsMachineRp.Tables.Add(dt)
+    '            TableToLogfile(dt)
+    '        Next
+    '    Else
+    '        For i = 0 To RpCount - 1
+    '            tmpEqpRpList.Add("D" & (RpName + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (ColdingTime + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (UseSection + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (N2Mode + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (RpO2Percent + (i * RpSpacing)))
+    '            tmpEqpRpList.Add("D" & (RpO2Ppm + (i * RpSpacing)))
+
+    '            For j = 0 To RpSection - 1
+    '                tmpEqpRpList.Add("D" & (TargetTemperature + ((i * RpSpacing) + j)))
+    '            Next
+    '            For j = 0 To RpSection - 1
+    '                tmpEqpRpList.Add("D" & (ThermostaticTemperature + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
+    '            Next
+    '            For j = 0 To RpSection - 1
+    '                tmpEqpRpList.Add("D" & (ThermostaticTime + ((i * RpSpacing) + j))) '((i * RpSpacing) + ((i * RpSpacing) + j))
+    '            Next
+    '        Next
+
+    '        For i = 0 To RpCount - 1
+    '            Dim _RpName As String = "GP" & (101 + i)
+    '            Dim dt As New DataTable((i + 1) & "-" & _RpName)
+    '            Dim unused6 = dt.Columns.Add("RpName")
+    '            Dim unused5 = dt.Columns.Add("ColdingTime")
+    '            Dim unused4 = dt.Columns.Add("UseSection")
+    '            Dim unused3 = dt.Columns.Add("N2Mode")
+    '            Dim unused2 = dt.Columns.Add("TargetTemperature")
+    '            Dim unused1 = dt.Columns.Add("ThermostaticTemperature")
+    '            Dim unused = dt.Columns.Add("ThermostaticTime")
+    '            Dim unused61 = dt.Columns.Add("RpO2Percent")
+    '            Dim unused52 = dt.Columns.Add("RpO2Ppm")
+
+    '            For j = 0 To RpSection - 1
+    '                Dim dr As DataRow = dt.NewRow
+    '                If j = 0 Then
+    '                    dr("RpName") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 0))
+    '                    dr("ColdingTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 1))
+    '                    dr("UseSection") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 2))
+    '                    dr("N2Mode") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 3))
+    '                    dr("RpO2Percent") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+    '                    dr("RpO2Ppm") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 5))
+    '                Else
+    '                    dr("RpName") = ""
+    '                    dr("ColdingTime") = ""
+    '                    dr("UseSection") = ""
+    '                End If
+
+    '                dr("TargetTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4))
+    '                dr("ThermostaticTemperature") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection))
+    '                dr("ThermostaticTime") = tmpEqpRpList((tmpEqpRpList.Count / RpCount * i) + (j + 4 + RpSection + RpSection))
+
+    '                dt.Rows.Add(dr)
+    '            Next
+    '            dsMachineRp.Tables.Add(dt)
+    '        Next
+    '    End If
+
+    'End Sub
+#End Region
 
     Private Sub UpdateEqpRecipeTableValue(ByVal plc As PLC_MITSUBISHI, ByVal _tmpEqpRpList As List(Of String))
 
@@ -9548,69 +9704,60 @@ Now.ToString("yyyy/MM/dd HH:mm:ss") & "," & UCL & "," & CL & "," & LCL
             Return -1
         End If
 
-        ' Compare 含氧量設定
-        Dim webValue As String = WebRpTable.Rows(0).Item("含氧量%").ToString
+        ' 比對含氧量設定
+        ' WebRpTable 沒有「含氧值%」欄位時，直接跳過比對
+        If WebRpTable.Columns.Contains("含氧值%") Then
 
-        ' MachineRp 的含氧量設定 = O2Percent + O2Ppm
-        Dim o2Percent As Double = Convert.ToDouble(MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("O2Percent") * 10000)
-        Dim o2Ppm As Double = Convert.ToDouble(MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("O2Ppm"))
-        Dim machineValue As Double = o2Percent + o2Ppm
+            Dim webValue As String = WebRpTable.Rows(0).Item("含氧值%").ToString
 
-        Dim resultO2 As Integer = If(WebRpTable.Columns.Contains("含氧量%"), 1, 0)
+            ' MachineRp 的含氧量設定 = O2Percent + O2Ppm
+            Dim o2Percent As Double = Convert.ToDouble(
+        MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpO2Percent") * 10000)
 
-        If resultO2 = 1 Then
+            Dim o2Ppm As Double = Convert.ToDouble(
+        MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpO2Ppm"))
+
+            Dim machineValue As Double = o2Percent + o2Ppm
+
             ' 比對 MachineRp 計算值 vs WebRpTable 值
             If machineValue.ToString() <> webValue Then
-                myTextLogger.Info("含氧量設定比對異常:" + WebRpName + ":" + webValue + " " +
-                          MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
-                          machineValue.ToString() + " ,含氧量設定比對不合")
+
+                myTextLogger.Info(
+            "含氧量設定比對異常:" + WebRpName + ":" + webValue + " " +
+            MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
+            machineValue.ToString() + " ,含氧量設定比對不合")
 
                 ' 在 MessageBox 顯示兩邊的數值
-                MessageBox.Show(WebRpName + " ,含氧量設定比對異常" +
-                        vbCrLf + "WebRpTable 值: " + webValue +
-                        vbCrLf + "MachineRp 值(O2Percent+O2Ppm): " + machineValue.ToString(),
-                        "配方比對異常", MessageBoxButtons.OK)
+                MessageBox.Show(
+            WebRpName + " ,含氧量設定比對異常" +
+            vbCrLf + "WebRpTable 值: " + webValue +
+            vbCrLf + "MachineRp 值(O2Percent+O2Ppm): " + machineValue.ToString(),
+            "配方比對異常",
+            MessageBoxButtons.OK)
 
                 Return -1
             End If
+
         Else
-            'output = 0
+            ' WebRpTable 沒有「含氧值%」欄位，跳過含氧量比對
+            myTextLogger.Info("WebRpTable 沒有「含氧值%」欄位，跳過含氧量比對")
         End If
 
-        ''Compare 含氧量設定
-        'Dim webValue As String = WebRpTable.Rows(0).Item("含氧量設定").ToString
-        'Dim machineValue As String = MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString
-        'Dim resultO2 As Integer = If(WebRpTable.Columns.Contains("含氧量設定"), 1, 0)
-        'If resultO2 = 1 Then
-        '    If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString <> WebRpTable.Rows(0).Item("含氧量設定").ToString Then
-        '        myTextLogger.Info("含氧量設定比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("含氧量設定").ToString + " " +
-        '                      MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
-        '                      MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("含氧量設定").ToString + " ,含氧量設定比對不合")
-        '        ' 在 MessageBox 顯示兩邊的數值
-        '        MessageBox.Show(WebRpName + " ,含氧量設定比對異常" +
-        '                vbCrLf + "WebRpTable 值: " + webValue +
-        '                vbCrLf + "MachineRp 值: " + machineValue,
-        '                "配方比對異常", MessageBoxButtons.OK)
-        '        Return -1
-        '    End If
-        'Else
-        '    'output = 0
-        'End If
+        ' Compare N2Mode
+        ' WebRpTable 沒有「模式」欄位時，直接跳過比對
+        If WebRpTable.Columns.Contains("模式") Then
 
-        'Compare N2Mode
-        Dim result As Integer = If(WebRpTable.Columns.Contains("模式"), 1, 0)
-        'Dim output As Object
-        If result = 1 Then
-            'output = M1dtRecipe.Rows(0).Item("模式")
-            If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString <> WebRpTable.Rows(0).Item("模式").ToString Then
-                myTextLogger.Info("模式比對異常:" + WebRpName + ":" + WebRpTable.Rows(0).Item("模式").ToString + " " +
-                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName").ToString + ":" +
-                              MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString + " ,模式比對不合")
-                MessageBox.Show(WebRpName + " ,模式比對異常", "配方比對異常", MessageBoxButtons.OK)
+            If MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode").ToString() <> WebRpTable.Rows(0).Item("模式").ToString() Then
+
+                myTextLogger.Info($"模式比對異常:{WebRpName}:{WebRpTable.Rows(0).Item("模式")} 
+                {MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("RpName")}:{MachineRp.Tables(MatchRpTableIndex).Rows(0).Item("N2Mode")}
+                ,模式比對不合")
+                MessageBox.Show($"{WebRpName} ,模式比對異常", "配方比對異常", MessageBoxButtons.OK)
+
                 Return -1
             End If
         Else
-            'output = 0
+            myTextLogger.Info("WebRpTable 沒有「模式」欄位，直接跳過比對")
         End If
 
         'Compare UseSection
